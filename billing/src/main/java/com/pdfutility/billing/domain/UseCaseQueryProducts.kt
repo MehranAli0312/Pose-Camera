@@ -112,19 +112,23 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
             planId = offer.basePlanId,
             productTitle = title,
             productType = ProductType.subs,
-            pricingDetails = offer.pricingPhases.pricingPhaseList.map { it.toPhase() },
+            pricingDetails = offer.pricingPhases.pricingPhaseList.let { phases ->
+                phases.mapIndexed { index, phase -> phase.toPhase(hasFollowingPhase = index < phases.lastIndex) }
+            },
             offerId = offer.offerId,
         )
     }.orEmpty()
 
-    private fun ProductDetails.PricingPhase.toPhase() = PricingPhase(
+    private fun ProductDetails.PricingPhase.toPhase(hasFollowingPhase: Boolean) = PricingPhase(
         recurringMode = when {
             priceAmountMicros == 0L -> RecurringMode.FREE
-            recurrenceMode == 2 -> RecurringMode.DISCOUNTED
+            recurrenceMode == ProductDetails.RecurrenceMode.FINITE_RECURRING ||
+                (recurrenceMode == ProductDetails.RecurrenceMode.NON_RECURRING && hasFollowingPhase) ->
+                RecurringMode.DISCOUNTED
             else -> RecurringMode.ORIGINAL
         },
         planTitle = billingPeriod.toPlanTitle(),
-        price = formattedPrice.clean(),
+        price = formattedPrice,
         currencyCode = priceCurrencyCode,
         billingCycleCount = if (recurrenceMode == 2) billingCycleCount else 0,
         billingPeriod = billingPeriod,

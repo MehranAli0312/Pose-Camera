@@ -100,6 +100,26 @@ class PremiumPlanMappersTest {
         assertTrue(plans.isEmpty())
     }
 
+    @Test
+    fun prefersTheConfiguredYearlyOfferAndKeepsItsRenewalPrice() {
+        val base = subscriptionBasePlan("yearly-pro", "Rs 5,500", micros = 5_500_000_000L)
+        val offer = base.copy(
+            offerId = "yearly-offer",
+            pricingDetails = listOf(
+                phase(RecurringMode.DISCOUNTED, "Rs 2,750", "P1Y", micros = 2_750_000_000L),
+            ) + base.pricingDetails,
+        )
+        val otherOffer = offer.copy(offerId = "other-offer")
+
+        val yearly = listOf(otherOffer, base, offer).toPremiumPlans().single()
+
+        assertEquals("yearly-offer", yearly.offerId)
+        assertEquals("Rs 2,750", yearly.introductoryPrice?.formattedPrice)
+        assertTrue(yearly.introductoryPrice?.isFirstYear == true)
+        assertEquals("Rs 5,500", yearly.formattedPrice)
+        assertEquals(null, listOf(otherOffer, base).toPremiumPlans().single().offerId)
+    }
+
     private fun lifetime(
         price: String,
         micros: Long = 1_000_000L,

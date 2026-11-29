@@ -8,6 +8,7 @@ data class PremiumPlan(
     val priceMicros: Long,
     val currencyCode: String,
     val trialDays: Int,
+    val introductoryPrice: PremiumIntroductoryPrice? = null,
 ) {
     val productId: String get() = plan.productId
 

@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,7 @@ import com.aipose.camera.posematch.ui.common.bounceClick
 import com.aipose.camera.posematch.ui.theme.AppTheme
 import com.aipose.camera.posematch.ui.theme.PosePremiumGold
 import com.aipose.camera.posematch.ui.theme.PosePremiumGoldInk
+import com.aipose.camera.posematch.util.bidiIsolate
 
 private val CardShape = RoundedCornerShape(18.dp)
 private val ChipShape = RoundedCornerShape(50)
@@ -168,7 +170,7 @@ private fun ProPlanInfo(
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
-                maxLines = 2,
+                maxLines = if (details?.introductoryPrice != null) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -183,6 +185,14 @@ private fun ProPlanPrice(
     badge: String?,
 ) {
     Column(horizontalAlignment = Alignment.End) {
+        if (details?.introductoryPrice != null) {
+            Text(
+                text = details.formattedPrice.bidiIsolate(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textDecoration = TextDecoration.LineThrough,
+            )
+        }
         when {
             isLoading -> ProPlanPlaceholder(width = 84.dp, height = 20.dp)
             details != null -> Text(

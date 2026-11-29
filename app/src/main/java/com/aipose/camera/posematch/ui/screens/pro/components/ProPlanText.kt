@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.aipose.camera.posematch.R
+import com.aipose.camera.posematch.domain.models.PremiumIntroductoryPrice
 import com.aipose.camera.posematch.domain.models.PremiumPlan
 import com.aipose.camera.posematch.domain.models.ProPlan
 import com.aipose.camera.posematch.ui.screens.pro.models.ProEvent
@@ -22,11 +23,41 @@ internal fun proPlanTitle(plan: ProPlan): String = stringResource(
 )
 
 @Composable
-internal fun proPlanPrice(details: PremiumPlan): String = details.formattedPrice.bidiIsolate()
+internal fun proPlanPrice(details: PremiumPlan): String =
+    (details.introductoryPrice?.formattedPrice ?: details.formattedPrice).bidiIsolate()
+
+@Composable
+private fun proIntroductoryTerms(offer: PremiumIntroductoryPrice): String {
+    if (offer.isFirstYear) return stringResource(R.string.pro_offer_first_year)
+    val periodRes = when (offer.periodUnit) {
+        PremiumIntroductoryPrice.Unit.DAY -> R.plurals.pro_offer_days
+        PremiumIntroductoryPrice.Unit.WEEK -> R.plurals.pro_offer_weeks
+        PremiumIntroductoryPrice.Unit.MONTH -> R.plurals.pro_offer_months
+        PremiumIntroductoryPrice.Unit.YEAR -> R.plurals.pro_offer_years
+    }
+    val period = pluralStringResource(periodRes, offer.periodQuantity, offer.periodQuantity)
+    return if (offer.billingCycleCount == 1) {
+        stringResource(R.string.pro_offer_for_period, period)
+    } else {
+        pluralStringResource(
+            R.plurals.pro_offer_period_cycles,
+            offer.billingCycleCount,
+            period,
+            offer.billingCycleCount,
+        )
+    }
+}
 
 @Composable
 internal fun proPlanSubtitle(plan: ProPlan, details: PremiumPlan?): String {
     if (details == null) return stringResource(R.string.pro_plan_unavailable)
+    details.introductoryPrice?.let { offer ->
+        return stringResource(
+            R.string.pro_offer_terms,
+            proIntroductoryTerms(offer),
+            proRecurringPrice(details),
+        )
+    }
     if (details.hasTrial) {
         return pluralStringResource(
             R.plurals.pro_trial_then_price,
@@ -57,7 +88,7 @@ private fun proRecurringPrice(details: PremiumPlan): String {
 @Composable
 internal fun proPlanBadge(option: ProPlanOption, isRecommended: Boolean): String? = when {
     option.details.isOneTime -> stringResource(R.string.pro_badge_one_time)
-    option.savingsPercent != null -> stringResource(R.string.pro_save_percent, option.savingsPercent)
+    option.details.introductoryPrice != null -> stringResource(R.string.pro_offer_badge)
     isRecommended -> stringResource(R.string.pro_best_value)
     else -> null
 }

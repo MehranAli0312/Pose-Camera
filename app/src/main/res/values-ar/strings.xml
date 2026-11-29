@@ -313,4 +313,13 @@
     <string name="no_internet_message">يلزم الاتصال بالإنترنت للوضعيات وPose AI والتحديثات. شغّل Wi-Fi أو بيانات الجوال ثم حاول مرة أخرى.</string>
     <string name="no_internet_retry">اتصل وحاول مرة أخرى</string>
     <string name="no_internet_badge_cd">لا يوجد اتصال بالإنترنت</string>
+    <string name="pro_offer_badge">عرض Google Play</string>
+    <string name="pro_offer_first_year">السنة الأولى</string>
+    <string name="pro_offer_for_period">لمدة %1$s</string>
+    <string name="pro_offer_terms">%1$s. ثم %2$s</string>
+    <plurals name="pro_offer_days"><item quantity="other">%d يوم</item></plurals>
+    <plurals name="pro_offer_weeks"><item quantity="other">%d أسبوع</item></plurals>
+    <plurals name="pro_offer_months"><item quantity="other">%d شهر</item></plurals>
+    <plurals name="pro_offer_years"><item quantity="other">%d سنة</item></plurals>
+    <plurals name="pro_offer_period_cycles"><item quantity="other">كل %1$s، عدد الدفعات %2$d</item></plurals>
 </resources>

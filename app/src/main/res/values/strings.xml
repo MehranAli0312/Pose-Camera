@@ -305,4 +305,13 @@
     <string name="no_internet_message">An internet connection is needed for poses, Pose AI and updates. Turn on Wi-Fi or mobile data, then try again.</string>
     <string name="no_internet_retry">Connect &amp; Try Again</string>
     <string name="no_internet_badge_cd">No internet connection</string>
+    <string name="pro_offer_badge">PLAY OFFER</string>
+    <string name="pro_offer_first_year">First year</string>
+    <string name="pro_offer_for_period">For %1$s</string>
+    <string name="pro_offer_terms">%1$s. Then %2$s</string>
+    <plurals name="pro_offer_days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
+    <plurals name="pro_offer_weeks"><item quantity="one">%d week</item><item quantity="other">%d weeks</item></plurals>
+    <plurals name="pro_offer_months"><item quantity="one">%d month</item><item quantity="other">%d months</item></plurals>
+    <plurals name="pro_offer_years"><item quantity="one">%d year</item><item quantity="other">%d years</item></plurals>
+    <plurals name="pro_offer_period_cycles"><item quantity="one">Every %1$s for %2$d payment</item><item quantity="other">Every %1$s for %2$d payments</item></plurals>
 </resources>

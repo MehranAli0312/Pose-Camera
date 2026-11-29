@@ -60,12 +60,7 @@ class ProViewModel(
                 ProPlansState.Unavailable
             } else {
                 ProPlansState.Content(
-                    options = plans.map { plan ->
-                        ProPlanOption(
-                            details = plan,
-                            savingsPercent = subscriptionUseCase.savingsPercent(plan, plans),
-                        )
-                    },
+                    options = plans.map(::ProPlanOption),
                     selectedPlan = selected,
                     recommendedPlan = plans.firstOrNull {
                         subscriptionUseCase.isRecommended(it, plans)
