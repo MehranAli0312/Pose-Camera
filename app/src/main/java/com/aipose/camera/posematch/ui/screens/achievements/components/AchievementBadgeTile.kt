@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.domain.models.BadgeStatus
-import com.aipose.camera.posematch.ui.common.GlossyIconBadge
+import com.aipose.camera.posematch.ui.common.PoseIconBadge
 import com.aipose.camera.posematch.ui.common.poseRaisedSurface
 import com.aipose.camera.posematch.ui.screens.achievements.models.style
 import com.aipose.camera.posematch.ui.theme.PoseTextDim
@@ -73,7 +73,7 @@ internal fun AchievementBadgeTile(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
         if (status.isUnlocked) {
-            GlossyIconBadge(
+            PoseIconBadge(
                 iconRes = style.iconRes,
                 palette = style.palette,
                 size = BadgeSize,

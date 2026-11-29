@@ -9,26 +9,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.aipose.camera.posematch.ui.common.click
-import com.aipose.camera.posematch.ui.theme.Indigo
 import com.aipose.camera.posematch.ui.theme.PoseGlowPurple
 
 private val TrackWidth = 44.dp
 private val TrackHeight = 24.dp
 private val KnobRadius = 9.dp
 private val KnobInset = 3.dp
-private val GlossInset = 3.dp
-private val GlossTop = 2.dp
-private val GlossHeight = 10.dp
 
 private const val TRACK_OFF_ALPHA = 0.12f
-private const val GLOSS_ALPHA = 0.42f
-private const val GLOSS_LAYER_ALPHA = 0.5f
 private const val KNOB_OFF_ALPHA = 0.55f
 private const val TOGGLE_ANIMATION_MS = 180
 private const val TOGGLE_LABEL = "settingToggle"
@@ -58,26 +50,11 @@ internal fun SettingToggle(
         }
         if (progress > 0f) {
             drawRoundRect(
-                brush = Brush.horizontalGradient(listOf(Indigo, PoseGlowPurple)),
+                color = PoseGlowPurple,
                 cornerRadius = corner,
                 alpha = progress,
             )
         }
-
-        val glossInset = GlossInset.toPx()
-        val glossTop = GlossTop.toPx()
-        val glossHeight = GlossHeight.toPx()
-        drawRoundRect(
-            brush = Brush.verticalGradient(
-                colors = listOf(Color.White.copy(alpha = GLOSS_ALPHA), Color.Transparent),
-                startY = glossTop,
-                endY = glossTop + glossHeight,
-            ),
-            topLeft = Offset(glossInset, glossTop),
-            size = Size(size.width - glossInset * 2f, glossHeight),
-            cornerRadius = CornerRadius(glossHeight / 2f),
-            alpha = GLOSS_LAYER_ALPHA,
-        )
 
         val radius = KnobRadius.toPx()
         val travelStart = KnobInset.toPx() + radius

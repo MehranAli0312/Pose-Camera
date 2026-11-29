@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aipose.camera.posematch.ui.screens.collections.models.AlbumAccent
 import com.aipose.camera.posematch.ui.screens.collections.models.CaptureAlbum
 import com.aipose.camera.posematch.ui.screens.collections.models.CaptureUi
 
@@ -18,30 +17,30 @@ internal const val ALBUM_PREVIEW_SIZE = 3
 @Composable
 internal fun CaptureAlbumSection(
     album: CaptureAlbum,
-    accent: AlbumAccent,
     onCaptureClick: (CaptureUi) -> Unit,
+    onSeeAll: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp, top = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = CaptureShotSidePadding),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         CaptureAlbumHeader(
             locationLabel = album.locationLabel,
             count = album.count,
-            accent = accent,
-            modifier = Modifier.padding(horizontal = 6.dp),
+            onSeeAll = if (album.count > ALBUM_PREVIEW_SIZE) onSeeAll else null,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(CaptureShotGap),
         ) {
             val preview = album.captures.take(ALBUM_PREVIEW_SIZE)
             preview.forEach { captureUi ->
                 CaptureShotCard(
-                    captureUi = captureUi,
+                    capture = captureUi.capture,
+                    contentDescription = captureUi.titleLabel,
                     onClick = { onCaptureClick(captureUi) },
                     modifier = Modifier.weight(1f),
                 )

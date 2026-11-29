@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.aipose.camera.posematch.ads.TrackPaywallVisibility
 import com.aipose.camera.posematch.ui.common.getActivity
 import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
 import com.aipose.camera.posematch.ui.common.safeTopSystemBarsPadding
@@ -47,6 +48,7 @@ fun PremiumScreen(
     onClose: () -> Unit = { navController.popBackStackOnClick() },
     onPurchased: () -> Unit = onClose,
 ) {
+    TrackPaywallVisibility()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current

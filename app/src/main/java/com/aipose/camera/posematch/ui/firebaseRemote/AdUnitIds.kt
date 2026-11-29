@@ -2,6 +2,7 @@ package com.aipose.camera.posematch.ui.firebaseRemote
 
 import com.example.ads.AdFormat
 import com.example.ads.AdPlacement
+import com.aipose.camera.posematch.ads.OnboardEndInterstitial
 import com.aipose.camera.posematch.ads.OnboardingFullScreenNative
 import com.aipose.camera.posematch.ads.SplashFullscreen
 import kotlinx.serialization.SerialName
@@ -19,7 +20,7 @@ data class AdUnitIds(
 ) {
     fun unitFor(format: AdFormat, placement: AdPlacement): String = when (format) {
         AdFormat.INTERSTITIAL ->
-            if (placement == AdPlacement.SplashFullscreen) splashInter else activityInter
+            if (placement in splashUnitPlacements) splashInter else activityInter
         AdFormat.BANNER -> activityBanner
         AdFormat.NATIVE ->
             if (placement == AdPlacement.OnboardingFullScreenNative) {
@@ -30,4 +31,8 @@ data class AdUnitIds(
         AdFormat.APP_OPEN -> appOpenOnResume
         AdFormat.REWARDED -> rewarded
     }.trim()
+
+    private companion object {
+        val splashUnitPlacements = setOf(AdPlacement.SplashFullscreen, AdPlacement.OnboardEndInterstitial)
+    }
 }

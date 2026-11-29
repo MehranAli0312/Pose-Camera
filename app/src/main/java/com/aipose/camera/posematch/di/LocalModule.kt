@@ -12,6 +12,7 @@ import com.aipose.camera.posematch.data.local.DeviceLocationDataSource
 import com.aipose.camera.posematch.data.local.ImportedPoseFileDataSource
 import com.aipose.camera.posematch.data.local.NetworkConnectivityChecker
 import com.aipose.camera.posematch.data.local.PoseAssetDataSource
+import com.aipose.camera.posematch.data.local.PoseImageAssetDataSource
 import com.aipose.camera.posematch.data.local.PoseImageDataSource
 import com.aipose.camera.posematch.data.local.PoseShareDataSource
 import com.aipose.camera.posematch.data.notification.EngagementNotificationDataSource
@@ -19,7 +20,7 @@ import com.aipose.camera.posematch.data.notification.EngagementWorkScheduler
 import com.aipose.camera.posematch.data.notification.NotificationLaunchStore
 import com.aipose.camera.posematch.data.notification.PushNotificationDataSource
 import com.aipose.camera.posematch.data.pose.CaptureProcessor
-import com.aipose.camera.posematch.data.pose.MlKitPoseDetector
+import com.aipose.camera.posematch.poseengine.PoseDetectionModule
 import com.aipose.camera.posematch.data.pose.PhotoGradingEngine
 import com.aipose.camera.posematch.domain.models.ProPlan
 import com.aipose.camera.posematch.ui.common.PremiumPurchaseLauncher
@@ -46,6 +47,7 @@ val localModule = module {
     single { get<AppDatabase>().customPoseDao() }
 
     single { PoseAssetDataSource(androidContext()) }
+    single { PoseImageAssetDataSource(androidContext()) }
     single { ImportedPoseFileDataSource(androidContext()) }
     single { PoseImageDataSource(androidContext()) }
     single { PoseShareDataSource(androidContext()) }
@@ -57,7 +59,7 @@ val localModule = module {
     single { EngagementWorkScheduler(androidContext()) }
     single { NotificationLaunchStore() }
     single { PushNotificationDataSource(androidContext()) }
-    single { MlKitPoseDetector() }
+    single { PoseDetectionModule(androidContext()) }
     single { PhotoGradingEngine() }
     single { CaptureProcessor(get()) }
 }

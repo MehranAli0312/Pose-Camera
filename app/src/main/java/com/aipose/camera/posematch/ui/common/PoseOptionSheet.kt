@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -32,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.theme.LocalAppPalette
-import com.aipose.camera.posematch.ui.theme.PoseRaisedBottom
 import com.aipose.camera.posematch.ui.theme.PoseRaisedTop
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 
@@ -125,7 +123,7 @@ private fun OptionRow(
             .fillMaxWidth()
             .height(OptionHeight)
             .clip(OptionShape)
-            .background(Brush.verticalGradient(listOf(PoseRaisedTop, PoseRaisedBottom)))
+            .background(PoseRaisedTop)
             .border(1.dp, borderColor, OptionShape)
             .click(onClick = onClick)
             .padding(horizontal = 18.dp),

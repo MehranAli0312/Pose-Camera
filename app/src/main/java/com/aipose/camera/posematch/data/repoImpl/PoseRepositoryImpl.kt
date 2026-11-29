@@ -2,14 +2,17 @@ package com.aipose.camera.posematch.data.repoImpl
 
 import com.aipose.camera.posematch.data.local.ImportedPoseFileDataSource
 import com.aipose.camera.posematch.data.local.PoseAssetDataSource
+import com.aipose.camera.posematch.data.local.PoseImageAssetDataSource
 import com.aipose.camera.posematch.data.local.PoseImageDataSource
 import com.aipose.camera.posematch.data.local.PoseShareDataSource
 import com.aipose.camera.posematch.data.local.dao.CustomPoseDao
+import com.aipose.camera.posematch.data.local.dto.PoseTemplateDto
 import com.aipose.camera.posematch.data.local.entity.CustomPoseEntity
 import com.aipose.camera.posematch.data.local.mapper.toDomain
 import com.aipose.camera.posematch.data.local.mapper.toFlatLandmarks
-import com.aipose.camera.posematch.data.pose.MlKitPoseDetector
+
 import com.aipose.camera.posematch.domain.models.NormalizedPoint
+import com.aipose.camera.posematch.poseengine.PoseDetectionModule
 import com.aipose.camera.posematch.domain.models.Pose
 import com.aipose.camera.posematch.domain.models.PoseJoint
 import com.aipose.camera.posematch.domain.repo.PoseRepository
@@ -24,29 +27,34 @@ import kotlinx.serialization.json.Json
 
 class PoseRepositoryImpl(
     private val assetDataSource: PoseAssetDataSource,
+    private val imageAssetDataSource: PoseImageAssetDataSource,
     private val importedFileDataSource: ImportedPoseFileDataSource,
     private val imageDataSource: PoseImageDataSource,
     private val shareDataSource: PoseShareDataSource,
     private val customPoseDao: CustomPoseDao,
-    private val poseDetector: MlKitPoseDetector
+    private val poseDetectionModule: PoseDetectionModule
 ) : PoseRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val bundledPosesLock = Mutex()
 
     @Volatile
-    private var cachedBundledPoses: List<Pose>? = null
+    private var cachedBundledTemplates: List<PoseTemplateDto>? = null
 
     override fun observePoses(): Flow<List<Pose>> = combine(
-        flow { emit(bundledPoses()) },
+        flow { emit(bundledTemplates()) },
+        imageAssetDataSource.location,
         customPoseDao.observeAll()
-    ) { bundled, custom ->
+    ) { templates, location, custom ->
+        val bundled = templates.mapNotNull { template ->
+            imageAssetDataSource.resolveImagePath(template.image, location)?.let(template::toDomain)
+        }
         custom.map { entity -> entity.toDomain(decodeLandmarks(entity.landmarksJson)) } + bundled
     }.flowOn(Dispatchers.IO)
 
     override suspend fun detectLandmarks(imagePath: String): Map<PoseJoint, NormalizedPoint> {
         val bitmap = imageDataSource.decode(imagePath) ?: return emptyMap()
-        return poseDetector.detect(bitmap)
+        return poseDetectionModule.engine()?.detect(bitmap) ?: emptyMap()
     }
 
     override suspend fun importPose(title: String, sourceUri: String): Pose? {
@@ -68,11 +76,11 @@ class PoseRepositoryImpl(
     override suspend fun shareableImagePath(pose: Pose): String? =
         shareDataSource.shareableFile(pose.imagePath)?.absolutePath
 
-    private suspend fun bundledPoses(): List<Pose> = cachedBundledPoses ?: bundledPosesLock.withLock {
-        cachedBundledPoses ?: assetDataSource.readTemplates()
-            .map { it.toDomain() }
-            .also { poses -> if (poses.isNotEmpty()) cachedBundledPoses = poses }
-    }
+    private suspend fun bundledTemplates(): List<PoseTemplateDto> =
+        cachedBundledTemplates ?: bundledPosesLock.withLock {
+            cachedBundledTemplates ?: assetDataSource.readTemplates()
+                .also { templates -> if (templates.isNotEmpty()) cachedBundledTemplates = templates }
+        }
 
     private fun decodeLandmarks(landmarksJson: String): Map<String, Float> =
         runCatching { json.decodeFromString<Map<String, Float>>(landmarksJson) }

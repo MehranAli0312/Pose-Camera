@@ -11,12 +11,11 @@ import kotlinx.coroutines.flow.callbackFlow
 
 internal class NetworkChecker(private val context: Context) {
 
-    fun isOnline(): Boolean {
-        val manager = context.getSystemService<ConnectivityManager>() ?: return false
-        val network = manager.activeNetwork ?: return false
-        val capabilities = manager.getNetworkCapabilities(network) ?: return false
-        return capabilities.isUsable()
-    }
+    fun isOnline(): Boolean = runCatching {
+        context.getSystemService<ConnectivityManager>()
+            ?.let { manager -> manager.getNetworkCapabilities(manager.activeNetwork) }
+            ?.isUsable() == true
+    }.getOrDefault(false)
 
     fun networkRestored(): Flow<Unit> = callbackFlow {
         val manager = context.getSystemService<ConnectivityManager>()

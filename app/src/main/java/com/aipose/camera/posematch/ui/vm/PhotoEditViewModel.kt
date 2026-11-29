@@ -14,8 +14,10 @@ import com.aipose.camera.posematch.domain.usecase.CaptureUseCase
 import com.aipose.camera.posematch.domain.usecase.PhotoEditUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.AdjustTool
+import com.aipose.camera.posematch.ui.screens.photoEdit.models.ContinuousEdit
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.CropTransform
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.PhotoEditTab
+import com.aipose.camera.posematch.ui.screens.photoEdit.models.PhotoEditSnapshot
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.PhotoEditUiState
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.withValue
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,6 +33,7 @@ class PhotoEditViewModel(
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PhotoEditUiState())
+    private var lastContinuousEdit: ContinuousEdit? = null
     val uiState = _uiState.asStateFlow()
 
     init {
@@ -43,11 +46,13 @@ class PhotoEditViewModel(
     }
 
     fun selectFilter(filterId: PhotoFilterId) {
-        _uiState.update { state -> state.withGrade(selectedFilter = filterId) }
+        recordEdit { state -> state.withGrade(selectedFilter = filterId) }
     }
 
     fun setFilterIntensity(intensity: Float) {
-        _uiState.update { state -> state.withGrade(filterIntensity = intensity.coerceIn(0f, 1f)) }
+        recordEdit(ContinuousEdit.FilterIntensity) { state ->
+            state.withGrade(filterIntensity = intensity.coerceIn(0f, 1f))
+        }
     }
 
     fun selectTool(tool: AdjustTool) {
@@ -55,27 +60,31 @@ class PhotoEditViewModel(
     }
 
     fun setActiveToolValue(value: Float) {
-        _uiState.update { state ->
+        recordEdit(ContinuousEdit.Adjust(_uiState.value.activeTool)) { state ->
             state.withGrade(adjustments = state.adjustments.withValue(state.activeTool, value))
         }
     }
 
-    fun resetAdjustments() {
-        _uiState.update { state -> state.withGrade(adjustments = PhotoAdjustments()) }
+    fun resetActiveTool() {
+        recordEdit { state ->
+            state.withGrade(adjustments = state.adjustments.withValue(state.activeTool, 0f))
+        }
     }
 
     fun setCropAspect(aspect: Float?) {
-        _uiState.update { state ->
+        recordEdit { state ->
             state.copy(geometry = state.geometry.withCrop(aspect, state.cropRectFor(aspect)))
         }
     }
 
     fun setCropRect(rect: PhotoCropRect) {
-        _uiState.update { state -> state.copy(geometry = state.geometry.withCropRect(rect)) }
+        recordEdit(ContinuousEdit.CropFrame) { state ->
+            state.copy(geometry = state.geometry.withCropRect(rect))
+        }
     }
 
     fun applyTransform(transform: CropTransform) {
-        _uiState.update { state ->
+        recordEdit { state ->
             val geometry = state.geometry
             val transformed = when (transform) {
                 CropTransform.RotateLeft -> geometry.rotatedBack()
@@ -93,7 +102,9 @@ class PhotoEditViewModel(
     }
 
     fun setStraighten(degrees: Float) {
-        _uiState.update { state -> state.copy(geometry = state.geometry.withStraighten(degrees)) }
+        recordEdit(ContinuousEdit.Straighten) { state ->
+            state.copy(geometry = state.geometry.withStraighten(degrees))
+        }
     }
 
     fun setComparing(isComparing: Boolean) {
@@ -101,12 +112,28 @@ class PhotoEditViewModel(
     }
 
     fun reset() {
-        _uiState.update { state ->
+        recordEdit { state ->
             state.copy(geometry = PhotoGeometry()).withGrade(
                 selectedFilter = PhotoFilterId.Original,
                 filterIntensity = PhotoEditUiState.DEFAULT_INTENSITY,
                 adjustments = PhotoAdjustments(),
             )
+        }
+    }
+
+    fun undo() {
+        lastContinuousEdit = null
+        _uiState.update { state ->
+            val previous = state.history.undoStack.lastOrNull() ?: return@update state
+            state.restored(previous).copy(history = state.history.undone(state.snapshot))
+        }
+    }
+
+    fun redo() {
+        lastContinuousEdit = null
+        _uiState.update { state ->
+            val next = state.history.redoStack.lastOrNull() ?: return@update state
+            state.restored(next).copy(history = state.history.redone(state.snapshot))
         }
     }
 
@@ -169,7 +196,7 @@ class PhotoEditViewModel(
                 sourceSize = sourceSize,
                 autoGrade = look?.grade,
                 autoSwatchColor = look?.dominantColor,
-            ).withGrade()
+            ).withGrade().withFilterGrades()
         }
     }
 
@@ -191,4 +218,36 @@ class PhotoEditViewModel(
             adjustments = adjustments,
         ),
     )
+
+    private fun recordEdit(
+        continuousEdit: ContinuousEdit? = null,
+        transform: (PhotoEditUiState) -> PhotoEditUiState,
+    ) {
+        val isSameGesture = continuousEdit != null && continuousEdit == lastContinuousEdit
+        lastContinuousEdit = continuousEdit
+        _uiState.update { state ->
+            val edited = transform(state)
+            if (edited.snapshot == state.snapshot) return@update state
+            val history = if (isSameGesture) state.history else state.history.recorded(state.snapshot)
+            edited.copy(history = history)
+        }
+    }
+
+    private fun PhotoEditUiState.withFilterGrades(): PhotoEditUiState = copy(
+        filterGrades = PhotoFilterId.entries.associateWith { filterId ->
+            photoEditUseCase.effectiveGrade(
+                filterId = filterId,
+                autoGrade = autoGrade,
+                intensity = PhotoEditUiState.DEFAULT_INTENSITY,
+                adjustments = PhotoAdjustments(),
+            )
+        },
+    )
+
+    private fun PhotoEditUiState.restored(snapshot: PhotoEditSnapshot): PhotoEditUiState =
+        copy(geometry = snapshot.geometry).withGrade(
+            selectedFilter = snapshot.selectedFilter,
+            filterIntensity = snapshot.filterIntensity,
+            adjustments = snapshot.adjustments,
+        )
 }

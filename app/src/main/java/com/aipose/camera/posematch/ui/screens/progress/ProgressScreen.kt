@@ -14,7 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -25,8 +25,7 @@ import com.aipose.camera.posematch.domain.models.ProgressPeriod
 import com.aipose.camera.posematch.ui.common.PoseScreenGutter
 import com.aipose.camera.posematch.ui.common.PoseTopBar
 import com.aipose.camera.posematch.ui.common.poseScreenPadding
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
-import com.aipose.camera.posematch.ui.common.PoseGlows
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.PoseSegmentedTabs
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
 import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
@@ -37,13 +36,12 @@ import com.aipose.camera.posematch.ui.screens.progress.components.ProgressTrendC
 import com.aipose.camera.posematch.ui.screens.progress.models.ProgressUiState
 import com.aipose.camera.posematch.ui.screens.progress.models.deltaLabelRes
 import com.aipose.camera.posematch.ui.screens.progress.models.tabLabelRes
-import com.aipose.camera.posematch.ui.theme.PoseVioletDeep
 import com.aipose.camera.posematch.ui.theme.Violet
 import com.aipose.camera.posematch.ui.vm.ProgressViewModel
 import com.aipose.camera.posematch.util.bidiIsolate
 import org.koin.androidx.compose.koinViewModel
 
-private val TabsPillBrush = Brush.verticalGradient(listOf(Violet, PoseVioletDeep))
+private val TabsPillBrush = SolidColor(Violet)
 
 @Composable
 fun ProgressScreen(
@@ -54,7 +52,7 @@ fun ProgressScreen(
     val content = uiState as? ProgressUiState.Content
     val period = content?.period ?: ProgressPeriod.Week
 
-    PoseGlowBackground(glows = PoseGlows.Progress) {
+    PoseScreenBackground() {
         Column(
             modifier = Modifier
                 .fillMaxHeight()

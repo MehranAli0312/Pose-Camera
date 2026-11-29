@@ -26,6 +26,7 @@ class PoseLockUseCase(
             isLockingEnabled = isFreeUser &&
                 config.premiumFeatureDialog == PremiumFeatureDialogMode.On,
             unlockedPoseIds = unlockedPoseIds,
+            lockedIndexesByCategory = config.lockedPoseIndexesByCategory,
         )
     }.distinctUntilChanged()
 

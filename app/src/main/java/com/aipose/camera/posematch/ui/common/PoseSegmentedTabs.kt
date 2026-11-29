@@ -19,13 +19,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,12 +34,7 @@ import com.aipose.camera.posematch.ui.theme.poseTextStyle
 private val DefaultTrackHeight = 44.dp
 private val DefaultLabelSize = 12.5.sp
 private val PillInset = 4.dp
-private val GlossInset = 5.dp
-private val GlossTop = 3.dp
-private val GlossHeight = 16.dp
 
-private const val GLOSS_ALPHA = 0.42f
-private const val GLOSS_LAYER_ALPHA = 0.45f
 private const val PILL_ANIMATION_MS = 220
 
 @Composable
@@ -79,8 +69,7 @@ fun PoseSegmentedTabs(
                 .width(segmentWidth)
                 .fillMaxSize()
                 .clip(pillShape)
-                .background(pillBrush)
-                .drawBehind { drawPillGloss() },
+                .background(pillBrush),
         )
         Row(
             modifier = Modifier
@@ -112,19 +101,3 @@ fun PoseSegmentedTabs(
     }
 }
 
-private fun DrawScope.drawPillGloss() {
-    val inset = GlossInset.toPx()
-    val top = GlossTop.toPx()
-    val height = GlossHeight.toPx()
-    drawRoundRect(
-        brush = Brush.verticalGradient(
-            colors = listOf(Color.White.copy(alpha = GLOSS_ALPHA), Color.Transparent),
-            startY = top,
-            endY = top + height,
-        ),
-        topLeft = Offset(inset, top),
-        size = Size(size.width - inset * 2f, height),
-        cornerRadius = CornerRadius(height / 2f),
-        alpha = GLOSS_LAYER_ALPHA,
-    )
-}

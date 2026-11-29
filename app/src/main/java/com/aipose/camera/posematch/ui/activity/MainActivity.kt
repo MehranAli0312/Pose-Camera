@@ -1,5 +1,6 @@
 package com.aipose.camera.posematch.ui.activity
 
+import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import android.os.Bundle
@@ -27,6 +28,7 @@ import com.aipose.camera.posematch.ui.screens.MainScreen
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
+import com.google.android.play.core.splitcompat.SplitCompat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -42,6 +44,11 @@ class MainActivity : AppCompatActivity() {
     private val notificationLaunchStore: NotificationLaunchStore by inject()
     private val engagementNotificationUseCase: EngagementNotificationUseCase by inject()
     private val inAppUpdateManager = InAppUpdateManager(this)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        SplitCompat.installActivity(this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -20,6 +20,10 @@ enum class NativeAdDesign {
     LARGE,
 
     FULL_SCREEN,
+
+    COLLAPSIBLE,
+
+    DISMISSIBLE,
 }
 
 sealed interface AdSlotStyle {

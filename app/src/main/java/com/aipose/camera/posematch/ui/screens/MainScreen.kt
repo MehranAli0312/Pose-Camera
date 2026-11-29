@@ -14,7 +14,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.aipose.camera.posematch.ads.AdLoadingCoverState
 import com.aipose.camera.posematch.ads.AppOpenRouteGate
-import com.aipose.camera.posematch.ads.InnerInterstitialAds
 import com.aipose.camera.posematch.data.notification.NotificationLaunchStore
 import com.aipose.camera.posematch.ui.common.RequestNotificationPermissionOnce
 import com.aipose.camera.posematch.ui.common.SystemBarsAppearanceEffect
@@ -22,6 +21,7 @@ import com.aipose.camera.posematch.ui.graph.AppNavGraph
 import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.graph.route
 import com.aipose.camera.posematch.ui.screens.components.AdLoadingOverlay
+import com.aipose.camera.posematch.ui.screens.components.NoInternetHost
 import com.aipose.camera.posematch.ui.theme.MyAppTheme
 import com.aipose.camera.posematch.ui.vm.LanguageViewModel
 import com.example.ads.AdsManager
@@ -33,7 +33,6 @@ fun MainScreen(
     languageChangeViewModel: LanguageViewModel = koinInject(),
     adLoadingCoverState: AdLoadingCoverState = koinInject(),
     appOpenRouteGate: AppOpenRouteGate = koinInject(),
-    innerInterstitialAds: InnerInterstitialAds = koinInject(),
     notificationLaunchStore: NotificationLaunchStore = koinInject(),
     adsManager: AdsManager = koinInject(),
 ) {
@@ -57,7 +56,6 @@ fun MainScreen(
             val pendingNotificationTarget by notificationLaunchStore.pending.collectAsStateWithLifecycle()
             val isFullScreenAdVisible by adsManager.isFullScreenAdVisible.collectAsStateWithLifecycle()
 
-            LaunchedEffect(innerInterstitialAds) { innerInterstitialAds.startCapping() }
             LaunchedEffect(appOpenRouteGate) {
                 navParentController.currentBackStackEntryFlow.collect { entry ->
                     appOpenRouteGate.onRouteChanged(entry.destination.route)
@@ -78,6 +76,7 @@ fun MainScreen(
                     navParentController = navParentController
                 )
                 adLoadingCover?.let { cover -> AdLoadingOverlay(cover) }
+                NoInternetHost()
             }
         } else {
             Box(

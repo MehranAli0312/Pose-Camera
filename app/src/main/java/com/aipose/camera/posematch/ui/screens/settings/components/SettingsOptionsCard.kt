@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.common.AppHorizontalDivider
 import com.aipose.camera.posematch.ui.common.poseRaisedSurface
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 
 private val CardShape = RoundedCornerShape(20.dp)
 
@@ -30,7 +30,7 @@ internal fun SettingsOptionsCard(
     ) {
         SettingRow(
             iconRes = R.drawable.ic_pose_globe,
-            palette = GlossyBadgePalette.Violet,
+            palette = PoseBadgePalette.Violet,
             title = stringResource(R.string.settings_language),
             value = languageName,
             onClick = onLanguageClick,
@@ -38,21 +38,21 @@ internal fun SettingsOptionsCard(
         AppHorizontalDivider()
         SettingRow(
             iconRes = R.drawable.ic_pose_rate_us,
-            palette = GlossyBadgePalette.Amber,
+            palette = PoseBadgePalette.Amber,
             title = stringResource(R.string.settings_rate_us),
             onClick = onRateUsClick,
         )
         AppHorizontalDivider()
         SettingRow(
             iconRes = R.drawable.ic_pose_share_app,
-            palette = GlossyBadgePalette.Emerald,
+            palette = PoseBadgePalette.Emerald,
             title = stringResource(R.string.settings_share_app),
             onClick = onShareClick,
         )
         AppHorizontalDivider()
         SettingRow(
             iconRes = R.drawable.ic_pose_shield,
-            palette = GlossyBadgePalette.Blue,
+            palette = PoseBadgePalette.Blue,
             title = stringResource(R.string.settings_privacy_policy),
             onClick = onPrivacyPolicyClick,
         )

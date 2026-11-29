@@ -6,32 +6,29 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import com.aipose.camera.posematch.ads.HomeInlineNative
+import com.aipose.camera.posematch.ads.HomeInlineAdCard
 import com.aipose.camera.posematch.domain.models.Pose
-import com.aipose.camera.posematch.ui.common.InlineNativeAd
 import com.aipose.camera.posematch.ui.screens.poseAlbum.components.ExplorePoseCard
-import com.example.ads.AdPlacement
+import com.example.ads.AdSlotStyle
+import com.example.ads.compose.BannerAdFeed
+import com.example.ads.compose.NativeAdFeed
 
-private const val INLINE_AD_AFTER_ROWS = 2
-private const val INLINE_AD_KEY = "home_native_ad"
+private const val INLINE_AD_KEY = "home_inline_ad_"
 
 internal fun LazyGridScope.homePoseGridItems(
     poses: List<Pose>,
     savedPoseIds: Set<Int>,
     lockedPoseIds: Set<Int>,
-    columns: Int,
-    showNativeAd: Boolean,
+    adPositions: List<Int>,
+    adStyle: AdSlotStyle,
+    adFeed: NativeAdFeed?,
+    bannerFeed: BannerAdFeed?,
     itemPadding: Dp,
     onPoseClick: (pose: Pose, isLocked: Boolean) -> Unit,
     onToggleSaved: (Pose) -> Unit,
 ) {
-    val adIndex = if (showNativeAd) {
-        (columns * INLINE_AD_AFTER_ROWS).coerceAtMost(poses.size)
-    } else {
-        poses.size
-    }
-
     fun poseCards(from: Int, to: Int) {
+        if (from >= to) return
         items(poses.subList(from, to), key = { pose -> pose.id }) { pose ->
             val isLocked = pose.id in lockedPoseIds
             ExplorePoseCard(
@@ -45,11 +42,19 @@ internal fun LazyGridScope.homePoseGridItems(
         }
     }
 
-    poseCards(0, adIndex)
-    if (showNativeAd) {
-        item(key = INLINE_AD_KEY, span = { GridItemSpan(maxLineSpan) }) {
-            InlineNativeAd(placement = AdPlacement.HomeInlineNative)
+    var shownUntil = 0
+    adPositions.forEachIndexed { slotIndex, position ->
+        poseCards(shownUntil, position)
+        item(key = INLINE_AD_KEY + slotIndex, span = { GridItemSpan(maxLineSpan) }) {
+            HomeInlineAdCard(
+                style = adStyle,
+                nativeFeed = adFeed,
+                bannerFeed = bannerFeed,
+                slotIndex = slotIndex,
+                modifier = Modifier.padding(itemPadding),
+            )
         }
+        shownUntil = position
     }
-    poseCards(adIndex, poses.size)
+    poseCards(shownUntil, poses.size)
 }

@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
 import androidx.compose.foundation.layout.padding
-import com.aipose.camera.posematch.ui.common.safeTopSystemBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,9 +17,10 @@ import com.aipose.camera.posematch.ads.EditorScreenBottom
 import com.aipose.camera.posematch.ads.SuccessScreenBottom
 import com.aipose.camera.posematch.ads.rememberPhotoSaveInterstitial
 import com.aipose.camera.posematch.ads.rememberScreenAds
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
-import com.aipose.camera.posematch.ui.common.PoseGlows
+import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
+import com.aipose.camera.posematch.ui.common.safeTopSystemBarsPadding
 import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.screens.photoEdit.components.AdjustPanel
 import com.aipose.camera.posematch.ui.screens.photoEdit.components.CropPanel
@@ -59,7 +58,7 @@ fun PhotoEditScreen(
         }
     }
 
-    PoseGlowBackground(glows = PoseGlows.PhotoEdit) {
+    PoseScreenBackground() {
         Column(
             modifier = Modifier
                 .fillMaxHeight()
@@ -69,10 +68,14 @@ fun PhotoEditScreen(
         ) {
             PhotoEditTopBar(
                 isSaving = uiState.isSaving,
+                canUndo = uiState.history.canUndo,
+                canRedo = uiState.history.canRedo,
                 onDiscard = {
                     viewModel.discard()
                     navController.popBackStack()
                 },
+                onUndo = viewModel::undo,
+                onRedo = viewModel::redo,
                 onReset = viewModel::reset,
                 onSave = viewModel::save,
             )
@@ -85,19 +88,15 @@ fun PhotoEditScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp),
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
             )
 
-            PhotoEditTabRow(
-                selectedTab = uiState.selectedTab,
-                onTabSelected = viewModel::selectTab,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             when (uiState.selectedTab) {
                 PhotoEditTab.Filters -> FiltersPanel(
+                    imagePath = draft.imagePath,
+                    filterGrades = uiState.filterGrades,
                     selectedFilter = uiState.selectedFilter,
                     intensity = uiState.filterIntensity,
                     onFilterSelected = viewModel::selectFilter,
@@ -110,7 +109,7 @@ fun PhotoEditScreen(
                     isToolTouched = uiState::isToolTouched,
                     onToolSelected = viewModel::selectTool,
                     onValueChange = viewModel::setActiveToolValue,
-                    onResetAdjustments = viewModel::resetAdjustments,
+                    onResetTool = viewModel::resetActiveTool,
                 )
 
                 PhotoEditTab.Crop -> CropPanel(
@@ -122,7 +121,11 @@ fun PhotoEditScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            PhotoEditTabRow(
+                selectedTab = uiState.selectedTab,
+                onTabSelected = viewModel::selectTab,
+                modifier = Modifier.padding(top = 4.dp),
+            )
 
             AdsSlot(placement = AdPlacement.EditorScreenBottom)
         }

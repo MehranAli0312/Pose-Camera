@@ -9,14 +9,12 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import com.aipose.camera.posematch.ui.common.fitDesignSize
 import com.aipose.camera.posematch.ui.common.poseRaisedCard
-import com.aipose.camera.posematch.ui.theme.PoseShadow
 import com.aipose.camera.posematch.ui.theme.PoseSurface
 
 internal val StagePanelWidth = 310.dp
 internal val StagePanelHeight = 356.dp
 
 private val StageCorner = 28.dp
-private const val STAGE_SHADOW_ALPHA = 0.45f
 private const val STAGE_BORDER_ALPHA = 0.09f
 
 @Composable
@@ -30,8 +28,6 @@ internal fun OnboardStagePanel(
             .poseRaisedCard(
                 cornerRadius = StageCorner,
                 brush = SolidColor(PoseSurface),
-                shadowColor = PoseShadow,
-                shadowAlpha = STAGE_SHADOW_ALPHA,
                 borderColor = Color.White.copy(alpha = STAGE_BORDER_ALPHA),
             ),
         content = content,

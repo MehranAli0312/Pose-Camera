@@ -19,7 +19,7 @@ import com.aipose.camera.posematch.ui.common.bounceClick
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 
 internal val CameraTopBarButtonSize = 40.dp
-private val GlyphSize = 20.dp
+private val GlyphSize = 18.dp
 
 @Composable
 internal fun CameraTopBarButton(

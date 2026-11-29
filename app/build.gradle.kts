@@ -16,8 +16,8 @@ android {
         minSdk = 24
         targetSdk = 37
 
-        versionCode = 16
-        versionName = "0.1.6"
+        versionCode = 20
+        versionName = "0.2.0"
     }
 
     buildTypes {
@@ -49,6 +49,13 @@ android {
             enableSplit = false
         }
     }
+    assetPacks += ":pose_images"
+    dynamicFeatures += ":pose_detection"
+    sourceSets {
+        getByName("debug") {
+            assets.directories.add("../pose_images/src/main/assets")
+        }
+    }
 }
 
 dependencies {
@@ -58,6 +65,7 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.play.asset.delivery.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.lifecycle.runtime.compose)
@@ -65,6 +73,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.ui.text.google.fonts)
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
@@ -80,7 +89,8 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
 
-    implementation(libs.mlkit.pose)
+    implementation(libs.play.feature.delivery.ktx)
+    implementation(libs.androidx.exifinterface)
 
     implementation(libs.androidx.room.runtime)
     "ksp"(libs.androidx.room.compiler)

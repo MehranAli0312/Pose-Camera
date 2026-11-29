@@ -131,7 +131,7 @@ fun LocalizeScreen(
 
     val applyAndNavigate: () -> Unit = {
         if (launchFlow != null) {
-            missedSplashAd.showThen(continueWhenShown = false) {
+            missedSplashAd.showAtLanguageDoneThen {
                 coroutineScope.launch {
                     if (isFirstSession) splashViewModel.writeSplashStatus()
                     splashViewModel.trackScreen(AnalyticsEvent.LanguageSelected)

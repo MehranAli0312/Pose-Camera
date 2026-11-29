@@ -1,7 +1,12 @@
 package com.aipose.camera.posematch.ui.firebaseRemote
 
 import com.aipose.camera.posematch.ads.CameraScreenBottom
+import com.aipose.camera.posematch.ads.CaptureAlbumScreenBottom
+import com.aipose.camera.posematch.ads.CaptureDetailScreenBottom
+import com.aipose.camera.posematch.ads.CollectionsScreenBottom
 import com.aipose.camera.posematch.ads.EditorScreenBottom
+import com.aipose.camera.posematch.ads.SettingsScreenBottom
+import com.aipose.camera.posematch.ads.HomeBottom
 import com.aipose.camera.posematch.ads.HomeInlineNative
 import com.aipose.camera.posematch.ads.HomeScreenBottom
 import com.aipose.camera.posematch.ads.LanguageScreenBottom
@@ -43,10 +48,26 @@ data class AdsRemoteConfig(
     val cameraScreenBottomAd: Int = AdRemoteStyles.OFF,
     @SerialName("editor_screen_bottom_ad")
     val editorScreenBottomAd: Int = AdRemoteStyles.OFF,
+    @SerialName("collections_screen_bottom_ad")
+    val collectionsScreenBottomAd: Int = AdRemoteStyles.OFF,
+    @SerialName("capture_album_screen_bottom_ad")
+    val captureAlbumScreenBottomAd: Int = AdRemoteStyles.OFF,
+    @SerialName("capture_detail_screen_bottom_ad")
+    val captureDetailScreenBottomAd: Int = AdRemoteStyles.OFF,
+    @SerialName("settings_screen_bottom_ad")
+    val settingsScreenBottomAd: Int = AdRemoteStyles.OFF,
     @SerialName("pose_album_native_ad")
     val poseAlbumNativeAd: Int = AdRemoteStyles.OFF,
+    @SerialName("home_bottom_ad")
+    val homeBottomAd: Int = AdRemoteStyles.OFF,
     @SerialName("home_inline_native_ad")
     val homeInlineNativeAd: Int = AdRemoteStyles.OFF,
+    @SerialName("home_inline_ad_first_row")
+    val homeInlineAdFirstRow: Int = DEFAULT_HOME_INLINE_AD_FIRST_ROW,
+    @SerialName("home_inline_ad_every_rows")
+    val homeInlineAdEveryRows: Int = DEFAULT_HOME_INLINE_AD_EVERY_ROWS,
+    @SerialName("home_inline_ad_max")
+    val homeInlineAdMax: Int = DEFAULT_HOME_INLINE_AD_MAX,
     @SerialName("app_open_on_resume")
     val appOpenOnResume: Boolean = false,
     @SerialName("app_open_load_timeout_sec")
@@ -55,8 +76,8 @@ data class AdsRemoteConfig(
     val splashAdMaxWaitSeconds: Long = DEFAULT_SPLASH_AD_MAX_WAIT_SECONDS,
     @SerialName("inner_interstitial")
     val innerInterstitial: Boolean = false,
-    @SerialName("inner_interstitial_capping_sec")
-    val innerInterstitialCappingSeconds: Long = DEFAULT_INNER_INTERSTITIAL_CAPPING_SECONDS,
+    @SerialName("inner_interstitial_click_count")
+    val innerInterstitialClickCount: Int = DEFAULT_INNER_INTERSTITIAL_CLICK_COUNT,
     @SerialName("inner_interstitial_splash_fallback")
     val innerInterstitialSplashFallback: Boolean = true,
     @SerialName("photo_save_interstitial")
@@ -69,6 +90,8 @@ data class AdsRemoteConfig(
     val rewardedFallbackWaitSeconds: Long = DEFAULT_REWARDED_FALLBACK_WAIT_SECONDS,
     @SerialName("premium_feature_dialog")
     val premiumFeatureDialog: PremiumFeatureDialogMode = PremiumFeatureDialogMode.Off,
+    @SerialName("locked_pose_indexes")
+    val lockedPoseIndexes: Map<String, List<Int>> = emptyMap(),
     @SerialName("premium_close_delay_sec")
     val premiumCloseDelaySeconds: Long = DEFAULT_PREMIUM_CLOSE_DELAY_SECONDS,
     @SerialName("premium_close_position")
@@ -118,6 +141,21 @@ data class AdsRemoteConfig(
         AdPlacement.EditorScreenBottom ->
             AdRemoteStyles.bannerOrNative(editorScreenBottomAd)
 
+        AdPlacement.HomeBottom ->
+            AdRemoteStyles.bannerOrNative(homeBottomAd)
+
+        AdPlacement.CollectionsScreenBottom ->
+            AdRemoteStyles.bannerOrNative(collectionsScreenBottomAd)
+
+        AdPlacement.CaptureAlbumScreenBottom ->
+            AdRemoteStyles.bannerOrNative(captureAlbumScreenBottomAd)
+
+        AdPlacement.CaptureDetailScreenBottom ->
+            AdRemoteStyles.bannerOrNative(captureDetailScreenBottomAd)
+
+        AdPlacement.SettingsScreenBottom ->
+            AdRemoteStyles.bannerOrNative(settingsScreenBottomAd)
+
         AdPlacement.PoseAlbumInlineFirst,
         AdPlacement.PoseAlbumInlineSecond,
         -> AdRemoteStyles.bannerOrNative(poseAlbumNativeAd)
@@ -134,8 +172,22 @@ data class AdsRemoteConfig(
         else -> AdSlotStyle.Hidden
     }
 
+    val innerInterstitialClicksPerAd: Int
+        get() = innerInterstitialClickCount.coerceIn(MIN_INNER_INTERSTITIAL_CLICK_COUNT, MAX_INNER_INTERSTITIAL_CLICK_COUNT)
+
+    val homeInlineAdRules: HomeInlineAdRules
+        get() = HomeInlineAdRules(
+            style = AdRemoteStyles.bannerOrNative(homeInlineNativeAd),
+            firstAdAfterRows = homeInlineAdFirstRow.coerceIn(MIN_HOME_INLINE_AD_ROWS, MAX_HOME_INLINE_AD_ROWS),
+            adEveryRows = homeInlineAdEveryRows.coerceIn(MIN_HOME_INLINE_AD_ROWS, MAX_HOME_INLINE_AD_ROWS),
+            maxAds = homeInlineAdMax.coerceIn(0, MAX_HOME_INLINE_ADS),
+        )
+
     val premiumCloseDelay: Int
         get() = premiumCloseDelaySeconds.coerceIn(0L, MAX_PREMIUM_CLOSE_DELAY_SECONDS).toInt()
+
+    val lockedPoseIndexesByCategory: Map<String, Set<Int>>
+        get() = lockedPoseIndexes.mapValues { (_, indexes) -> indexes.toSet() }
 
     val onboardingNativeCloseDelay: Int
         get() = onboardingNativeCloseDelaySeconds
@@ -165,7 +217,9 @@ data class AdsRemoteConfig(
     fun toJson(): String = json.encodeToString(serializer(), this)
 
     companion object {
-        const val DEFAULT_INNER_INTERSTITIAL_CAPPING_SECONDS = 45L
+        const val DEFAULT_INNER_INTERSTITIAL_CLICK_COUNT = 3
+        private const val MIN_INNER_INTERSTITIAL_CLICK_COUNT = 1
+        private const val MAX_INNER_INTERSTITIAL_CLICK_COUNT = 50
         const val DEFAULT_PREMIUM_CLOSE_DELAY_SECONDS = 0L
         const val DEFAULT_APP_OPEN_LOAD_TIMEOUT_SECONDS = 8L
         const val DEFAULT_SPLASH_AD_MAX_WAIT_SECONDS = 12L
@@ -175,6 +229,12 @@ data class AdsRemoteConfig(
         const val DEFAULT_ONBOARDING_NATIVE_CLOSE_DELAY_SECONDS = 0L
         private const val MAX_PREMIUM_CLOSE_DELAY_SECONDS = 30L
         private const val MAX_ONBOARDING_NATIVE_CLOSE_DELAY_SECONDS = 30L
+        const val DEFAULT_HOME_INLINE_AD_FIRST_ROW = 1
+        const val DEFAULT_HOME_INLINE_AD_EVERY_ROWS = 3
+        const val DEFAULT_HOME_INLINE_AD_MAX = 2
+        private const val MIN_HOME_INLINE_AD_ROWS = 1
+        private const val MAX_HOME_INLINE_AD_ROWS = 50
+        private const val MAX_HOME_INLINE_ADS = 10
         private const val MIN_AD_WAIT_SECONDS = 1L
         private const val MAX_APP_OPEN_LOAD_TIMEOUT_SECONDS = 20L
         private const val MAX_SPLASH_AD_WAIT_SECONDS = 30L

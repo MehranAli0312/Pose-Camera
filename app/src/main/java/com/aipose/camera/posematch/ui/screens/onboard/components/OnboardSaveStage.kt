@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.screens.onboard.data.ONBOARD_SAVED_MATCH_PERCENT
-import com.aipose.camera.posematch.ui.theme.PoseEmerald400
 import com.aipose.camera.posematch.ui.theme.PoseEmerald600
 import com.aipose.camera.posematch.ui.theme.PoseFilterCoolBottom
 import com.aipose.camera.posematch.ui.theme.PoseFilterMonoBottom
@@ -76,7 +75,6 @@ private const val SAVED_FILL_ALPHA = 0.55f
 private const val SAVED_BORDER_ALPHA = 0.16f
 private const val SWATCH_GRADIENT_SKEW = 0.4f
 
-private val EmeraldStops = listOf(PoseEmerald400, PoseEmerald600)
 
 private val FilterSwatches = listOf(
     PoseFilterPearlTop to PoseFilterPearlBottom,
@@ -119,7 +117,7 @@ private fun BoxScope.MatchBadge() {
             .offset(x = MatchBadgeStart, y = MatchBadgeTop)
             .height(MatchBadgeHeight)
             .clip(MatchBadgeShape)
-            .background(diagonalGradient(EmeraldStops, MatchBadgeHeight))
+            .background(PoseEmerald600)
             .padding(horizontal = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -187,7 +185,7 @@ private fun BoxScope.SavedPill() {
             modifier = Modifier
                 .size(SavedBubbleSize)
                 .clip(CircleShape)
-                .background(diagonalGradient(EmeraldStops, SavedBubbleSize)),
+                .background(PoseEmerald600),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

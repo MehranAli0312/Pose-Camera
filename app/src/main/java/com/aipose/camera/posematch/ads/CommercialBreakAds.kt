@@ -33,6 +33,7 @@ class CommercialBreakAds(
         onContinue: () -> Unit,
     ) {
         if (!isRunning.compareAndSet(false, true)) {
+            onResult(AdResult.NotEligible)
             onContinue()
             return
         }

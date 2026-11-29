@@ -13,13 +13,16 @@ class MissedSplashAdTrigger internal constructor(
     private val ads: ScreenAds,
     private val activity: ComponentActivity?,
 ) {
-    fun showThen(continueWhenShown: Boolean = true, onContinue: () -> Unit) =
-        missedSplashAd.showThen(ads, continueWhenShown, onContinue)
+    fun showAtLanguageDoneThen(onContinue: () -> Unit) =
+        missedSplashAd.showAtLanguageDoneThen(ads, onContinue)
 
-    fun onOnboardStarted() = missedSplashAd.onOnboardStarted()
+    fun showAtOnboardEndThen(showPremiumAfterOnboarding: Boolean, onContinue: () -> Unit) =
+        missedSplashAd.showAtOnboardEndThen(ads, activity, showPremiumAfterOnboarding, onContinue)
 
-    fun showAtOnboardEndThen(onContinue: () -> Unit) =
-        missedSplashAd.showAtOnboardEndThen(ads, activity, onContinue)
+    fun prepareOnboardEndInterstitial() = missedSplashAd.prepareOnboardEndInterstitial(ads)
+
+    fun showAtPremiumExitThen(onContinue: () -> Unit) =
+        missedSplashAd.showAtPremiumExitThen(ads, activity, onContinue)
 
     fun clear() = missedSplashAd.clear()
 }

@@ -20,9 +20,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ui.common.GlossyIconBadge
+import com.aipose.camera.posematch.ui.common.PoseIconBadge
 import com.aipose.camera.posematch.ui.common.click
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 import com.aipose.camera.posematch.ui.theme.PoseTextFaint
 import com.aipose.camera.posematch.ui.theme.PoseVioletLight
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
@@ -41,7 +41,7 @@ private val ValueSize = 12.sp
 @Composable
 internal fun SettingRow(
     @DrawableRes iconRes: Int,
-    palette: GlossyBadgePalette,
+    palette: PoseBadgePalette,
     title: String,
     modifier: Modifier = Modifier,
     value: String? = null,
@@ -55,7 +55,7 @@ internal fun SettingRow(
             .padding(start = RowStartPadding, end = RowEndPadding, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GlossyIconBadge(
+        PoseIconBadge(
             iconRes = iconRes,
             palette = palette,
             size = BadgeSize,

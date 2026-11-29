@@ -29,11 +29,13 @@ internal class PreparedSlotController(
 
     private val jobs = ConcurrentHashMap<String, Job>()
 
+    private val dismissedUntilReleased: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     fun state(placement: AdPlacement): StateFlow<PreparedSlotAd> = slot(placement).asStateFlow()
 
     fun prepare(placement: AdPlacement, style: AdSlotStyle) {
         val key = placement.id
-        if (style == AdSlotStyle.Hidden) {
+        if (style == AdSlotStyle.Hidden || key in dismissedUntilReleased) {
             clear(placement)
             return
         }
@@ -51,7 +53,7 @@ internal class PreparedSlotController(
         val slot = slot(placement)
         val consumed = synchronized(slot) { slot.compareAndSet(shown, PreparedSlotAd.Empty) }
         if (!consumed) return
-        release(shown)
+        shown.release()
         if (!prepareNext) {
             log.d("Prepared slot ${placement.id} consumed, host is finishing")
             return
@@ -61,12 +63,21 @@ internal class PreparedSlotController(
         prepare(placement, style)
     }
 
+    fun dismiss(placement: AdPlacement) {
+        val shown = slot(placement).value as? PreparedSlotAd.Native ?: return
+        dismissedUntilReleased += placement.id
+        natives.discard(shown.ad)
+        clear(placement)
+    }
+
     fun abandon(placement: AdPlacement) {
         log.d("Prepared slot ${placement.id} abandoned, host is finishing")
+        dismissedUntilReleased -= placement.id
         clear(placement)
     }
 
     fun destroy() {
+        dismissedUntilReleased.clear()
         slots.keys.toList().forEach { key -> clear(AdPlacement(key)) }
     }
 
@@ -82,7 +93,7 @@ internal class PreparedSlotController(
             slot.value = PreparedSlotAd.Empty
             next to old
         }
-        release(previous)
+        previous.release()
         return generation
     }
 
@@ -106,13 +117,14 @@ internal class PreparedSlotController(
         generation: Int,
     ): PreparedSlotAd? {
         val widthDp = banners.screenWidthDp()
-        val adSize = banners.adSizeFor(style, widthDp)
-        if (!publish(placement, generation, PreparedSlotAd.Loading(adSize.height))) return null
+        val requestedAdSize = banners.adSizeFor(style, widthDp)
+        if (!publish(placement, generation, PreparedSlotAd.Loading(requestedAdSize.height))) return null
         val ad = banners.load(placement, style, widthDp) ?: return null
+        val displayedAdSize = ad.getAdSize()
         return PreparedSlotAd.Banner(
             ad = ad,
-            widthDp = adSize.width,
-            heightDp = adSize.height,
+            widthDp = displayedAdSize.width,
+            heightDp = displayedAdSize.height,
             loadedAt = banners.loadedAt(ad) ?: SystemClock.elapsedRealtime(),
         )
     }
@@ -125,11 +137,7 @@ internal class PreparedSlotController(
         val loading = PreparedSlotAd.Loading(NativeAdTemplateRegistry.placeholderHeightDp(design))
         if (!publish(placement, generation, loading)) return null
         val ad = natives.load(placement) ?: return null
-        return PreparedSlotAd.Native(
-            ad,
-            design,
-            natives.loadedAt(ad) ?: SystemClock.elapsedRealtime(),
-        )
+        return PreparedSlotAd.Native(ad, design, natives.loadedAt(ad) ?: SystemClock.elapsedRealtime())
     }
 
     private fun publish(placement: AdPlacement, generation: Int, value: PreparedSlotAd): Boolean {
@@ -139,7 +147,7 @@ internal class PreparedSlotController(
             if (current) slot.value = value
             current
         }
-        if (!accepted) release(value)
+        if (!accepted) value.release()
         return accepted
     }
 
@@ -155,10 +163,10 @@ internal class PreparedSlotController(
         return SystemClock.elapsedRealtime() - loadedAt < PREPARED_AD_TTL_MS
     }
 
-    private fun release(ad: PreparedSlotAd) {
-        when (ad) {
-            is PreparedSlotAd.Banner -> banners.recycle(ad.ad)
-            is PreparedSlotAd.Native -> natives.recycle(ad.ad)
+    private fun PreparedSlotAd.release() {
+        when (this) {
+            is PreparedSlotAd.Banner -> banners.recycle(ad)
+            is PreparedSlotAd.Native -> natives.recycle(ad)
             else -> Unit
         }
     }

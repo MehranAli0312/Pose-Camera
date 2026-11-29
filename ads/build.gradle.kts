@@ -14,6 +14,7 @@ android {
     }
 
     testOptions {
+        unitTests.isReturnDefaultValues = true
         targetSdk = 37
     }
 
@@ -93,6 +94,11 @@ kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
+}
+
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-ads")
+    exclude(group = "com.google.android.gms", module = "play-services-ads-lite")
 }
 
 dependencies {

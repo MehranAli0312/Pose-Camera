@@ -1,5 +1,6 @@
 package com.aipose.camera.posematch.di
 
+import com.aipose.camera.posematch.data.repoImpl.NetworkStatusRepositoryImpl
 import com.aipose.camera.posematch.data.repoImpl.AnalyticsRepositoryImpl
 import com.aipose.camera.posematch.data.repoImpl.CameraSettingsRepositoryImpl
 import com.aipose.camera.posematch.data.repoImpl.CaptureLocationRepositoryImpl
@@ -13,6 +14,7 @@ import com.aipose.camera.posematch.data.repoImpl.PoseRepositoryImpl
 import com.aipose.camera.posematch.data.repoImpl.PremiumRepositoryImpl
 import com.aipose.camera.posematch.data.repoImpl.RateUsRepositoryImpl
 import com.aipose.camera.posematch.data.repoImpl.SplashStatusRepositoryImpl
+import com.aipose.camera.posematch.domain.repo.NetworkStatusRepository
 import com.aipose.camera.posematch.domain.repo.AnalyticsRepository
 import com.aipose.camera.posematch.domain.repo.CameraSettingsRepository
 import com.aipose.camera.posematch.domain.repo.CaptureLocationRepository
@@ -32,17 +34,19 @@ val repositoryModule = module {
     single<SplashStatusRepository> { SplashStatusRepositoryImpl(get()) }
     single<LanguageRepository> { LanguageRepositoryImpl(get()) }
     single<FavoritePoseRepository> { FavoritePoseRepositoryImpl(get()) }
+    single<NetworkStatusRepository> { NetworkStatusRepositoryImpl(get()) }
     single<RateUsRepository> { RateUsRepositoryImpl(get()) }
     single<CameraSettingsRepository> { CameraSettingsRepositoryImpl(get()) }
     single<AnalyticsRepository> { AnalyticsRepositoryImpl(get(), get()) }
     single<PoseRepository> {
         PoseRepositoryImpl(
             assetDataSource = get(),
+            imageAssetDataSource = get(),
             importedFileDataSource = get(),
             imageDataSource = get(),
             shareDataSource = get(),
             customPoseDao = get(),
-            poseDetector = get()
+            poseDetectionModule = get()
         )
     }
     single<PoseLockRepository> { PoseLockRepositoryImpl(get()) }

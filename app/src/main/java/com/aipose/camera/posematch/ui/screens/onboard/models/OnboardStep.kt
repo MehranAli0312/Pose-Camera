@@ -2,7 +2,6 @@ package com.aipose.camera.posematch.ui.screens.onboard.models
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.graphics.Color
 
 internal enum class OnboardStage {
     PickPose,
@@ -16,6 +15,4 @@ internal data class OnboardStep(
     @StringRes val titleRes: Int,
     @StringRes val descriptionRes: Int,
     @StringRes val ctaRes: Int,
-    val ambientAccent: Color,
-    val ambientAccentAlpha: Float,
 )

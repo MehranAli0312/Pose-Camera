@@ -5,7 +5,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.ui.res.stringResource
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.common.PoseDialog
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 
 @Composable
 fun ExitPopUp(
@@ -16,7 +16,7 @@ fun ExitPopUp(
 
     PoseDialog(
         iconRes = R.drawable.ic_pose_exit,
-        iconPalette = GlossyBadgePalette.HeroCta,
+        iconPalette = PoseBadgePalette.HeroCta,
         title = stringResource(R.string.exitApp),
         message = stringResource(R.string.exitAppDescription),
         confirmLabel = stringResource(R.string.yes),

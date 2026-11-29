@@ -25,8 +25,7 @@ fun NavController.popBackStackOnClick() {
     if (acceptNavigationClick()) popBackStack()
 }
 
-fun NavController.navigateFromHome(route: String) {
-    if (!acceptNavigationClick()) return
+fun NavController.navigateAboveHome(route: String) {
     navigate(route) {
         popUpTo(NavRoute.HomeScreenRoute.route)
         launchSingleTop = true

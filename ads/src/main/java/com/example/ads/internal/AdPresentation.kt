@@ -1,13 +1,9 @@
 package com.example.ads.internal
 
-import com.example.ads.AdEventType
 import com.example.ads.AdResult
 import kotlinx.coroutines.CompletableDeferred
 
-internal class AdPresentation(
-    private val onShownCallback: () -> Unit = {},
-    private val onEvent: (AdEventType) -> Unit = {},
-) {
+internal class AdPresentation(private val onShownCallback: () -> Unit = {}) {
 
     private val completion = CompletableDeferred<AdResult>()
 
@@ -15,12 +11,7 @@ internal class AdPresentation(
     private var reward: AdResult.Rewarded? = null
 
     fun onShown() {
-        onEvent(AdEventType.SHOWN)
         onShownCallback()
-    }
-
-    fun onClicked() {
-        onEvent(AdEventType.CLICKED)
     }
 
     fun onReward(type: String, amount: Int) {
@@ -32,7 +23,6 @@ internal class AdPresentation(
     }
 
     fun onFailed(message: String) {
-        onEvent(AdEventType.SHOW_FAILED)
         completion.complete(AdResult.Failed(message))
     }
 

@@ -3,4 +3,6 @@
     <string name="ads_advertisement_label">Advertisement</string>
     <string name="ads_attribution_label" translatable="false">Ad</string>
     <string name="ads_placeholder_rating" translatable="false">5 ★</string>
+    <string name="ads_collapse_ad">Collapse ad</string>
+    <string name="ads_close_ad">Close ad</string>
 </resources>

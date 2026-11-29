@@ -17,8 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ui.common.GlossyIconBadge
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.common.PoseIconBadge
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 import com.aipose.camera.posematch.ui.theme.LocalAppPalette
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 
@@ -34,9 +34,9 @@ internal fun FavoritePosesEmptyState(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        GlossyIconBadge(
+        PoseIconBadge(
             iconRes = R.drawable.ic_pose_heart_row,
-            palette = GlossyBadgePalette.Pink,
+            palette = PoseBadgePalette.Pink,
             size = BadgeSize,
             glyphSize = GlyphSize,
         )

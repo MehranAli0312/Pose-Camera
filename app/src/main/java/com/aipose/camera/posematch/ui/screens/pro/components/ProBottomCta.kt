@@ -18,7 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -33,7 +33,6 @@ import com.aipose.camera.posematch.ui.common.pulseScale
 import com.aipose.camera.posematch.ui.common.rememberThrottledClick
 import com.aipose.camera.posematch.ui.screens.pro.models.ProPlansState
 import com.aipose.camera.posematch.ui.theme.Indigo
-import com.aipose.camera.posematch.ui.theme.PosePremiumCtaDeep
 
 private val CtaHeight = 56.dp
 private val CtaCornerRadius = 28.dp
@@ -43,7 +42,7 @@ private const val FOOTNOTE_ALPHA = 0.7f
 private const val FOOTER_LINK_ALPHA = 0.8f
 private const val FOOTER_SEPARATOR_ALPHA = 0.35f
 
-private val CtaBrush = Brush.verticalGradient(listOf(Indigo, PosePremiumCtaDeep))
+private val CtaBrush = SolidColor(Indigo)
 
 @Composable
 internal fun ProBottomCta(

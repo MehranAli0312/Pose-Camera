@@ -2,4 +2,6 @@
 <resources>
     <string name="ads_attribution_label">Anuncio</string>
     <string name="ads_advertisement_label">Publicidad</string>
+    <string name="ads_collapse_ad">Contraer anuncio</string>
+    <string name="ads_close_ad">Cerrar anuncio</string>
 </resources>

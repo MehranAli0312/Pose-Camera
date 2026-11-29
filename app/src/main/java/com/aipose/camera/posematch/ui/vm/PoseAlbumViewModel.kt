@@ -2,12 +2,15 @@ package com.aipose.camera.posematch.ui.vm
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsAction
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsSource
 import com.aipose.camera.posematch.domain.models.AnalyticsEvent
 import com.aipose.camera.posematch.domain.models.Pose
 import com.aipose.camera.posematch.domain.models.PoseLockAccess
 import com.aipose.camera.posematch.domain.usecase.FavoritePoseUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
+import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
 import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.models.PoseCategories
@@ -37,6 +40,7 @@ class PoseAlbumViewModel(
     private val favoritePoseUseCase: FavoritePoseUseCase,
     private val poseLockUseCase: PoseLockUseCase,
     private val trackEventUseCase: TrackEventUseCase,
+    private val poseAnalyticsUseCase: PoseAnalyticsUseCase,
 ) : ViewModel() {
 
     init {
@@ -117,10 +121,17 @@ class PoseAlbumViewModel(
         controls.value = controls.value.copy(lockedPose = null)
     }
 
+    fun onPoseClicked(pose: Pose) {
+        viewModelScope.launch {
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.Click, pose, PoseAnalyticsSource.PoseAlbum)
+        }
+    }
+
     fun unlockAfterRewardedAd(pose: Pose) {
         controls.value = controls.value.copy(lockedPose = null)
         viewModelScope.launch {
             poseLockUseCase.unlockWithRewardedAd(pose.id)
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.UnlockSuccess, pose, PoseAnalyticsSource.PoseAlbum)
             _unlockedPoseToOpen.value = pose.id
         }
     }

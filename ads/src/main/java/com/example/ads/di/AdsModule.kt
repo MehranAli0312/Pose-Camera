@@ -1,7 +1,6 @@
 package com.example.ads.di
 
 import com.example.ads.AdsManager
-import com.example.ads.internal.AdEventReporter
 import com.example.ads.internal.AdGate
 import com.example.ads.internal.AdsLog
 import com.example.ads.internal.AdsRuntimeState
@@ -14,9 +13,11 @@ import com.example.ads.internal.NetworkChecker
 import com.example.ads.internal.PreparedSlotController
 import com.example.ads.internal.SdkInitializer
 import com.example.ads.lifecycle.AdsAppLifecycleObserver
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.plus
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -25,20 +26,25 @@ internal val AdsScopeQualifier = named("ads-scope")
 
 val adsModule = module {
 
-    single(AdsScopeQualifier) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+    single(AdsScopeQualifier) {
+        val log: AdsLog = get()
+        val backgroundFailureHandler = CoroutineExceptionHandler { _, error ->
+            log.w("Ads background task failed", error)
+        }
+        CoroutineScope(SupervisorJob() + Dispatchers.Default + backgroundFailureHandler)
+    }
 
     single { AdsLog(get()) }
     single { AdsRuntimeState() }
     single { NetworkChecker(androidContext()) }
-    single { AdEventReporter(get(), get()) }
 
     single { AdGate(get(), get(), get(), get(), get(), get()) }
 
     single { ConsentManager(androidContext(), get()) }
     single { SdkInitializer(androidContext(), get(), get(), get()) }
 
-    single { BannerAdController(androidContext(), get(AdsScopeQualifier), get(), get(), get()) }
-    single { NativeAdController(get(AdsScopeQualifier), get(), get(), get()) }
+    single { BannerAdController(androidContext(), get(AdsScopeQualifier), get(), get(), get(), get()) }
+    single { NativeAdController(get(AdsScopeQualifier), get(), get(), get(), get()) }
     single { FullScreenAdController(get(AdsScopeQualifier), get(), get(), get(), get()) }
     single { PreparedSlotController(get(AdsScopeQualifier), get(), get(), get()) }
 
@@ -49,8 +55,8 @@ val adsModule = module {
             initializer = get(),
             consentManager = get(),
             fullScreenAds = get(),
-            bannerAds = get(),
             nativeAds = get(),
+            bannerAds = get(),
             preparedSlots = get(),
             slotStyles = get(),
             proStatusProvider = get(),

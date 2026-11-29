@@ -31,10 +31,10 @@ import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ads.rememberPoseAlbumNativeAds
 import com.aipose.camera.posematch.ui.common.PoseScreenGutter
 import com.aipose.camera.posematch.ui.common.poseScreenPadding
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
-import com.aipose.camera.posematch.ui.common.PoseGlows
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.StudioSearchField
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
+import com.aipose.camera.posematch.ui.common.rememberPoseCameraOpener
 import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.graph.navigateOnClick
 import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
@@ -67,6 +67,7 @@ fun PoseAlbumScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val nativeAds = rememberPoseAlbumNativeAds()
+    val openPoseCamera = rememberPoseCameraOpener(navController)
 
     LaunchedEffect(category) { viewModel.onCategoryRequested(category) }
 
@@ -78,7 +79,7 @@ fun PoseAlbumScreen(
 
     val content = uiState as? PoseAlbumUiState.Content
 
-    PoseGlowBackground(glows = PoseGlows.Collections) {
+    PoseScreenBackground() {
         Column(
             modifier = Modifier
                 .fillMaxHeight()
@@ -153,12 +154,11 @@ fun PoseAlbumScreen(
                             content = content,
                             adLayout = adLayout,
                             onPoseClick = { pose, isLocked ->
+                                viewModel.onPoseClicked(pose)
                                 if (isLocked) {
                                     viewModel.showLockedPose(pose)
                                 } else {
-                                    navController.navigateOnClick(
-                                        NavRoute.CameraScreenRoute.routeFor(pose.id)
-                                    )
+                                    openPoseCamera(pose.id)
                                 }
                             },
                             onToggleSaved = viewModel::toggleSaved,
@@ -174,6 +174,7 @@ fun PoseAlbumScreen(
         PremiumFeatureBottomSheet(
             pose = lockedPose,
             onRewardEarned = { viewModel.unlockAfterRewardedAd(lockedPose) },
+            onAdShown = viewModel::dismissLockedPose,
             onGoPremiumClick = {
                 viewModel.dismissLockedPose()
                 navController.navigateOnClick(NavRoute.ProScreenRoute.route)

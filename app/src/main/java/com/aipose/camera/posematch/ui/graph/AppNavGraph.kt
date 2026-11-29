@@ -85,14 +85,23 @@ private fun addStartPremiumScreen(
         val launchFlow = backStackEntry.launchFlow()
         val missedSplashAd = rememberMissedSplashAd()
         val launchFlowAds: LaunchFlowAds = koinInject()
+        val continuesToHome = (launchFlow.steps.firstOrNull() ?: LaunchStep.Home) == LaunchStep.Home
         PremiumScreen(
             navController = navParentController,
             onClose = {
                 if (navParentController.acceptNavigationClick()) {
-                    missedSplashAd.showThen {
+                    if (continuesToHome) {
+                        missedSplashAd.showAtPremiumExitThen {
+                            navParentController.navigateLaunchFlow(launchFlow, launchFlowAds)
+                        }
+                    } else {
                         navParentController.navigateLaunchFlow(launchFlow, launchFlowAds)
                     }
                 }
+            },
+            onPurchased = {
+                missedSplashAd.clear()
+                navParentController.navigateLaunchFlow(launchFlow, launchFlowAds)
             },
         )
     }

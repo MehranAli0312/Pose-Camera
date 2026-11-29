@@ -1,6 +1,7 @@
 package com.aipose.camera.posematch.di
 
 import com.aipose.camera.posematch.data.pose.PoseFrameAnalyzer
+import com.aipose.camera.posematch.ui.vm.ConnectivityViewModel
 import com.aipose.camera.posematch.ui.vm.CameraSettingsViewModel
 import com.aipose.camera.posematch.ui.vm.CaptureAlbumViewModel
 import com.aipose.camera.posematch.ui.vm.SettingsViewModel
@@ -24,6 +25,7 @@ val viewModelModule = module {
     factory { PoseFrameAnalyzer(get()) }
 
     viewModel { SplashViewModel(get(), get(), get()) }
+    viewModel { ConnectivityViewModel(get()) }
     single { LanguageViewModel(get()) }
     single { RateUsViewModel(get()) }
     viewModel {
@@ -34,10 +36,10 @@ val viewModelModule = module {
             trackEventUseCase = get(),
         )
     }
-    viewModel { HomeViewModel(get(), get(), get(), get(), get()) }
-    viewModel { PoseAlbumViewModel(get(), get(), get(), get()) }
-    viewModel { CollectionsViewModel(androidContext(), get(), get(), get(), get(), get(), get()) }
-    viewModel { CaptureAlbumViewModel(androidContext(), get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get(), get(), get()) }
+    viewModel { PoseAlbumViewModel(get(), get(), get(), get(), get()) }
+    viewModel { CollectionsViewModel(androidContext(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { CaptureAlbumViewModel(androidContext(), get(), get()) }
     viewModel { PhotoEditViewModel(get(), get(), get(), get()) }
     viewModel { PhotoSuccessViewModel(get(), get(), get()) }
     viewModel { CameraSettingsViewModel(get()) }
@@ -53,7 +55,8 @@ val viewModelModule = module {
             photoEditUseCase = get(),
             poseLockUseCase = get(),
             poseFrameAnalyzer = get(),
-            trackEventUseCase = get()
+            trackEventUseCase = get(),
+            poseAnalyticsUseCase = get(),
         )
     }
 }

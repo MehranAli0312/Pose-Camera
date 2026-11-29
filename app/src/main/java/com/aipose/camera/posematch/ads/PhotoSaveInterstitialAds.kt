@@ -7,7 +7,6 @@ import com.example.ads.AdsManager
 class PhotoSaveInterstitialAds(
     private val adsManager: AdsManager,
     private val commercialBreakAds: CommercialBreakAds,
-    private val innerInterstitialAds: InnerInterstitialAds,
     private val rewardedUnlockSession: RewardedUnlockSession,
 ) {
 
@@ -29,9 +28,7 @@ class PhotoSaveInterstitialAds(
         commercialBreakAds.showThen(
             activity = activity,
             placement = placement,
-            onResult = { result ->
-                if (result.wasShown) innerInterstitialAds.onOtherFullScreenAdShown()
-            },
+            onResult = {},
             onContinue = onContinue,
         )
     }

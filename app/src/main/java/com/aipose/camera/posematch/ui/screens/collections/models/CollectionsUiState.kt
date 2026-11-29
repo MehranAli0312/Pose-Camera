@@ -9,5 +9,8 @@ sealed interface CollectionsUiState {
         val favoritePoses: List<FavoritePose>,
         val filter: CollectionsFilter,
         val recentPerfectShots: Int,
-    ) : CollectionsUiState
+    ) : CollectionsUiState {
+        val hasItems: Boolean
+            get() = if (filter == CollectionsFilter.Favorite) favoritePoses.isNotEmpty() else albums.isNotEmpty()
+    }
 }

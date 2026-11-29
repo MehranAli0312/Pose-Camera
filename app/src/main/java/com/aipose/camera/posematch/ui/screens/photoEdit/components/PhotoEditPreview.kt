@@ -1,9 +1,6 @@
 package com.aipose.camera.posematch.ui.screens.photoEdit.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,7 +15,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -32,7 +28,7 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-private val CardShape = RoundedCornerShape(24.dp)
+private val CardShape = RoundedCornerShape(12.dp)
 private const val STRAIGHT_ANGLE = 180
 private const val FLIPPED_SCALE = -1f
 
@@ -60,7 +56,7 @@ internal fun PhotoEditPreview(
             modifier = cardModifier
                 .clip(CardShape)
                 .background(PosePhotoScrim)
-                .compareGesture(onCompareChange),
+                .holdToCompare(onCompareChange),
         ) {
             GeometryImage(
                 imagePath = imagePath,
@@ -112,16 +108,4 @@ private fun straightenCoverScale(degrees: Float, aspect: Float): Float {
     val radians = Math.toRadians(abs(degrees).toDouble())
     val longSideRatio = max(aspect, 1f / aspect)
     return (cos(radians) + sin(radians) * longSideRatio).toFloat()
-}
-
-private fun Modifier.compareGesture(onCompareChange: ((Boolean) -> Unit)?): Modifier {
-    if (onCompareChange == null) return this
-    return pointerInput(Unit) {
-        awaitEachGesture {
-            awaitFirstDown(requireUnconsumed = false)
-            onCompareChange(true)
-            waitForUpOrCancellation()
-            onCompareChange(false)
-        }
-    }
 }

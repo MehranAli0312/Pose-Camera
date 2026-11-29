@@ -13,13 +13,12 @@ private const val PROMPT_DELAY_MILLIS = 900L
 @Composable
 fun RateUsPrompt(
     savedShotCount: Int,
-    matchScore: Int,
     viewModel: RateUsViewModel = koinInject(),
 ) {
     val dialogVisible = rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(savedShotCount, matchScore) {
-        if (!viewModel.shouldPrompt(savedShotCount, matchScore)) return@LaunchedEffect
+    LaunchedEffect(savedShotCount) {
+        if (!viewModel.shouldPrompt(savedShotCount)) return@LaunchedEffect
         delay(PROMPT_DELAY_MILLIS)
         viewModel.markPrompted()
         dialogVisible.value = true

@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 import com.aipose.camera.posematch.ui.theme.PoseTextBright
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 
@@ -30,7 +30,6 @@ private val ChipCorner = 18.dp
 private val ChipShape = RoundedCornerShape(ChipCorner)
 private val DefaultGlyphSize = 14.dp
 private const val CHIP_BORDER_ALPHA = 0.1f
-private const val SELECTED_SHADOW_ALPHA = 0.45f
 
 @Composable
 fun PoseFilterChip(
@@ -41,18 +40,11 @@ fun PoseFilterChip(
     @DrawableRes iconRes: Int? = null,
     iconTint: Color? = null,
     glyphSize: Dp = DefaultGlyphSize,
-    iconBadgePalette: GlossyBadgePalette? = null,
-    selectedPalette: GlossyBadgePalette = GlossyBadgePalette.Violet,
+    iconBadgePalette: PoseBadgePalette? = null,
+    selectedPalette: PoseBadgePalette = PoseBadgePalette.Violet,
 ) {
     val surface = if (isSelected) {
-        Modifier.poseGradientPill(
-            palette = selectedPalette,
-            cornerRadius = ChipCorner,
-            shadowAlpha = SELECTED_SHADOW_ALPHA,
-            glossInsetX = 5.dp,
-            glossTop = 3.dp,
-            glossHeight = 16.dp,
-        )
+        Modifier.poseSolidPill(palette = selectedPalette, cornerRadius = ChipCorner)
     } else {
         Modifier.poseRaisedSurface(ChipShape, borderAlpha = CHIP_BORDER_ALPHA)
     }
@@ -68,7 +60,7 @@ fun PoseFilterChip(
     ) {
         if (iconRes != null) {
             if (iconBadgePalette != null) {
-                GlossyIconBadge(
+                PoseIconBadge(
                     iconRes = iconRes,
                     palette = iconBadgePalette,
                     size = glyphSize,

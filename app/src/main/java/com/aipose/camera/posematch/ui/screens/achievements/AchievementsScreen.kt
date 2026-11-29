@@ -20,8 +20,7 @@ import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.common.PoseScreenGutter
 import com.aipose.camera.posematch.ui.common.PoseTopBar
 import com.aipose.camera.posematch.ui.common.poseScreenPadding
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
-import com.aipose.camera.posematch.ui.common.PoseGlows
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
 import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
 import com.aipose.camera.posematch.ui.screens.achievements.components.AchievementBadgeGrid
@@ -40,7 +39,7 @@ fun AchievementsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    PoseGlowBackground(glows = PoseGlows.Achievements) {
+    PoseScreenBackground() {
         Column(
             modifier = Modifier
                 .fillMaxHeight()

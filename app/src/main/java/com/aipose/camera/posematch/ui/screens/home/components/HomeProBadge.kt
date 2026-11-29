@@ -19,8 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -35,11 +33,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ui.screens.pro.components.BADGE_SHADOW_ALPHA
-import com.aipose.camera.posematch.ui.theme.PosePremiumGold
 import com.aipose.camera.posematch.ui.theme.PosePremiumGoldDeep
 import com.aipose.camera.posematch.ui.theme.PosePremiumGoldInk
-import com.aipose.camera.posematch.ui.theme.PosePremiumGoldLight
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 import kotlinx.coroutines.delay
 
@@ -60,15 +55,9 @@ internal fun HomeProBadge(
     Row(
         modifier = modifier
             .height(BadgeHeight)
-            .shadow(
-                elevation = 16.dp,
-                shape = CircleShape,
-                ambientColor = PosePremiumGold.copy(alpha = BADGE_SHADOW_ALPHA),
-                spotColor = PosePremiumGold.copy(alpha = BADGE_SHADOW_ALPHA),
-            )
             .clip(CircleShape)
             .clickable(onClick = onClick)
-            .background(Brush.verticalGradient(listOf(PosePremiumGoldLight, PosePremiumGoldDeep)))
+            .background(PosePremiumGoldDeep)
             .clearAndSetSemantics {
                 this.contentDescription = contentDescription
                 role = Role.Button

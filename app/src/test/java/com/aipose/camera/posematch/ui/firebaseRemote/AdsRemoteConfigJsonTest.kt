@@ -127,11 +127,11 @@ class AdsRemoteConfigJsonTest {
     @Test
     fun quotedValuesAreAcceptedAndNullUsesDefault() {
         val config = AdsRemoteConfig.fromJsonOrNull(
-            """{"inner_interstitial": "true", "inner_interstitial_capping_sec": "30", "splash_ad_max_wait_sec": null}""",
+            """{"inner_interstitial": "true", "inner_interstitial_click_count": "4", "splash_ad_max_wait_sec": null}""",
         )
 
         assertEquals(
-            AdsRemoteConfig(innerInterstitial = true, innerInterstitialCappingSeconds = 30L),
+            AdsRemoteConfig(innerInterstitial = true, innerInterstitialClickCount = 4),
             config,
         )
     }
@@ -167,24 +167,33 @@ class AdsRemoteConfigJsonTest {
           "app_open_on_resume": false,
           "app_open_load_timeout_sec": 8,
           "inner_interstitial": false,
-          "inner_interstitial_capping_sec": 45,
+          "inner_interstitial_click_count": 3,
           "inner_interstitial_splash_fallback": true,
           "photo_save_interstitial": false,
           "inter_load_wait_sec": 5,
           "rewarded_load_wait_sec": 10,
           "rewarded_fallback_wait_sec": 6,
           "home_screen_bottom_ad": 0,
-          "home_screen_bottom_ad_type": 4,
+          "home_screen_bottom_ad_type": 5,
           "language_screen_bottom_ad": 0,
           "onboard_screen_bottom_ad": 0,
           "success_screen_bottom_ad": 0,
           "camera_screen_bottom_ad": 0,
           "editor_screen_bottom_ad": 0,
+          "collections_screen_bottom_ad": 0,
+          "capture_album_screen_bottom_ad": 0,
+          "capture_detail_screen_bottom_ad": 0,
+          "settings_screen_bottom_ad": 0,
           "pose_album_native_ad": 0,
+          "home_bottom_ad": 0,
           "home_inline_native_ad": 0,
+          "home_inline_ad_first_row": 1,
+          "home_inline_ad_every_rows": 3,
+          "home_inline_ad_max": 2,
           "onboarding_full_native_ad": 0,
           "onboarding_full_native_close_delay_sec": 0,
           "premium_feature_dialog": 0,
+          "locked_pose_indexes": {},
           "premium_close_delay_sec": 0,
           "premium_close_position": 0,
           "ad_units": {

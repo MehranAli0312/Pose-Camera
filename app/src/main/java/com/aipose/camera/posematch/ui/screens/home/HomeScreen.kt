@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -28,9 +29,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ads.rememberHomeInlineNativeAd
+import com.aipose.camera.posematch.ads.HomeBottom
+import com.aipose.camera.posematch.ads.rememberHomeInlineAdFeed
+import com.aipose.camera.posematch.ads.rememberHomeInlineBannerFeed
+import com.aipose.camera.posematch.ads.rememberHomeInlineAdRules
 import com.aipose.camera.posematch.ads.rememberInnerInterstitial
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
+import com.aipose.camera.posematch.poseengine.rememberPoseDetection
+import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
+import com.aipose.camera.posematch.ui.common.rememberPoseCameraOpener
 import com.aipose.camera.posematch.ui.common.PoseScreenGutter
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
 import com.aipose.camera.posematch.ui.common.getActivity
@@ -49,6 +56,8 @@ import com.aipose.camera.posematch.ui.screens.poseAlbum.models.adaptiveColumnCou
 import com.aipose.camera.posematch.ui.theme.LocalAppPalette
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 import com.aipose.camera.posematch.ui.vm.HomeViewModel
+import com.example.ads.AdPlacement
+import com.example.ads.compose.AdsSlot
 import org.koin.androidx.compose.koinViewModel
 
 private val CardMinWidth = 150.dp
@@ -64,8 +73,11 @@ fun HomeScreen(
     val showProBadge by viewModel.showProBadge.collectAsStateWithLifecycle()
     val unlockedPoseToOpen by viewModel.unlockedPoseToOpen.collectAsStateWithLifecycle()
     val content = uiState as? HomeUiState.Content
-    val homeNativeAd = rememberHomeInlineNativeAd()
+    val inlineAdRules = rememberHomeInlineAdRules()
     val innerInterstitial = rememberInnerInterstitial()
+    val openPoseCamera = rememberPoseCameraOpener(navController)
+    val poseDetection = rememberPoseDetection()
+    LaunchedEffect(poseDetection) { poseDetection.prefetch() }
     val activity = getActivity()
     val showExitDialog = rememberSaveable { mutableStateOf(false) }
 
@@ -82,7 +94,7 @@ fun HomeScreen(
         navController.navigateOnClick(NavRoute.CameraScreenRoute.routeFor(poseId))
     }
 
-    PoseGlowBackground {
+    PoseScreenBackground {
         Column(
             modifier = Modifier
                 .fillMaxHeight()
@@ -111,6 +123,12 @@ fun HomeScreen(
                     minCellWidth = CardMinWidth,
                     gap = 0.dp,
                 )
+                val poseCount = content?.poses?.size ?: 0
+                val inlineAdPositions = remember(inlineAdRules, poseCount, columns) {
+                    inlineAdRules.adPositions(poseCount, columns)
+                }
+                val inlineAdFeed = rememberHomeInlineAdFeed(inlineAdPositions.size, inlineAdRules.style)
+                val inlineBannerFeed = rememberHomeInlineBannerFeed(inlineAdRules.style)
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(columns),
                     modifier = Modifier.fillMaxSize(),
@@ -148,16 +166,17 @@ fun HomeScreen(
                                 poses = content.poses,
                                 savedPoseIds = content.savedPoseIds,
                                 lockedPoseIds = content.lockedPoseIds,
-                                columns = columns,
-                                showNativeAd = homeNativeAd.isEnabled,
+                                adPositions = inlineAdPositions,
+                                adStyle = inlineAdRules.style,
+                                adFeed = inlineAdFeed,
+                                bannerFeed = inlineBannerFeed,
                                 itemPadding = PoseItemPadding,
                                 onPoseClick = { pose, isLocked ->
+                                    viewModel.onPoseClicked(pose)
                                     if (isLocked) {
                                         viewModel.showLockedPose(pose)
                                     } else {
-                                        navController.navigateOnClick(
-                                            NavRoute.CameraScreenRoute.routeFor(pose.id)
-                                        )
+                                        openPoseCamera(pose.id)
                                     }
                                 },
                                 onToggleSaved = viewModel::toggleSaved,
@@ -166,6 +185,10 @@ fun HomeScreen(
                     }
                 }
             }
+            AdsSlot(
+                placement = AdPlacement.HomeBottom,
+                modifier = Modifier.safeBottomSystemBarsPadding(),
+            )
         }
     }
 
@@ -173,6 +196,7 @@ fun HomeScreen(
         PremiumFeatureBottomSheet(
             pose = lockedPose,
             onRewardEarned = { viewModel.unlockAfterRewardedAd(lockedPose) },
+            onAdShown = viewModel::dismissLockedPose,
             onGoPremiumClick = {
                 viewModel.dismissLockedPose()
                 navController.navigateOnClick(NavRoute.ProScreenRoute.route)

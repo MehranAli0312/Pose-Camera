@@ -18,16 +18,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
-import com.aipose.camera.posematch.ui.common.PoseGlows
+import com.aipose.camera.posematch.ads.SettingsScreenBottom
+import com.aipose.camera.posematch.ui.common.rememberNavigateWithInterstitial
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.PoseScreenGutter
 import com.aipose.camera.posematch.ui.common.RateUsDialog
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
+import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
 import com.aipose.camera.posematch.ui.common.poseScreenPadding
+import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
 import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.graph.acceptNavigationClick
 import com.aipose.camera.posematch.ui.graph.navigateOnClick
-import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
 import com.aipose.camera.posematch.ui.models.allLanguageItems
 import com.aipose.camera.posematch.ui.screens.settings.components.SettingsOptionsCard
 import com.aipose.camera.posematch.ui.screens.settings.components.SettingsProCard
@@ -36,6 +38,8 @@ import com.aipose.camera.posematch.ui.vm.LanguageViewModel
 import com.aipose.camera.posematch.ui.vm.SettingsViewModel
 import com.aipose.camera.posematch.util.PRIVACY_POLICY
 import com.aipose.camera.posematch.util.shareApp
+import com.example.ads.AdPlacement
+import com.example.ads.compose.AdsSlot
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -48,6 +52,7 @@ fun SettingScreen(
     settingsViewModel: SettingsViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
+    val navigateWithAd = rememberNavigateWithInterstitial(navController)
     val uriHandler = LocalUriHandler.current
     val showProCard = settingsViewModel.showProCard.collectAsStateWithLifecycle().value
     val isRateUsVisible = rememberSaveable { mutableStateOf(false) }
@@ -57,7 +62,7 @@ fun SettingScreen(
         ?.name
         ?: stringResource(R.string.settings_language_value)
 
-    PoseGlowBackground(glows = PoseGlows.Settings) {
+    PoseScreenBackground() {
         Column(
             modifier = Modifier
                 .fillMaxHeight()
@@ -87,9 +92,7 @@ fun SettingScreen(
                 }
                 SettingsOptionsCard(
                     languageName = languageName,
-                    onLanguageClick = {
-                        navController.navigateOnClick(NavRoute.LanguageScreenRoute.route)
-                    },
+                    onLanguageClick = { navigateWithAd(NavRoute.LanguageScreenRoute.route) },
                     onRateUsClick = { isRateUsVisible.value = true },
                     onShareClick = {
                         if (navController.acceptNavigationClick()) {
@@ -108,6 +111,10 @@ fun SettingScreen(
                     modifier = Modifier.padding(top = 10.dp),
                 )
             }
+            AdsSlot(
+                placement = AdPlacement.SettingsScreenBottom,
+                modifier = Modifier.safeBottomSystemBarsPadding(),
+            )
         }
     }
 

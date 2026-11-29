@@ -44,29 +44,38 @@ internal class ConsentManager(
                     }
                 }
 
-                information.requestConsentInfoUpdate(
-                    activity,
-                    params,
-                    {
-                        UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
-                            if (formError != null) {
-                                log.w("Consent form error ${formError.errorCode}: ${formError.message}")
-                            }
+                fun finishWithFailure(error: Throwable) {
+                    log.w("Consent flow failed", error)
+                    finish(ConsentResult.Error(error.message ?: "consent flow failed"))
+                }
+
+                runCatching {
+                    information.requestConsentInfoUpdate(
+                        activity,
+                        params,
+                        {
+                            runCatching {
+                                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
+                                    if (formError != null) {
+                                        log.w("Consent form error ${formError.errorCode}: ${formError.message}")
+                                    }
+                                    finish(
+                                        if (canRequestAds()) ConsentResult.CanRequestAds
+                                        else ConsentResult.CannotRequestAds
+                                    )
+                                }
+                            }.onFailure(::finishWithFailure)
+                        },
+                        { requestError ->
+                            log.w("Consent update failed ${requestError.errorCode}: ${requestError.message}")
                             finish(
-                                if (information.canRequestAds()) ConsentResult.CanRequestAds
-                                else ConsentResult.CannotRequestAds
+                                if (canRequestAds()) ConsentResult.CanRequestAds
+                                else ConsentResult.Error(requestError.message ?: "consent update failed")
                             )
-                        }
-                    },
-                    { requestError ->
-                        log.w("Consent update failed ${requestError.errorCode}: ${requestError.message}")
-                        finish(
-                            if (information.canRequestAds()) ConsentResult.CanRequestAds
-                            else ConsentResult.Error(requestError.message ?: "consent update failed")
-                        )
-                    },
-                )
-                if (information.canRequestAds()) onCachedConsentAllowsAds()
+                        },
+                    )
+                    if (canRequestAds()) onCachedConsentAllowsAds()
+                }.onFailure(::finishWithFailure)
             }
         }
 }

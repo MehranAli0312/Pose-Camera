@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -68,12 +67,6 @@ fun AppButton(
 
     Row(
         modifier = modifier
-            .shadow(
-                elevation = 8.dp,
-                shape = shape,
-                clip = false,
-                spotColor = containerColor,
-            )
             .clip(shape)
             .then(backgroundModifier)
             .alpha(if (enabled) 1f else 0.5f)

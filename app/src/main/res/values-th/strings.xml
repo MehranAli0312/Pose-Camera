@@ -42,7 +42,6 @@
     <string name="rate_us_premium_title">ชอบแอปนี้ไหม</string>
     <string name="rate_us_premium_subtitle">แตะดาวเพื่อให้คะแนนเรา ความคิดเห็นของคุณช่วยให้แอปดีขึ้นเรื่อยๆ</string>
     <string name="rate_us_premium_action">ให้คะแนนเลย</string>
-    <string name="rate_us_premium_dismiss">ไว้ทีหลัง</string>
     <plurals name="rate_us_premium_star">
         <item quantity="other">%1$d ดาว</item>
     </plurals>
@@ -79,22 +78,21 @@
     <string name="detail_match_score">คะแนนความตรง</string>
     <string name="detail_category">หมวดหมู่</string>
     <string name="action_reset">รีเซ็ต</string>
+    <string name="action_undo">เลิกทำ</string>
+    <string name="action_redo">ทำซ้ำ</string>
+    <string name="edit_hold_to_compare">กดค้างเพื่อเปรียบเทียบ</string>
     <string name="tab_filters">ฟิลเตอร์</string>
     <string name="tab_adjust">ปรับแต่ง</string>
     <string name="share_frame">แชร์ภาพ</string>
     <string name="title_edit_photo">แก้ไขภาพ</string>
     <string name="tab_crop">ครอบตัด</string>
-    <string name="camera_match_great">ตรงมาก</string>
     <string name="camera_match_hint_hold">นิ่งไว้ · กางเข่าอีกนิด</string>
     <string name="camera_match_hint_adjust">ปรับแขนและสะโพก</string>
     <string name="camera_match_hint_frame">เข้าไปในเส้นโครง</string>
-    <string name="camera_best_score">ดีที่สุด %1$d%%</string>
-    <string name="camera_overlay_opacity">ความทึบของเส้นโครง</string>
+    <string name="camera_overlay_opacity">ความทึบ</string>
     <string name="camera_shutter">ถ่ายภาพ</string>
     <string name="edit_match_badge">ตรง %1$d%%</string>
     <string name="edit_intensity">ความเข้ม</string>
-    <string name="edit_compare">ลากเพื่อเปรียบเทียบ</string>
-    <string name="edit_reset_adjustments">รีเซ็ตการปรับแต่ง</string>
     <string name="edit_straighten">ปรับให้ตรง</string>
     <string name="crop_rotate_left">หมุนซ้าย</string>
     <string name="crop_rotate_right">หมุนขวา</string>
@@ -111,11 +109,11 @@
     <string name="camera_timer">ตั้งเวลา</string>
     <string name="camera_switch">สลับกล้อง</string>
     <string name="camera_selected">เลือกแล้ว</string>
+    <string name="camera_pose_none">ไม่มี</string>
+    <string name="camera_more">ตัวเลือกเพิ่มเติม</string>
+    <string name="camera_last_photo">รูปล่าสุด</string>
+    <string name="camera_zoom">ซูม %1$s×</string>
     <string name="pose_overlay">เส้นโครงท่าโพส</string>
-    <string name="match_status_almost">ใกล้แล้ว…</string>
-    <string name="match_status_adjust">ปรับท่าต่อไป</string>
-    <string name="match_status_raise">ทำตามท่าเพื่อเพิ่มคะแนน</string>
-    <string name="match_status_move">เข้ามาในเฟรมเพื่อจับคู่</string>
     <string name="great_match">ตรงมาก!</string>
     <string name="action_discard">ทิ้ง</string>
     <string name="captured_frame">ภาพที่ถ่าย</string>
@@ -163,8 +161,6 @@
     <string name="onboard_saved_label">บันทึกลงคอลเลกชันแล้ว</string>
     <string name="saved_add">เพิ่มในรายการโปรด</string>
     <string name="saved_remove">นำออกจากรายการโปรด</string>
-    <string name="saved_sort_newest">ใหม่สุดก่อน</string>
-    <string name="saved_sort_highest_match">ตรงที่สุด</string>
     <string name="saved_sort_name">ชื่อ ก–ฮ</string>
     <string name="saved_empty_poses">ยังไม่มีท่าโพสที่กดหัวใจ</string>
     <string name="saved_empty_poses_sub">แตะหัวใจบนท่าโพสเพื่อเก็บไว้ที่นี่</string>
@@ -173,11 +169,9 @@
     <string name="settings_capture_timer_off">ปิด</string>
     <string name="settings_capture_timer_seconds">%1$d วิ</string>
     <string name="collections_search_hint">ค้นหาตามสถานที่ ท่าโพส หรือคะแนน</string>
-    <string name="collections_stat_shots">ภาพ</string>
     <string name="collections_filter_all">ทั้งหมด</string>
     <string name="collections_filter_top_match">ตรงที่สุด</string>
     <string name="collections_filter_recent">ล่าสุด</string>
-    <string name="collections_sort_title">จัดเรียงภาพ</string>
     <string name="explore_title">ท่าโพสทั้งหมด</string>
     <string name="explore_search_hint">ค้นหาท่าโพส อารมณ์ หรือแท็ก</string>
     <string name="explore_sort_title">จัดเรียงท่าโพส</string>
@@ -188,9 +182,6 @@
     <string name="detail_today">วันนี้ %1$s</string>
     <string name="detail_yesterday">เมื่อวาน %1$s</string>
     <string name="detail_reshoot">ถ่ายใหม่</string>
-    <string name="album_filter_all">ทั้งหมด %1$d</string>
-    <string name="album_stat_average">เฉลี่ย</string>
-    <string name="album_stat_best">ดีที่สุด</string>
     <plurals name="collections_perfect_title">
         <item quantity="other">ภาพสมบูรณ์แบบ %1$d ภาพ</item>
     </plurals>
@@ -272,4 +263,18 @@
     <string name="pro_cta_access_free">เข้าใช้ฟรี</string>
     <string name="pro_badge_one_time">จ่ายครั้งเดียว</string>
     <string name="pro_price_per_year">%1$s/ปี</string>
+    <string name="pose_ai_title">การจับคู่ Pose AI</string>
+    <string name="pose_ai_needs_download">ดาวน์โหลด Pose AI หนึ่งครั้งเพื่อดูคะแนนการจับคู่แบบสด</string>
+    <string name="pose_ai_download">ดาวน์โหลด</string>
+    <string name="pose_ai_starting">กำลังเตรียม Pose AI…</string>
+    <string name="pose_ai_downloading">กำลังดาวน์โหลด Pose AI… %1$d%%</string>
+    <string name="pose_ai_installing">กำลังติดตั้ง Pose AI…</string>
+    <string name="pose_ai_offline">เชื่อมต่ออินเทอร์เน็ตเพื่อดาวน์โหลด Pose AI</string>
+    <string name="pose_ai_failed">ดาวน์โหลด Pose AI ไม่สำเร็จ</string>
+    <string name="pose_ai_retry">ลองอีกครั้ง</string>
+    <string name="pose_ai_keep_shooting">ระหว่างนี้คุณยังถ่ายรูปต่อได้</string>
+    <string name="no_internet_title">คุณออฟไลน์อยู่</string>
+    <string name="no_internet_message">ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อใช้ท่าโพส Pose AI และการอัปเดต เปิด Wi-Fi หรือข้อมูลมือถือ แล้วลองอีกครั้ง</string>
+    <string name="no_internet_retry">เชื่อมต่อและลองอีกครั้ง</string>
+    <string name="no_internet_badge_cd">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
 </resources>

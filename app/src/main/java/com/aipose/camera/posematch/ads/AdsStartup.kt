@@ -2,11 +2,11 @@ package com.aipose.camera.posematch.ads
 
 import android.app.Application
 import com.example.ads.AdPlacement
-import com.example.ads.AdResult
 import com.example.ads.AdsManager
 import com.example.ads.lifecycle.AdsAppLifecycleObserver
 import com.example.common.Constants
 import com.aipose.camera.posematch.ui.firebaseRemote.AdsRemoteConfigStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -17,7 +17,12 @@ fun loadSplashAdOnSdkReady(
     scope: CoroutineScope,
 ) {
     scope.launch {
-        remoteConfigStore.restore()
+        try {
+            remoteConfigStore.restore()
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+        }
         if (!adsManager.proStatus.first { it.isResolved }.isEligibleForAds) return@launch
         adsManager.isReady.first { it }
         SplashAdLog.d("sdk ready: loading splash ad on demand from app start")
@@ -31,13 +36,14 @@ fun registerAppOpenAds(
     remoteConfigStore: AdsRemoteConfigStore,
     coverState: AdLoadingCoverState,
     routeGate: AppOpenRouteGate,
-    innerInterstitialAds: InnerInterstitialAds,
+    paywallVisibility: PaywallVisibility,
 ) {
     lifecycleObserver.appOpenPlacement = AdPlacement.AppOpenResume
     lifecycleObserver.appOpenEnabled = {
         remoteConfigStore.current.appOpenOnResume &&
             Constants.splashEnded.value &&
-            routeGate.allowsAppOpen()
+            routeGate.allowsAppOpen() &&
+            !paywallVisibility.isVisible
     }
     lifecycleObserver.appOpenLoadTimeoutMs = { remoteConfigStore.current.appOpenLoadTimeoutMs }
     lifecycleObserver.onAppOpenCoverChanged = { covered ->
@@ -46,9 +52,6 @@ fun registerAppOpenAds(
         } else {
             coverState.hide(AdLoadingCover.WelcomeBack)
         }
-    }
-    lifecycleObserver.onAppOpenFinished = { result ->
-        if (result == AdResult.Shown) innerInterstitialAds.onOtherFullScreenAdShown()
     }
     lifecycleObserver.register(application)
 }

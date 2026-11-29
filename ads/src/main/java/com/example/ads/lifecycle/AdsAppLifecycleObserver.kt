@@ -11,6 +11,7 @@ import com.example.ads.AdPlacement
 import com.example.ads.AdResult
 import com.example.ads.AdsManager
 import com.example.ads.internal.AdsRuntimeState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -54,6 +55,12 @@ class AdsAppLifecycleObserver internal constructor(
         application.registerActivityLifecycleCallbacks(this)
     }
 
+    fun unregister(application: Application) {
+        ProcessLifecycleOwner.get().lifecycle.removeObserver(this)
+        application.unregisterActivityLifecycleCallbacks(this)
+        currentActivity = null
+    }
+
     fun onExternalScreenLaunched() {
         externalScreenLaunchedAt = SystemClock.elapsedRealtime()
         if (wentToBackground) skipNextAppOpen = true
@@ -78,7 +85,7 @@ class AdsAppLifecycleObserver internal constructor(
         ) {
             skipNextAppOpen = true
         }
-        if (state.adClickedWithin(AD_CLICK_RETURN_WINDOW_MS)) skipNextAppOpen = true
+        if (state.adClickedWithin(AD_CLICK_LEAVE_WINDOW_MS)) skipNextAppOpen = true
     }
 
     private fun showAppOpenOnResume() {
@@ -99,6 +106,10 @@ class AdsAppLifecycleObserver internal constructor(
                         setAppOpenCovered(true)
                     },
                 )
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                AdResult.Failed(error.message.orEmpty())
             } finally {
                 appOpenLoading = false
                 setAppOpenCovered(false)
@@ -136,6 +147,6 @@ class AdsAppLifecycleObserver internal constructor(
     private companion object {
         const val NOT_LAUNCHED = -1L
         const val EXTERNAL_LAUNCH_WINDOW_MS = 10_000L
-        const val AD_CLICK_RETURN_WINDOW_MS = 10_000L
+        const val AD_CLICK_LEAVE_WINDOW_MS = 10_000L
     }
 }

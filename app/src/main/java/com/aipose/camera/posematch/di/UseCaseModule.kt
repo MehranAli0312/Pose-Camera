@@ -17,6 +17,8 @@ import com.aipose.camera.posematch.domain.usecase.PoseMatchUseCase
 import com.aipose.camera.posematch.domain.usecase.PremiumSubscriptionUseCase
 import com.aipose.camera.posematch.domain.usecase.RateUsUseCase
 import com.aipose.camera.posematch.domain.usecase.SplashStatusUseCase
+import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
+import com.aipose.camera.posematch.domain.usecase.InternetAccessUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
 import org.koin.dsl.module
 
@@ -37,6 +39,8 @@ val useCaseModule = module {
     factory { PhotoEditUseCase(get()) }
     factory { PremiumSubscriptionUseCase(get()) }
     factory { TrackEventUseCase(get()) }
+    factory { InternetAccessUseCase(get()) }
+    factory { PoseAnalyticsUseCase(get(), get(), get()) }
     factory { EngagementNotificationPicker() }
     factory {
         EngagementNotificationUseCase(

@@ -26,6 +26,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
+import com.aipose.camera.posematch.ads.PremiumRewarded
+import com.aipose.camera.posematch.ads.RewardedFallbackInterstitial
+import com.aipose.camera.posematch.ads.UnlockAdResult
 import com.aipose.camera.posematch.ads.rememberScreenAds
 import com.aipose.camera.posematch.domain.models.Pose
 import com.aipose.camera.posematch.ui.common.ImmersiveDialogWindowEffect
@@ -36,6 +39,7 @@ import com.aipose.camera.posematch.ui.screens.bottomSheet.components.WatchAdToUn
 import com.aipose.camera.posematch.ui.theme.PosePremiumSheet
 import com.aipose.camera.posematch.ui.theme.PoseSheetShape
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
+import com.example.ads.AdPlacement
 
 private val MessageSize = 14.sp
 private const val MESSAGE_ALPHA = 0.7f
@@ -45,6 +49,7 @@ private const val MESSAGE_ALPHA = 0.7f
 fun PremiumFeatureBottomSheet(
     pose: Pose,
     onRewardEarned: () -> Unit,
+    onAdShown: () -> Unit,
     onGoPremiumClick: () -> Unit,
     onDismissRequest: () -> Unit,
 ) {
@@ -58,9 +63,13 @@ fun PremiumFeatureBottomSheet(
 
     LaunchedEffect(isAdLoading) {
         if (!isAdLoading) return@LaunchedEffect
-        ads.rewarded { unlocked ->
+        ads.unlockWithAd(
+            rewardedPlacement = AdPlacement.PremiumRewarded,
+            interstitialPlacement = AdPlacement.RewardedFallbackInterstitial,
+            onAdShown = onAdShown,
+        ) { result ->
             isAdLoading = false
-            if (unlocked) onRewardEarned()
+            if (result == UnlockAdResult.Unlocked) onRewardEarned()
         }
     }
 

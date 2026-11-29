@@ -19,11 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -31,7 +27,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
@@ -44,9 +39,6 @@ import com.aipose.camera.posematch.ui.theme.poseTextStyle
 
 private val CardShape = RoundedCornerShape(22.dp)
 private val CardPadding = 18.dp
-private val GlowRadius = 92.dp
-private val GlowInsetEnd = 34.dp
-private val GlowInsetTop = 8.dp
 private val SparkleSize = 14.dp
 private val SparkleInsetEnd = 92.dp
 private val SparkleInsetTop = 26.dp
@@ -57,7 +49,6 @@ private val TitleSize = 18.sp
 private val SubtitleSize = 12.5.sp
 
 private const val CARD_BORDER_ALPHA = 0.08f
-private const val GLOW_ALPHA = 0.1f
 private const val SPARKLE_ALPHA = 0.9f
 private const val SUBTITLE_ALPHA = 0.8f
 private const val CROWN_MAX_SCALE = 1.22f
@@ -72,8 +63,7 @@ internal fun SettingsProCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(Brush.horizontalGradient(listOf(PoseProCardStart, PoseProCardEnd)))
-            .proCardGlow()
+            .background(PoseProCardStart)
             .border(1.dp, Color.White.copy(alpha = CARD_BORDER_ALPHA), CardShape)
             .semantics { role = Role.Button }
             .click(onClick = onClick),
@@ -147,20 +137,6 @@ private fun ProCrownButton() {
                     maxScale = CROWN_MAX_SCALE,
                     durationMillis = CROWN_PULSE_DURATION_MS,
                 ),
-        )
-    }
-}
-
-@Composable
-private fun Modifier.proCardGlow(): Modifier {
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    return drawBehind {
-        val insetEnd = GlowInsetEnd.toPx()
-        val centerX = if (isRtl) insetEnd else size.width - insetEnd
-        drawCircle(
-            color = Color.White.copy(alpha = GLOW_ALPHA),
-            radius = GlowRadius.toPx(),
-            center = Offset(centerX, GlowInsetTop.toPx()),
         )
     }
 }

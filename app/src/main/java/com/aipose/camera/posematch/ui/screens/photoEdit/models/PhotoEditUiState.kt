@@ -17,8 +17,10 @@ data class PhotoEditUiState(
     val geometry: PhotoGeometry = PhotoGeometry(),
     val autoGrade: ColorGrade? = null,
     val autoSwatchColor: Int? = null,
+    val filterGrades: Map<PhotoFilterId, ColorGrade?> = emptyMap(),
     val activeGrade: ColorGrade? = null,
     val sourceSize: PhotoSize = PhotoSize(0, 0),
+    val history: PhotoEditHistory = PhotoEditHistory(),
     val isComparing: Boolean = false,
     val isSaving: Boolean = false,
     val savedCaptureId: Long? = null
@@ -36,6 +38,14 @@ data class PhotoEditUiState(
         get() = CropAspect.forRatio(geometry.cropAspect)
 
     val activeToolValue: Float get() = adjustments.valueOf(activeTool)
+
+    val snapshot: PhotoEditSnapshot
+        get() = PhotoEditSnapshot(
+            selectedFilter = selectedFilter,
+            filterIntensity = filterIntensity,
+            adjustments = adjustments,
+            geometry = geometry
+        )
 
     val matchScore: Int?
         get() = draft?.takeIf { it.poseId != null && it.matchScore > 0 }?.matchScore

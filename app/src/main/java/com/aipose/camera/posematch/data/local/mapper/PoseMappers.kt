@@ -25,14 +25,14 @@ fun Map<PoseJoint, NormalizedPoint>.toFlatLandmarks(): Map<String, Float> =
         }
     }
 
-fun PoseTemplateDto.toDomain(): Pose = Pose(
+fun PoseTemplateDto.toDomain(imagePath: String): Pose = Pose(
     id = id,
     title = title,
     category = category,
     description = description,
     difficulty = difficulty,
     tags = tags,
-    imagePath = image,
+    imagePath = imagePath,
     source = PoseSource.Bundled,
     landmarks = landmarks.toLandmarks()
 )

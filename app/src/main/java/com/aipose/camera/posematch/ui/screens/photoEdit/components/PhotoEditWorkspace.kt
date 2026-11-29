@@ -14,13 +14,10 @@ import com.aipose.camera.posematch.domain.models.PhotoCropRect
 import com.aipose.camera.posematch.domain.models.PhotoSize
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.PhotoEditTab
 import com.aipose.camera.posematch.ui.screens.photoEdit.models.PhotoEditUiState
-import com.aipose.camera.posematch.ui.screens.photoEdit.models.photoFilterStyle
 import com.aipose.camera.posematch.util.bidiIsolate
 
 private val CropImageInset = 20.dp
-private val BadgeSideInset = 16.dp
-private val BadgeTopInset = 48.dp
-private val CompareBottomInset = 26.dp
+private val OverlayInset = 12.dp
 
 @Composable
 internal fun PhotoEditWorkspace(
@@ -51,38 +48,23 @@ internal fun PhotoEditWorkspace(
                 modifier = Modifier.fillMaxSize(),
             )
         } else {
-            if (uiState.selectedTab == PhotoEditTab.Filters) {
-                PhotoEditFrameOverlay(modifier = Modifier.fillMaxSize())
-                EditLookChip(
-                    label = stringResource(
-                        R.string.edit_look_chip,
-                        stringResource(photoFilterStyle(uiState.selectedFilter).labelRes),
-                        stringResource(uiState.cropAspect.labelRes),
-                    ),
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = BadgeTopInset, end = BadgeSideInset),
-                )
-            }
             uiState.matchScore?.let { score ->
                 EditMatchBadge(
                     score = score,
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(top = BadgeTopInset, start = BadgeSideInset),
+                        .padding(OverlayInset),
                 )
             }
-            if (uiState.selectedTab == PhotoEditTab.Adjust) {
-                EditCompareChip(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = BadgeSideInset, bottom = CompareBottomInset),
-                )
-            }
+            EditCompareButton(
+                onCompareChange = onCompareChange,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(OverlayInset),
+            )
         }
     }
 }
-
 
 @Composable
 private fun PhotoSize.outputLabel(): String =

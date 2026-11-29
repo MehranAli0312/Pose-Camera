@@ -20,6 +20,8 @@ fun AdsSlot(
     style: AdSlotStyle? = null,
     showPlaceholderWhileLoading: Boolean = true,
     topSpacing: Dp = AdSlotDefaults.topSpacing,
+    refreshKey: Long = 0L,
+    onRefreshFinished: (Boolean) -> Unit = {},
 ) {
     val adsManager: AdsManager = koinInject()
     val isPro by adsManager.isPro.collectAsState()
@@ -34,6 +36,8 @@ fun AdsSlot(
             style = resolved.style,
             showPlaceholderWhileLoading = showPlaceholderWhileLoading,
             topSpacing = topSpacing,
+            refreshKey = refreshKey,
+            onRefreshFinished = onRefreshFinished,
         )
 
         is AdSlotStyle.Native -> AdsNative(
@@ -42,6 +46,8 @@ fun AdsSlot(
             design = resolved.design,
             showPlaceholderWhileLoading = showPlaceholderWhileLoading,
             topSpacing = topSpacing,
+            refreshKey = refreshKey,
+            onRefreshFinished = onRefreshFinished,
         )
 
         is AdSlotStyle.BannerWithNativeBackfill -> {
@@ -53,6 +59,8 @@ fun AdsSlot(
                     design = resolved.backfill,
                     showPlaceholderWhileLoading = showPlaceholderWhileLoading,
                     topSpacing = topSpacing,
+                    refreshKey = refreshKey,
+                    onRefreshFinished = onRefreshFinished,
                 )
             } else {
                 AdsBanner(
@@ -61,6 +69,8 @@ fun AdsSlot(
                     style = resolved.style,
                     showPlaceholderWhileLoading = showPlaceholderWhileLoading,
                     topSpacing = topSpacing,
+                    refreshKey = refreshKey,
+                    onRefreshFinished = onRefreshFinished,
                     onFailed = { bannerFailed = true },
                 )
             }

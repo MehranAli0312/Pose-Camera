@@ -2,4 +2,6 @@
 <resources>
     <string name="ads_attribution_label">광고</string>
     <string name="ads_advertisement_label">광고</string>
+    <string name="ads_collapse_ad">광고 접기</string>
+    <string name="ads_close_ad">광고 닫기</string>
 </resources>

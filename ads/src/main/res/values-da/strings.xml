@@ -2,4 +2,6 @@
 <resources>
     <string name="ads_attribution_label">Annonce</string>
     <string name="ads_advertisement_label">Reklame</string>
+    <string name="ads_collapse_ad">Skjul annonce</string>
+    <string name="ads_close_ad">Luk annonce</string>
 </resources>

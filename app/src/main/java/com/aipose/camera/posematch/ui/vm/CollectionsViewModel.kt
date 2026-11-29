@@ -5,6 +5,8 @@ import android.text.format.DateFormat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aipose.camera.posematch.R
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsAction
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsSource
 import com.aipose.camera.posematch.domain.models.AnalyticsEvent
 import com.aipose.camera.posematch.domain.models.Capture
 import com.aipose.camera.posematch.domain.models.PERFECT_MATCH_SCORE
@@ -14,6 +16,7 @@ import com.aipose.camera.posematch.domain.usecase.CaptureUseCase
 import com.aipose.camera.posematch.domain.usecase.FavoritePoseUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
+import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
 import com.aipose.camera.posematch.ui.screens.collections.models.CaptureAlbum
 import com.aipose.camera.posematch.ui.screens.collections.models.CaptureUi
@@ -47,6 +50,7 @@ class CollectionsViewModel(
     private val poseLockUseCase: PoseLockUseCase,
     poseLibraryUseCase: PoseLibraryUseCase,
     private val trackEventUseCase: TrackEventUseCase,
+    private val poseAnalyticsUseCase: PoseAnalyticsUseCase,
 ) : ViewModel() {
 
     private val _query = MutableStateFlow("")
@@ -148,10 +152,17 @@ class CollectionsViewModel(
         _lockedPose.value = null
     }
 
+    fun onPoseClicked(pose: Pose) {
+        viewModelScope.launch {
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.Click, pose, PoseAnalyticsSource.Collections)
+        }
+    }
+
     fun unlockAfterRewardedAd(pose: Pose) {
         _lockedPose.value = null
         viewModelScope.launch {
             poseLockUseCase.unlockWithRewardedAd(pose.id)
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.UnlockSuccess, pose, PoseAnalyticsSource.Collections)
             _unlockedPoseToOpen.value = pose.id
         }
     }

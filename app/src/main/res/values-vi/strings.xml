@@ -42,7 +42,6 @@
     <string name="rate_us_premium_title">Bạn thích ứng dụng chứ?</string>
     <string name="rate_us_premium_subtitle">Chạm vào một ngôi sao để đánh giá. Phản hồi của bạn giúp ứng dụng ngày càng tốt hơn.</string>
     <string name="rate_us_premium_action">Đánh giá ngay</string>
-    <string name="rate_us_premium_dismiss">Để sau</string>
     <plurals name="rate_us_premium_star">
         <item quantity="other">%1$d sao</item>
     </plurals>
@@ -79,22 +78,21 @@
     <string name="detail_match_score">Điểm khớp</string>
     <string name="detail_category">Danh mục</string>
     <string name="action_reset">Đặt lại</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="action_redo">Làm lại</string>
+    <string name="edit_hold_to_compare">Giữ để so sánh</string>
     <string name="tab_filters">Bộ lọc</string>
     <string name="tab_adjust">Điều chỉnh</string>
     <string name="share_frame">Chia sẻ ảnh</string>
     <string name="title_edit_photo">Chỉnh sửa ảnh</string>
     <string name="tab_crop">Cắt</string>
-    <string name="camera_match_great">Khớp tuyệt vời</string>
     <string name="camera_match_hint_hold">Giữ yên · mở rộng đầu gối</string>
     <string name="camera_match_hint_adjust">Chỉnh tay và hông</string>
     <string name="camera_match_hint_frame">Bước vào đường viền</string>
-    <string name="camera_best_score">CAO NHẤT %1$d%%</string>
-    <string name="camera_overlay_opacity">ĐỘ MỜ ĐƯỜNG VIỀN</string>
+    <string name="camera_overlay_opacity">Độ mờ</string>
     <string name="camera_shutter">Chụp ảnh</string>
     <string name="edit_match_badge">KHỚP %1$d%%</string>
     <string name="edit_intensity">CƯỜNG ĐỘ</string>
-    <string name="edit_compare">Kéo để so sánh</string>
-    <string name="edit_reset_adjustments">Đặt lại điều chỉnh</string>
     <string name="edit_straighten">LÀM THẲNG</string>
     <string name="crop_rotate_left">Xoay trái</string>
     <string name="crop_rotate_right">Xoay phải</string>
@@ -111,11 +109,11 @@
     <string name="camera_timer">Hẹn giờ</string>
     <string name="camera_switch">Đổi camera</string>
     <string name="camera_selected">Đã chọn</string>
+    <string name="camera_pose_none">Không</string>
+    <string name="camera_more">Tùy chọn khác</string>
+    <string name="camera_last_photo">Ảnh gần nhất</string>
+    <string name="camera_zoom">Thu phóng %1$s×</string>
     <string name="pose_overlay">Đường viền dáng</string>
-    <string name="match_status_almost">Sắp được rồi…</string>
-    <string name="match_status_adjust">Tiếp tục chỉnh dáng</string>
-    <string name="match_status_raise">Khớp dáng để tăng điểm</string>
-    <string name="match_status_move">Vào khung hình để so khớp</string>
     <string name="great_match">Khớp tuyệt vời!</string>
     <string name="action_discard">Bỏ</string>
     <string name="captured_frame">Ảnh đã chụp</string>
@@ -163,8 +161,6 @@
     <string name="onboard_saved_label">Đã lưu vào Bộ sưu tập</string>
     <string name="saved_add">Thêm vào yêu thích</string>
     <string name="saved_remove">Xóa khỏi yêu thích</string>
-    <string name="saved_sort_newest">Mới nhất trước</string>
-    <string name="saved_sort_highest_match">Khớp cao nhất</string>
     <string name="saved_sort_name">Tên A–Z</string>
     <string name="saved_empty_poses">Chưa có dáng được thả tim</string>
     <string name="saved_empty_poses_sub">Chạm tim trên dáng để giữ dáng ở đây.</string>
@@ -173,11 +169,9 @@
     <string name="settings_capture_timer_off">Tắt</string>
     <string name="settings_capture_timer_seconds">%1$d giây</string>
     <string name="collections_search_hint">Tìm theo địa điểm, dáng hoặc điểm</string>
-    <string name="collections_stat_shots">ẢNH</string>
     <string name="collections_filter_all">Tất cả</string>
     <string name="collections_filter_top_match">Khớp cao nhất</string>
     <string name="collections_filter_recent">Gần đây</string>
-    <string name="collections_sort_title">Sắp xếp ảnh</string>
     <string name="explore_title">Tất cả dáng</string>
     <string name="explore_search_hint">Tìm dáng, phong cách hoặc thẻ</string>
     <string name="explore_sort_title">Sắp xếp dáng</string>
@@ -188,9 +182,6 @@
     <string name="detail_today">Hôm nay %1$s</string>
     <string name="detail_yesterday">Hôm qua %1$s</string>
     <string name="detail_reshoot">Chụp lại</string>
-    <string name="album_filter_all">Tất cả %1$d</string>
-    <string name="album_stat_average">TRUNG BÌNH</string>
-    <string name="album_stat_best">CAO NHẤT</string>
     <plurals name="collections_perfect_title">
         <item quantity="other">%1$d ảnh hoàn hảo</item>
     </plurals>
@@ -272,4 +263,18 @@
     <string name="onboard_ad_swipe_to_continue">Vuốt để tiếp tục</string>
     <string name="onboard_ad_previous_cd">Trang trước</string>
     <string name="onboard_ad_next_cd">Trang sau</string>
+    <string name="pose_ai_title">Khớp dáng Pose AI</string>
+    <string name="pose_ai_needs_download">Tải Pose AI một lần để xem điểm khớp trực tiếp.</string>
+    <string name="pose_ai_download">Tải xuống</string>
+    <string name="pose_ai_starting">Đang chuẩn bị Pose AI…</string>
+    <string name="pose_ai_downloading">Đang tải Pose AI… %1$d%%</string>
+    <string name="pose_ai_installing">Đang cài đặt Pose AI…</string>
+    <string name="pose_ai_offline">Kết nối internet để tải Pose AI.</string>
+    <string name="pose_ai_failed">Không thể tải Pose AI.</string>
+    <string name="pose_ai_retry">Thử lại</string>
+    <string name="pose_ai_keep_shooting">Trong lúc chờ, bạn vẫn có thể chụp ảnh.</string>
+    <string name="no_internet_title">Bạn đang ngoại tuyến</string>
+    <string name="no_internet_message">Cần kết nối internet cho các tư thế, Pose AI và bản cập nhật. Hãy bật Wi-Fi hoặc dữ liệu di động rồi thử lại.</string>
+    <string name="no_internet_retry">Kết nối và thử lại</string>
+    <string name="no_internet_badge_cd">Không có kết nối internet</string>
 </resources>

@@ -1,165 +1,123 @@
 package com.example.ads.internal
 
 import android.os.SystemClock
-import java.util.ArrayDeque
+import java.util.Collections
 import java.util.IdentityHashMap
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
 
 internal class AdPool<T : Any>(
     private val scope: CoroutineScope,
-    private val destroy: (T) -> Unit,
+    private val log: AdsLog,
     private val now: () -> Long = SystemClock::elapsedRealtime,
+    private val destroyAd: (T) -> Unit,
 ) {
 
-    private val lock = Any()
-    private val pooled = mutableMapOf<String, ArrayDeque<Entry<T>>>()
-    private val entries = IdentityHashMap<T, Entry<T>>()
-    private val loads = ConcurrentHashMap<String, Deferred<Boolean>>()
+    private val available = HashMap<String, ArrayDeque<PooledAd<T>>>()
+
+    private val inFlight = ConcurrentHashMap<String, Deferred<Unit>>()
+
+    private val owners: MutableMap<T, PooledAd<T>> = Collections.synchronizedMap(IdentityHashMap())
 
     suspend fun acquire(key: String, load: suspend () -> T?): T? {
         take(key)?.let { return it }
-        if (!sharedLoad(key, load).await()) return null
+        inFlight[key]?.let { running ->
+            log.d("Ad pool $key: joining in-flight load")
+            running.await()
+            take(key)?.let { return it }
+        }
+        startOrJoin(key, load).await()
         return take(key)
     }
 
     fun prefetch(key: String, load: suspend () -> T?) {
-        if (hasAvailable(key) || loads[key]?.isActive == true) return
-        scope.launch { sharedLoad(key, load).await() }
+        if (hasAvailable(key) || inFlight.containsKey(key)) return
+        startOrJoin(key, load)
     }
+
+    fun loadedAt(ad: T): Long? = owners[ad]?.loadedAt
 
     fun markImpressed(ad: T) {
-        synchronized(lock) { entries[ad]?.impressed = true }
+        owners[ad]?.impressed = true
     }
 
-    fun loadedAt(ad: T): Long? = synchronized(lock) { entries[ad]?.loadedAt }
-
     fun recycle(ad: T) {
-        val destroyAd = synchronized(lock) {
-            val entry = entries[ad] ?: return
-            if (entry.impressed || entry.isExpired(now())) {
-                entries.remove(ad)
-                true
+        val pooled = owners[ad]
+        if (pooled == null || pooled.impressed || !pooled.isFresh(now())) {
+            destroy(ad)
+            return
+        }
+        val kept = synchronized(available) {
+            val queue = available.getOrPut(pooled.key) { ArrayDeque() }
+            if (queue.size >= MAX_UNIMPRESSED_PER_KEY) {
+                false
             } else {
-                val queue = pooled.getOrPut(entry.key) { ArrayDeque() }
-                if (queue.any { pooledEntry -> pooledEntry.ad === ad }) {
-                    false
-                } else if (queue.size >= MAX_POOLED_ADS_PER_KEY) {
-                    entries.remove(ad)
-                    true
-                } else {
-                    queue.addLast(entry)
-                    false
-                }
+                queue.addLast(pooled)
+                true
             }
         }
-        if (destroyAd) destroySafely(ad)
+        if (kept) log.d("Ad pool ${pooled.key}: unimpressed ad kept for reuse") else destroy(ad)
     }
 
     fun clear() {
-        val ads = synchronized(lock) {
-            val current = entries.keys.toList()
-            entries.clear()
-            pooled.clear()
-            current
+        val pooled = synchronized(available) {
+            available.values.flatten().also { available.clear() }
         }
-        loads.values.forEach { load -> load.cancel() }
-        loads.clear()
-        ads.forEach(::destroySafely)
+        pooled.forEach { destroy(it.ad) }
+        inFlight.values.forEach { it.cancel() }
+        inFlight.clear()
     }
 
-    private fun sharedLoad(key: String, load: suspend () -> T?): Deferred<Boolean> {
-        loads[key]?.let { return it }
-        val deferred = scope.async(start = CoroutineStart.LAZY) {
-            val ad = runCatching { load() }.getOrNull() ?: return@async false
-            addLoaded(key, ad)
+    private fun startOrJoin(key: String, load: suspend () -> T?): Deferred<Unit> {
+        inFlight[key]?.let { return it }
+        val loading = scope.async(start = CoroutineStart.LAZY) {
+            val ad = runCatching { load() }.getOrNull() ?: return@async
+            val pooled = PooledAd(key, ad, now())
+            owners[ad] = pooled
+            synchronized(available) { available.getOrPut(key) { ArrayDeque() }.addLast(pooled) }
         }
-        val active = loads.putIfAbsent(key, deferred)
-        if (active != null) {
-            deferred.cancel()
-            return active
+        val existing = inFlight.putIfAbsent(key, loading)
+        if (existing != null) {
+            loading.cancel()
+            return existing
         }
-        deferred.invokeOnCompletion { loads.remove(key, deferred) }
-        deferred.start()
-        return deferred
+        loading.invokeOnCompletion { inFlight.remove(key, loading) }
+        loading.start()
+        return loading
     }
 
-    private fun addLoaded(key: String, ad: T): Boolean {
-        val accepted = synchronized(lock) {
-            val queue = pooled.getOrPut(key) { ArrayDeque() }
-            if (queue.size >= MAX_POOLED_ADS_PER_KEY) {
-                false
-            } else {
-                val entry = Entry(key, ad, now())
-                entries[ad] = entry
-                queue.addLast(entry)
-                true
-            }
-        }
-        if (!accepted) destroySafely(ad)
-        return accepted
+    private fun hasAvailable(key: String): Boolean = synchronized(available) {
+        available[key]?.any { it.isFresh(now()) } == true
     }
 
     private fun take(key: String): T? {
-        val expired = mutableListOf<T>()
-        val result = synchronized(lock) {
-            val queue = pooled[key] ?: return@synchronized null
-            var available: T? = null
-            while (queue.isNotEmpty() && available == null) {
-                val entry = queue.removeFirst()
-                if (entry.impressed || entry.isExpired(now())) {
-                    entries.remove(entry.ad)
-                    expired += entry.ad
-                } else {
-                    available = entry.ad
-                }
+        while (true) {
+            val pooled = synchronized(available) { available[key]?.removeFirstOrNull() } ?: return null
+            if (pooled.isFresh(now())) {
+                log.d("Ad pool $key: reusing unimpressed ad")
+                return pooled.ad
             }
-            if (queue.isEmpty()) pooled.remove(key)
-            available
+            destroy(pooled.ad)
         }
-        expired.forEach(::destroySafely)
-        return result
     }
 
-    private fun hasAvailable(key: String): Boolean {
-        val expired = mutableListOf<T>()
-        val available = synchronized(lock) {
-            val queue = pooled[key] ?: return@synchronized false
-            val iterator = queue.iterator()
-            while (iterator.hasNext()) {
-                val entry = iterator.next()
-                if (entry.impressed || entry.isExpired(now())) {
-                    iterator.remove()
-                    entries.remove(entry.ad)
-                    expired += entry.ad
-                }
-            }
-            if (queue.isEmpty()) pooled.remove(key)
-            queue.isNotEmpty()
-        }
-        expired.forEach(::destroySafely)
-        return available
+    private fun destroy(ad: T) {
+        owners.remove(ad)
+        runCatching { destroyAd(ad) }
     }
 
-    private fun destroySafely(ad: T) {
-        runCatching { destroy(ad) }
-    }
+    private class PooledAd<T>(val key: String, val ad: T, val loadedAt: Long) {
+        @Volatile
+        var impressed = false
 
-    private class Entry<T : Any>(
-        val key: String,
-        val ad: T,
-        val loadedAt: Long,
-        var impressed: Boolean = false,
-    ) {
-        fun isExpired(currentTime: Long): Boolean = currentTime - loadedAt >= AD_TTL_MS
+        fun isFresh(now: Long): Boolean = now - loadedAt < POOLED_AD_TTL_MS
     }
 
     private companion object {
-        const val MAX_POOLED_ADS_PER_KEY = 2
-        const val AD_TTL_MS = 55L * 60L * 1000L
+        const val MAX_UNIMPRESSED_PER_KEY = 2
+        const val POOLED_AD_TTL_MS = 55L * 60L * 1000L
     }
 }

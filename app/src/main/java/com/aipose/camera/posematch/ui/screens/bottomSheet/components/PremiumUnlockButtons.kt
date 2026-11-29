@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,7 +28,6 @@ import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.common.bounceClick
 import com.aipose.camera.posematch.ui.common.pulseScale
 import com.aipose.camera.posematch.ui.theme.PoseGlowIndigo
-import com.aipose.camera.posematch.ui.theme.PosePremiumCtaDeep
 import com.aipose.camera.posematch.ui.theme.PosePremiumGold
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
 
@@ -57,7 +55,7 @@ internal fun WatchAdToUnlockButton(
             .fillMaxWidth()
             .height(ButtonHeight)
             .clip(ButtonShape)
-            .background(Brush.verticalGradient(listOf(PoseGlowIndigo, PosePremiumCtaDeep)))
+            .background(PoseGlowIndigo)
             .bounceClick(enabled = !isLoading, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),

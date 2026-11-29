@@ -14,7 +14,7 @@ import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.common.PoseCtaButton
 import com.aipose.camera.posematch.ui.common.PoseDialogCard
 import com.aipose.camera.posematch.ui.common.click
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 
 private val ScreenInset = 28.dp
 private val BadgeSize = 46.dp
@@ -37,7 +37,7 @@ internal fun CameraPermissionCard(
     ) {
         PoseDialogCard(
             iconRes = R.drawable.ic_pose_camera_cta,
-            iconPalette = GlossyBadgePalette.Violet,
+            iconPalette = PoseBadgePalette.Violet,
             title = stringResource(R.string.perm_camera_title),
             message = stringResource(
                 if (isBlocked) R.string.perm_camera_blocked_desc else R.string.perm_camera_desc

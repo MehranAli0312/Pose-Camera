@@ -37,6 +37,7 @@ import com.aipose.camera.posematch.ui.screens.onboard.models.onboardPages
 import com.aipose.camera.posematch.ui.screens.onboard.models.stepIndexAt
 import com.aipose.camera.posematch.ui.screens.launch.navigateLaunchFlow
 import com.aipose.camera.posematch.ui.screens.launch.models.LaunchFlow
+import com.aipose.camera.posematch.ui.screens.launch.models.LaunchStep
 import com.aipose.camera.posematch.ui.vm.SplashViewModel
 import com.example.ads.AdPlacement
 import kotlin.math.abs
@@ -81,8 +82,16 @@ fun OnboardScreen(
         }
     }
 
+    LaunchedEffect(isLastPage, missedSplashAd, launchFlow) {
+        if (isLastPage) {
+            missedSplashAd.prepareOnboardEndInterstitial()
+        }
+    }
+
     fun finishOnboarding() {
-        missedSplashAd.showAtOnboardEndThen {
+        missedSplashAd.showAtOnboardEndThen(
+            showPremiumAfterOnboarding = launchFlow.steps.firstOrNull() == LaunchStep.Premium,
+        ) {
             scope.launch {
                 splashViewModel.trackScreen(AnalyticsEvent.OnboardComplete)
                 splashViewModel.writeSplashStatus()
@@ -96,20 +105,16 @@ fun OnboardScreen(
     }
 
     fun goToNextPage() {
-        missedSplashAd.showThen { goToPage(currentPage + 1) }
+        goToPage(currentPage + 1)
     }
 
     LaunchedEffect(Unit) {
-        missedSplashAd.onOnboardStarted()
         splashViewModel.trackScreen(AnalyticsEvent.Onboard)
     }
 
     BackHandler(enabled = true) {}
 
-    OnboardBackdrop(
-        accent = currentStep.ambientAccent,
-        accentAlpha = currentStep.ambientAccentAlpha,
-    ) {
+    OnboardBackdrop {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),

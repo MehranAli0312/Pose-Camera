@@ -14,8 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -25,7 +23,6 @@ import com.aipose.camera.posematch.ui.common.PoseImage
 import com.aipose.camera.posematch.ui.common.PoseProBadge
 import com.aipose.camera.posematch.ui.theme.PosePremiumGold
 import com.aipose.camera.posematch.ui.theme.PosePremiumGoldDeep
-import com.aipose.camera.posematch.ui.theme.PosePremiumGoldLight
 
 private val PreviewWidth = 128.dp
 private val PreviewHeight = 178.dp
@@ -35,8 +32,6 @@ private val LockBadgeShape = RoundedCornerShape(16.dp)
 private val LockGlyphSize = 26.dp
 private const val PREVIEW_SCRIM_ALPHA = 0.38f
 private const val PREVIEW_BORDER_ALPHA = 0.85f
-private const val LOCK_GLOW_ALPHA = 0.5f
-private const val LOCK_GLOW_SCALE = 1.7f
 
 @Composable
 internal fun PremiumPosePreview(
@@ -76,23 +71,8 @@ private fun LockBadge(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .size(LockBadgeSize)
-            .drawBehind {
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            PosePremiumGold.copy(alpha = LOCK_GLOW_ALPHA),
-                            Color.Transparent,
-                        ),
-                        center = center,
-                        radius = size.minDimension / 2f * LOCK_GLOW_SCALE,
-                    ),
-                    radius = size.minDimension / 2f * LOCK_GLOW_SCALE,
-                )
-            }
             .background(
-                brush = Brush.verticalGradient(
-                    listOf(PosePremiumGoldLight, PosePremiumGoldDeep),
-                ),
+                color = PosePremiumGoldDeep,
                 shape = LockBadgeShape,
             ),
         contentAlignment = Alignment.Center,

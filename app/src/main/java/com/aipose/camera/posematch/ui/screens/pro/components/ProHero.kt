@@ -20,11 +20,9 @@ import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -37,7 +35,6 @@ import com.aipose.camera.posematch.ui.screens.pro.data.proHeroStartPose
 import com.aipose.camera.posematch.ui.screens.pro.models.ProHeroPose
 import com.aipose.camera.posematch.ui.screens.pro.models.ProPoseSkeleton
 import com.aipose.camera.posematch.ui.theme.PosePremiumGold
-import com.aipose.camera.posematch.ui.theme.PosePremiumHeroClay
 import com.aipose.camera.posematch.ui.theme.PosePremiumHeroSand
 import kotlin.math.max
 
@@ -46,8 +43,6 @@ private val SideCardTop = 26.dp
 private val HeroBottomSpace = 8.dp
 private val CenterBorderWidth = 1.5.dp
 private val SideBorderWidth = 1.dp
-private val CenterElevation = 22.dp
-private val SideElevation = 10.dp
 private val BracketInset = 12.dp
 private val BracketLength = 18.dp
 private val BracketStroke = 2.dp
@@ -59,8 +54,6 @@ private const val SIDE_EDGE_RATIO = 0.02f
 private const val CARD_ASPECT_RATIO = 0.7f
 private const val SIDE_TILT_DEGREES = 8f
 private const val SIDE_BORDER_ALPHA = 0.45f
-private const val CENTER_GLOW_ALPHA = 0.55f
-private const val SIDE_GLOW_ALPHA = 0.25f
 private const val BRACKET_ALPHA = 0.9f
 private const val BONE_ALPHA = 0.85f
 
@@ -114,17 +107,10 @@ private fun ProHeroCard(
     modifier: Modifier = Modifier,
 ) {
     var imageSize by remember(pose) { mutableStateOf(Size.Unspecified) }
-    val glowColor = PosePremiumGold.copy(alpha = if (highlighted) CENTER_GLOW_ALPHA else SIDE_GLOW_ALPHA)
     Box(
         modifier = modifier
-            .shadow(
-                elevation = if (highlighted) CenterElevation else SideElevation,
-                shape = HeroCardShape,
-                ambientColor = glowColor,
-                spotColor = glowColor,
-            )
             .clip(HeroCardShape)
-            .background(Brush.verticalGradient(listOf(PosePremiumHeroSand, PosePremiumHeroClay)))
+            .background(PosePremiumHeroSand)
             .border(
                 width = if (highlighted) CenterBorderWidth else SideBorderWidth,
                 color = if (highlighted) PosePremiumGold else PosePremiumGold.copy(alpha = SIDE_BORDER_ALPHA),

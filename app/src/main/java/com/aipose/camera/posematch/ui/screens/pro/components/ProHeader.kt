@@ -34,7 +34,6 @@ private val ProPillShape = RoundedCornerShape(50)
 private val PillLineWidth = 64.dp
 private val PillLineGap = 12.dp
 private const val PILL_LINE_ALPHA = 0.7f
-const val BADGE_SHADOW_ALPHA = 0.45f
 
 @Composable
 internal fun ProHeader(modifier: Modifier = Modifier) {

@@ -60,9 +60,6 @@ internal fun NativeAdContainer(
                 ) {
                     content()
                 }
-                // Asset views are assigned in their AndroidView updates during this composition's
-                // apply phase; registering afterwards lets the SDK bind clicks to assets only
-                // instead of falling back to the whole NativeAdView.
                 DisposableEffect(nativeAd, mediaView) {
                     view.register(nativeAd, mediaView)
                     onDispose { }

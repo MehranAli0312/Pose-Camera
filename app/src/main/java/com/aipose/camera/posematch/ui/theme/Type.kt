@@ -2,20 +2,33 @@ package com.aipose.camera.posematch.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.googlefonts.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
 
+private val googleFontProvider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs,
+)
+
+private val interFont = GoogleFont("Inter")
+
+private val appFontWeights = listOf(
+    FontWeight.Normal,
+    FontWeight.Medium,
+    FontWeight.SemiBold,
+    FontWeight.Bold,
+    FontWeight.Black,
+)
+
 val appFontFamily = FontFamily(
-    fonts = listOf(
-        Font(R.font.inter, FontWeight.Normal),
-        Font(R.font.inter_medium, FontWeight.Medium),
-        Font(R.font.inter_semibold, FontWeight.SemiBold),
-        Font(R.font.inter_bold, FontWeight.Bold),
-        Font(R.font.inter_black, FontWeight.Black)
-    )
+    fonts = appFontWeights.map { weight ->
+        Font(googleFont = interFont, fontProvider = googleFontProvider, weight = weight)
+    }
 )
 
 private fun appTextStyle(

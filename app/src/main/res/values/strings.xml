@@ -16,7 +16,6 @@
     <string name="rate_us_premium_title">Enjoying the app?</string>
     <string name="rate_us_premium_subtitle">Tap a star to rate us. Your feedback keeps the app getting better.</string>
     <string name="rate_us_premium_action">Rate Now</string>
-    <string name="rate_us_premium_dismiss">Maybe Later</string>
     <plurals name="rate_us_premium_star">
         <item quantity="one">%1$d star</item>
         <item quantity="other">%1$d stars</item>
@@ -83,25 +82,24 @@
     <string name="detail_match_score">Match Score</string>
     <string name="detail_category">Category</string>
     <string name="action_reset">Reset</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="edit_hold_to_compare">Hold to compare</string>
     <string name="tab_filters">Filters</string>
     <string name="tab_adjust">Adjust</string>
     <string name="share_frame">Share frame</string>
     <string name="title_edit_photo">Edit Photo</string>
     <string name="tab_crop">Crop</string>
-    <string name="camera_match_great">Great match</string>
     <string name="camera_match_hint_hold">Hold still · widen knees</string>
     <string name="camera_match_hint_adjust">Adjust your arms and hips</string>
     <string name="camera_match_hint_frame">Step into the outline</string>
-    <string name="camera_best_score">BEST %1$d%%</string>
-    <string name="camera_overlay_opacity">OVERLAY OPACITY</string>
+    <string name="camera_overlay_opacity">Opacity</string>
     <string name="camera_shutter">Take photo</string>
     <string name="camera_flash_auto" translatable="false">A</string>
     <string name="camera_timer_badge" translatable="false">%1$d</string>
+    <string name="camera_zoom_short" translatable="false">%1$s×</string>
     <string name="edit_match_badge">%1$d%% MATCH</string>
-    <string name="edit_look_chip" translatable="false">%1$s · %2$s</string>
     <string name="edit_intensity">INTENSITY</string>
-    <string name="edit_compare">Drag to compare</string>
-    <string name="edit_reset_adjustments">Reset adjustments</string>
     <string name="edit_straighten">STRAIGHTEN</string>
     <string name="edit_degrees" translatable="false">%1$d°</string>
     <string name="edit_signed_value" translatable="false">%1$s</string>
@@ -123,11 +121,11 @@
     <string name="camera_timer">Timer</string>
     <string name="camera_switch">Switch camera</string>
     <string name="camera_selected">Selected</string>
+    <string name="camera_pose_none">None</string>
+    <string name="camera_more">More options</string>
+    <string name="camera_last_photo">Last photo</string>
+    <string name="camera_zoom">Zoom %1$s×</string>
     <string name="pose_overlay">Pose overlay</string>
-    <string name="match_status_almost">Almost there\u2026</string>
-    <string name="match_status_adjust">Keep adjusting your pose</string>
-    <string name="match_status_raise">Match the pose to raise your score</string>
-    <string name="match_status_move">Move into frame to match</string>
     <string name="great_match">Great match!</string>
     <string name="action_discard">Discard</string>
     <string name="captured_frame">Captured frame</string>
@@ -181,8 +179,6 @@
     <string name="onboard_saved_label">Saved to Collections</string>
     <string name="saved_add">Save to favourites</string>
     <string name="saved_remove">Remove from favourites</string>
-    <string name="saved_sort_newest">Newest first</string>
-    <string name="saved_sort_highest_match">Highest match</string>
     <string name="saved_sort_name">Name A–Z</string>
     <string name="saved_empty_poses">No hearted poses yet</string>
     <string name="saved_empty_poses_sub">Tap the heart on a pose to keep it here.</string>
@@ -191,11 +187,9 @@
     <string name="settings_capture_timer_off">Off</string>
     <string name="settings_capture_timer_seconds">%1$d sec</string>
     <string name="collections_search_hint">Search by place, pose or score</string>
-    <string name="collections_stat_shots">SHOTS</string>
     <string name="collections_filter_all">All</string>
     <string name="collections_filter_top_match">Top Match</string>
     <string name="collections_filter_recent">Recent</string>
-    <string name="collections_sort_title">Sort shots</string>
     <string name="explore_title">All Poses</string>
     <string name="explore_search_hint">Search poses, moods or tags</string>
     <string name="explore_sort_title">Sort poses</string>
@@ -207,9 +201,6 @@
     <string name="detail_yesterday">Yesterday %1$s</string>
     <string name="detail_date_time" translatable="false">%1$s, %2$s</string>
     <string name="detail_reshoot">Re-shoot</string>
-    <string name="album_filter_all">All %1$d</string>
-    <string name="album_stat_average">AVERAGE</string>
-    <string name="album_stat_best">BEST</string>
     <plurals name="collections_perfect_title">
         <item quantity="one">%1$d perfect shot</item>
         <item quantity="other">%1$d perfect shots</item>
@@ -299,4 +290,19 @@
     <string name="pro_cta_access_free">Access for Free</string>
     <string name="pro_badge_one_time">ONE-TIME PAYMENT</string>
     <string name="pro_price_per_year">%1$s/year</string>
+    <string name="pose_detection_module_title" translatable="false">Pose AI</string>
+    <string name="pose_ai_title">Pose AI matching</string>
+    <string name="pose_ai_needs_download">Download Pose AI once to get your live match score.</string>
+    <string name="pose_ai_download">Download</string>
+    <string name="pose_ai_starting">Getting Pose AI ready…</string>
+    <string name="pose_ai_downloading">Downloading Pose AI… %1$d%%</string>
+    <string name="pose_ai_installing">Installing Pose AI…</string>
+    <string name="pose_ai_offline">Connect to the internet to download Pose AI.</string>
+    <string name="pose_ai_failed">Pose AI couldn\'t be downloaded.</string>
+    <string name="pose_ai_retry">Try again</string>
+    <string name="pose_ai_keep_shooting">You can keep taking photos meanwhile.</string>
+    <string name="no_internet_title">You\'re Offline</string>
+    <string name="no_internet_message">An internet connection is needed for poses, Pose AI and updates. Turn on Wi-Fi or mobile data, then try again.</string>
+    <string name="no_internet_retry">Connect &amp; Try Again</string>
+    <string name="no_internet_badge_cd">No internet connection</string>
 </resources>

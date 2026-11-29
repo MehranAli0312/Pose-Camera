@@ -4,6 +4,8 @@ import androidx.camera.core.ImageAnalysis
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aipose.camera.posematch.data.pose.PoseFrameAnalyzer
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsAction
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsSource
 import com.aipose.camera.posematch.domain.models.AnalyticsEvent
 import com.aipose.camera.posematch.domain.models.CaptureDraft
 import com.aipose.camera.posematch.domain.models.NormalizedPoint
@@ -16,8 +18,10 @@ import com.aipose.camera.posematch.domain.usecase.PhotoEditUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseMatchUseCase
+import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
-import com.aipose.camera.posematch.ui.screens.camera.models.CameraTool
+import com.aipose.camera.posematch.domain.models.PoseMatch
+import com.aipose.camera.posematch.ui.screens.camera.models.CameraZoom
 import com.aipose.camera.posematch.ui.models.CaptureTimer
 import com.aipose.camera.posematch.ui.screens.camera.models.PoseCameraUiState
 import kotlinx.coroutines.Job
@@ -25,6 +29,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -36,7 +42,8 @@ class PoseCameraViewModel(
     private val photoEditUseCase: PhotoEditUseCase,
     private val poseLockUseCase: PoseLockUseCase,
     private val poseFrameAnalyzer: PoseFrameAnalyzer,
-    private val trackEventUseCase: TrackEventUseCase
+    private val trackEventUseCase: TrackEventUseCase,
+    private val poseAnalyticsUseCase: PoseAnalyticsUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PoseCameraUiState())
@@ -46,9 +53,10 @@ class PoseCameraViewModel(
     private var referenceJob: Job? = null
     private var countdownJob: Job? = null
     private var greatMatchJob: Job? = null
-    private var bestScoreJob: Job? = null
+    private var isPoseCleared = false
     private var requestedPoseId: Int? = null
     private var promptedRequestedPoseId: Int? = null
+    private var cameraOpenTrackedPoseId: Int? = null
 
     val frameAnalyzer: ImageAnalysis.Analyzer = poseFrameAnalyzer
 
@@ -57,6 +65,7 @@ class PoseCameraViewModel(
         observePoses()
         observePoseOverlayPreference()
         observeTimerPreference()
+        observeLatestCapture()
         viewModelScope.launch { trackEventUseCase.track(AnalyticsEvent.Camera) }
     }
 
@@ -67,7 +76,12 @@ class PoseCameraViewModel(
     }
 
     fun onPoseTapped(pose: Pose) {
+        trackPose(PoseAnalyticsAction.Click, pose, PoseAnalyticsSource.CameraStrip)
         if (pose.id in _uiState.value.lockedPoseIds) showLockedPose(pose) else selectPose(pose)
+    }
+
+    fun onPoseDetectionReady() {
+        if (referenceLandmarks.isEmpty()) _uiState.value.selectedPose?.let(::loadReference)
     }
 
     fun dismissLockedPose() {
@@ -79,6 +93,7 @@ class PoseCameraViewModel(
         _uiState.update { state -> state.copy(lockedPose = null) }
         viewModelScope.launch {
             poseLockUseCase.unlockWithRewardedAd(pose.id)
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.UnlockSuccess, pose, PoseAnalyticsSource.Camera)
             selectPose(pose)
         }
     }
@@ -89,8 +104,19 @@ class PoseCameraViewModel(
         }
     }
 
+    private fun trackCameraOpen(pose: Pose) {
+        if (cameraOpenTrackedPoseId == pose.id) return
+        cameraOpenTrackedPoseId = pose.id
+        trackPose(PoseAnalyticsAction.CameraOpen, pose, PoseAnalyticsSource.Camera)
+    }
+
+    private fun trackPose(action: PoseAnalyticsAction, pose: Pose, source: PoseAnalyticsSource) {
+        viewModelScope.launch { poseAnalyticsUseCase.track(action, pose, source) }
+    }
+
     private fun openRequestedPose(pose: Pose) {
         if (pose.id !in _uiState.value.lockedPoseIds) {
+            trackCameraOpen(pose)
             selectPose(pose)
             return
         }
@@ -99,13 +125,28 @@ class PoseCameraViewModel(
         showLockedPose(pose)
     }
 
+    fun clearPose() {
+        isPoseCleared = true
+        referenceJob?.cancel()
+        referenceLandmarks = emptyMap()
+        _uiState.update { state ->
+            state.copy(
+                selectedPose = null,
+                match = PoseMatch(),
+                autoGrade = null,
+                autoSwatchColor = null,
+                activeGrade = null
+            )
+        }
+    }
+
     fun selectPose(pose: Pose) {
+        isPoseCleared = false
         viewModelScope.launch { trackEventUseCase.track(AnalyticsEvent.PoseSelected) }
         if (_uiState.value.selectedPose?.id == pose.id) return
         _uiState.update { state ->
             state.copy(
                 selectedPose = pose,
-                bestScore = 0,
                 overlay = state.overlay.withGestures(
                     scale = OVERLAY_RESET_SCALE,
                     offsetX = 0f,
@@ -118,14 +159,6 @@ class PoseCameraViewModel(
             )
         }
         loadReference(pose)
-        observeBestScore(pose.id)
-    }
-
-    fun onToolClicked(tool: CameraTool) {
-        when (tool) {
-            CameraTool.Grid -> toggleGrid()
-            CameraTool.Timer -> showTimerMenu()
-        }
     }
 
     fun updateOverlayOpacity(opacity: Float) {
@@ -157,6 +190,10 @@ class PoseCameraViewModel(
     fun setTimer(timer: CaptureTimer) {
         _uiState.update { state -> state.copy(timer = timer, isTimerMenuVisible = false) }
         viewModelScope.launch { cameraSettingsUseCase.setCaptureTimerSeconds(timer.seconds) }
+    }
+
+    fun setZoom(zoom: CameraZoom) {
+        _uiState.update { state -> state.copy(zoom = zoom) }
     }
 
     fun toggleGrid() {
@@ -253,7 +290,7 @@ class PoseCameraViewModel(
                 if (requested != null && _uiState.value.selectedPose?.id != requested) {
                     poses.firstOrNull { it.id == requested }?.let(::openRequestedPose)
                 }
-                if (_uiState.value.selectedPose == null) {
+                if (_uiState.value.selectedPose == null && !isPoseCleared) {
                     poses.firstOrNull { it.id !in lockedIds }?.let(::selectPose)
                 }
             }
@@ -276,14 +313,12 @@ class PoseCameraViewModel(
         }
     }
 
-    private fun observeBestScore(poseId: Int) {
-        bestScoreJob?.cancel()
-        bestScoreJob = viewModelScope.launch {
-            captureUseCase.observeBestScore(poseId).collect { best ->
-                _uiState.update { state ->
-                    if (state.selectedPose?.id == poseId) state.copy(bestScore = best) else state
-                }
-            }
+    private fun observeLatestCapture() {
+        viewModelScope.launch {
+            captureUseCase.observeCaptures()
+                .map { captures -> captures.maxByOrNull { it.capturedAtMillis }?.imagePath }
+                .distinctUntilChanged()
+                .collect { path -> _uiState.update { state -> state.copy(latestCaptureImagePath = path) } }
         }
     }
 

@@ -42,7 +42,6 @@
     <string name="rate_us_premium_title">Suka dengan aplikasinya?</string>
     <string name="rate_us_premium_subtitle">Ketuk bintang untuk memberi rating. Masukanmu membuat aplikasi terus lebih baik.</string>
     <string name="rate_us_premium_action">Beri rating</string>
-    <string name="rate_us_premium_dismiss">Nanti saja</string>
     <plurals name="rate_us_premium_star">
         <item quantity="other">%1$d bintang</item>
     </plurals>
@@ -79,22 +78,21 @@
     <string name="detail_match_score">Skor kecocokan</string>
     <string name="detail_category">Kategori</string>
     <string name="action_reset">Atur ulang</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_redo">Ulangi</string>
+    <string name="edit_hold_to_compare">Tahan untuk membandingkan</string>
     <string name="tab_filters">Filter</string>
     <string name="tab_adjust">Sesuaikan</string>
     <string name="share_frame">Bagikan foto</string>
     <string name="title_edit_photo">Edit foto</string>
     <string name="tab_crop">Pangkas</string>
-    <string name="camera_match_great">Cocok sekali</string>
     <string name="camera_match_hint_hold">Diam · lebarkan lutut</string>
     <string name="camera_match_hint_adjust">Atur lengan dan pinggul</string>
     <string name="camera_match_hint_frame">Masuk ke dalam garis</string>
-    <string name="camera_best_score">TERBAIK %1$d%%</string>
-    <string name="camera_overlay_opacity">OPASITAS GARIS</string>
+    <string name="camera_overlay_opacity">Opasitas</string>
     <string name="camera_shutter">Ambil foto</string>
     <string name="edit_match_badge">COCOK %1$d%%</string>
     <string name="edit_intensity">INTENSITAS</string>
-    <string name="edit_compare">Geser untuk membandingkan</string>
-    <string name="edit_reset_adjustments">Atur ulang penyesuaian</string>
     <string name="edit_straighten">LURUSKAN</string>
     <string name="crop_rotate_left">Putar kiri</string>
     <string name="crop_rotate_right">Putar kanan</string>
@@ -111,11 +109,11 @@
     <string name="camera_timer">Timer</string>
     <string name="camera_switch">Ganti kamera</string>
     <string name="camera_selected">Dipilih</string>
+    <string name="camera_pose_none">Tidak ada</string>
+    <string name="camera_more">Opsi lainnya</string>
+    <string name="camera_last_photo">Foto terakhir</string>
+    <string name="camera_zoom">Zoom %1$s×</string>
     <string name="pose_overlay">Garis pose</string>
-    <string name="match_status_almost">Hampir…</string>
-    <string name="match_status_adjust">Terus sesuaikan posemu</string>
-    <string name="match_status_raise">Ikuti pose untuk menaikkan skor</string>
-    <string name="match_status_move">Masuk ke bingkai untuk mencocokkan</string>
     <string name="great_match">Cocok sekali!</string>
     <string name="action_discard">Buang</string>
     <string name="captured_frame">Foto yang diambil</string>
@@ -163,8 +161,6 @@
     <string name="onboard_saved_label">Disimpan ke Koleksi</string>
     <string name="saved_add">Simpan ke favorit</string>
     <string name="saved_remove">Hapus dari favorit</string>
-    <string name="saved_sort_newest">Terbaru dulu</string>
-    <string name="saved_sort_highest_match">Kecocokan tertinggi</string>
     <string name="saved_sort_name">Nama A–Z</string>
     <string name="saved_empty_poses">Belum ada pose favorit</string>
     <string name="saved_empty_poses_sub">Ketuk hati pada pose untuk menyimpannya di sini.</string>
@@ -173,11 +169,9 @@
     <string name="settings_capture_timer_off">Mati</string>
     <string name="settings_capture_timer_seconds">%1$d dtk</string>
     <string name="collections_search_hint">Cari berdasarkan tempat, pose, atau skor</string>
-    <string name="collections_stat_shots">FOTO</string>
     <string name="collections_filter_all">Semua</string>
     <string name="collections_filter_top_match">Kecocokan teratas</string>
     <string name="collections_filter_recent">Terbaru</string>
-    <string name="collections_sort_title">Urutkan foto</string>
     <string name="explore_title">Semua pose</string>
     <string name="explore_search_hint">Cari pose, suasana, atau tag</string>
     <string name="explore_sort_title">Urutkan pose</string>
@@ -188,9 +182,6 @@
     <string name="detail_today">Hari ini %1$s</string>
     <string name="detail_yesterday">Kemarin %1$s</string>
     <string name="detail_reshoot">Potret ulang</string>
-    <string name="album_filter_all">Semua %1$d</string>
-    <string name="album_stat_average">RATA-RATA</string>
-    <string name="album_stat_best">TERBAIK</string>
     <plurals name="collections_perfect_title">
         <item quantity="other">%1$d foto sempurna</item>
     </plurals>
@@ -272,4 +263,18 @@
     <string name="pro_cta_access_free">Akses Gratis</string>
     <string name="pro_badge_one_time">SEKALI BAYAR</string>
     <string name="pro_price_per_year">%1$s/tahun</string>
+    <string name="pose_ai_title">Pencocokan Pose AI</string>
+    <string name="pose_ai_needs_download">Unduh Pose AI sekali untuk mendapatkan skor kecocokan langsung.</string>
+    <string name="pose_ai_download">Unduh</string>
+    <string name="pose_ai_starting">Menyiapkan Pose AI…</string>
+    <string name="pose_ai_downloading">Mengunduh Pose AI… %1$d%%</string>
+    <string name="pose_ai_installing">Menginstal Pose AI…</string>
+    <string name="pose_ai_offline">Sambungkan ke internet untuk mengunduh Pose AI.</string>
+    <string name="pose_ai_failed">Pose AI tidak dapat diunduh.</string>
+    <string name="pose_ai_retry">Coba lagi</string>
+    <string name="pose_ai_keep_shooting">Kamu tetap bisa mengambil foto sementara itu.</string>
+    <string name="no_internet_title">Kamu sedang offline</string>
+    <string name="no_internet_message">Koneksi internet diperlukan untuk pose, Pose AI, dan pembaruan. Nyalakan Wi-Fi atau data seluler, lalu coba lagi.</string>
+    <string name="no_internet_retry">Sambungkan &amp; coba lagi</string>
+    <string name="no_internet_badge_cd">Tidak ada koneksi internet</string>
 </resources>

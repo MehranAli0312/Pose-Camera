@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 import com.aipose.camera.posematch.ui.theme.LocalAppPalette
 import com.aipose.camera.posematch.ui.theme.PoseTextBright
 import com.aipose.camera.posematch.ui.theme.poseTextStyle
@@ -51,7 +51,7 @@ private const val SECONDARY_BORDER_ALPHA = 0.12f
 @Composable
 fun PoseDialog(
     @DrawableRes iconRes: Int,
-    iconPalette: GlossyBadgePalette,
+    iconPalette: PoseBadgePalette,
     title: String,
     message: String,
     confirmLabel: String,
@@ -88,11 +88,7 @@ fun PoseDialog(
                     onClick = onConfirm,
                     modifier = Modifier
                         .weight(1f)
-                        .poseGradientPill(
-                            palette = iconPalette,
-                            cornerRadius = ActionCorner,
-                            glossHeight = 20.dp,
-                        ),
+                        .poseSolidPill(palette = iconPalette, cornerRadius = ActionCorner),
                 )
             }
         }
@@ -102,7 +98,7 @@ fun PoseDialog(
 @Composable
 fun PoseDialogCard(
     @DrawableRes iconRes: Int,
-    iconPalette: GlossyBadgePalette,
+    iconPalette: PoseBadgePalette,
     title: String,
     message: String,
     modifier: Modifier = Modifier,
@@ -124,7 +120,7 @@ fun PoseDialogCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            GlossyIconBadge(
+            PoseIconBadge(
                 iconRes = iconRes,
                 palette = iconPalette,
                 size = badgeSize,

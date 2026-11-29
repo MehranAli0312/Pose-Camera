@@ -52,51 +52,51 @@ internal fun SmallNativeTemplate(
     modifier: Modifier = Modifier,
 ) {
     NativeAdSurface(modifier, cornerRadius = SmallCornerRadius) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
+        Box(modifier = Modifier.fillMaxWidth()) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = SmallHorizontalPadding,
+                        end = SmallEndPadding,
+                        top = SmallVerticalPadding,
+                        bottom = SmallVerticalPadding,
+                    ),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SmallItemSpacing),
             ) {
-                AdAttributionBadge(colors)
-                Spacer(modifier = Modifier.weight(1f))
-                NativeAdChoicesView()
-            }
+                NativeAdIcon(nativeAd, size = SmallIconSize, cornerRadius = SmallIconCornerRadius)
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                NativeAdIcon(nativeAd, size = 48.dp, cornerRadius = 12.dp)
-
-                Column(
+                Row(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SmallBadgeSpacing),
                 ) {
-                    NativeAdHeadlineView {
+                    AdAttributionBadge(colors)
+                    NativeAdHeadlineView(modifier = Modifier.weight(1f)) {
                         Text(
                             text = nativeAd.headline.orEmpty(),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = AdSlotDefaults.colors.headline,
                             maxLines = 1,
-                            modifier = Modifier.basicMarquee()
+                            modifier = Modifier.basicMarquee(),
                         )
                     }
-                    SmallNativeSupportingText(nativeAd)
                 }
 
                 NativeAdCta(
                     nativeAd = nativeAd,
                     colors = colors,
-                    verticalPadding = 10.dp,
+                    verticalPadding = SmallCtaVerticalPadding,
                     shape = CircleShape,
                 )
             }
+            NativeAdChoicesView(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(SmallAdChoicesInset),
+            )
         }
     }
 }
@@ -312,97 +312,107 @@ internal fun FullScreenNativeTemplate(
 ) {
     NativeAdSurface(modifier.fillMaxSize(), cornerRadius = 0.dp, strokeWidth = 0.dp) {
         Column(modifier = Modifier.fillMaxSize()) {
-            FullScreenNativeMedia(
-                nativeAd = nativeAd,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            )
-            FullScreenNativeDetails(nativeAd, colors)
-        }
-    }
-}
+            FullScreenNativeHeader(colors)
 
-@Composable
-private fun FullScreenNativeMedia(nativeAd: NativeAd, modifier: Modifier = Modifier) {
-    Box(modifier = modifier) {
-        if (nativeAd.hasMedia()) {
-            NativeAdMediaView(
-                modifier = Modifier.fillMaxSize(),
-                scaleType = ImageView.ScaleType.FIT_CENTER,
-            )
-        }
-        NativeAdChoicesView(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(FullScreenAdChoicesInset),
-        )
-    }
-}
-
-@Composable
-private fun FullScreenNativeDetails(nativeAd: NativeAd, colors: NativeAdColors) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = FullScreenHorizontalPadding, vertical = FullScreenVerticalPadding),
-        verticalArrangement = Arrangement.spacedBy(FullScreenDetailsSpacing),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(FullScreenInfoSpacing),
-        ) {
-            NativeAdIcon(nativeAd, size = FullScreenIconSize, cornerRadius = FullScreenIconCornerRadius)
+            if (nativeAd.hasMedia()) {
+                NativeAdMediaView(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    scaleType = ImageView.ScaleType.FIT_CENTER,
+                )
+            } else {
+                Spacer(modifier = Modifier.weight(1f))
+            }
 
             Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(FullScreenTextSpacing),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(FullScreenBadgeSpacing),
-                ) {
-                    NativeAdHeadlineView(modifier = Modifier.weight(1f, fill = false)) {
-                        Text(
-                            text = nativeAd.headline.orEmpty(),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = AdSlotDefaults.colors.headline,
-                            maxLines = 1,
-                            modifier = Modifier.basicMarquee()
-                        )
-                    }
-                    AdAttributionBadge(colors)
+                NativeAdHeadlineView {
+                    Text(
+                        text = nativeAd.headline.orEmpty(),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = AdSlotDefaults.colors.headline,
+                        maxLines = 1,
+                        modifier = Modifier.basicMarquee()
+                    )
                 }
-                SmallNativeSupportingText(nativeAd)
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    NativeAdIcon(nativeAd, size = 32.dp, cornerRadius = 16.dp)
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        SmallNativeSupportingText(nativeAd)
+                    }
+                }
+
+                NativeAdCta(
+                    nativeAd = nativeAd,
+                    colors = colors,
+                    fillWidth = true,
+                    verticalPadding = 12.dp,
+                    shape = RoundedCornerShape(10.dp),
+                )
             }
         }
-
-        NativeAdCta(
-            nativeAd = nativeAd,
-            colors = colors,
-            fillWidth = true,
-            verticalPadding = FullScreenCtaVerticalPadding,
-            shape = RoundedCornerShape(FullScreenCtaCornerRadius),
-            fontWeight = FontWeight.Bold,
-        )
     }
 }
 
 @Composable
-private fun NativeAdSurface(
+private fun FullScreenNativeHeader(colors: NativeAdColors) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(FullScreenHeaderHeight),
+    ) {
+        Text(
+            text = stringResource(R.string.ads_advertisement_label),
+            style = MaterialTheme.typography.titleSmall,
+            color = AdSlotDefaults.colors.headline,
+            modifier = Modifier.align(Alignment.Center),
+        )
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 6.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            AdAttributionBadge(colors)
+            NativeAdChoicesView()
+        }
+    }
+}
+
+@Composable
+internal fun NativeAdSurface(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 8.dp,
+    cornerRadius: Dp = 0.dp,
     strokeWidth: Dp = NativeStrokeWidth,
     content: @Composable () -> Unit,
 ) {
     val shape = RoundedCornerShape(cornerRadius)
+    val strokeModifier = if (strokeWidth > 0.dp) {
+        Modifier
+            .border(strokeWidth, AdSlotDefaults.colors.nativeStroke, shape)
+            .padding(strokeWidth)
+    } else {
+        Modifier
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
             .background(AdSlotDefaults.colors.container)
-            .border(strokeWidth, AdSlotDefaults.colors.nativeStroke, shape)
+            .then(strokeModifier)
             .consumeNonAssetTouches(),
     ) {
         content()
@@ -410,7 +420,7 @@ private fun NativeAdSurface(
 }
 
 @Composable
-private fun AdAttributionBadge(colors: NativeAdColors) {
+internal fun AdAttributionBadge(colors: NativeAdColors) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(3.dp))
@@ -441,13 +451,12 @@ private fun NativeAdIcon(nativeAd: NativeAd, size: Dp, cornerRadius: Dp = 8.dp) 
 }
 
 @Composable
-private fun NativeAdCta(
+internal fun NativeAdCta(
     nativeAd: NativeAd,
     colors: NativeAdColors,
     fillWidth: Boolean = false,
     verticalPadding: Dp = 8.dp,
     shape: Shape = RoundedCornerShape(8.dp),
-    fontWeight: FontWeight? = null,
 ) {
     val callToAction = nativeAd.callToAction?.takeIf { it.isNotBlank() } ?: return
     NativeAdCallToActionView(
@@ -465,7 +474,6 @@ private fun NativeAdCta(
                 text = callToAction,
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.ctaText.orThemeColor(MaterialTheme.colorScheme.onPrimary),
-                fontWeight = fontWeight,
                 maxLines = 1,
                 modifier = Modifier.basicMarquee()
             )
@@ -475,33 +483,27 @@ private fun NativeAdCta(
 
 private const val MEDIA_ASPECT_RATIO = 1.78f
 private val CtaWidth = 96.dp
-private val SmallCornerRadius = 12.dp
-private val MediumCornerRadius = 12.dp
+private val SmallCornerRadius = 0.dp
+private val SmallHorizontalPadding = 12.dp
+private val SmallEndPadding = 18.dp
+private val SmallVerticalPadding = 10.dp
+private val SmallItemSpacing = 10.dp
+private val SmallBadgeSpacing = 6.dp
+private val SmallIconSize = 44.dp
+private val SmallIconCornerRadius = 10.dp
+private val SmallCtaVerticalPadding = 10.dp
+private val SmallAdChoicesInset = 2.dp
+private val MediumCornerRadius = 0.dp
 private val MediumPadding = 8.dp
 private val MediumContentHeight = 164.dp
 private const val MEDIUM_MEDIA_WEIGHT = 0.42f
 private const val MEDIUM_DETAILS_WEIGHT = 0.58f
-private val NativeStrokeWidth = 1.5.dp
-private val FullScreenAdChoicesInset = 8.dp
-private val FullScreenHorizontalPadding = 16.dp
-private val FullScreenVerticalPadding = 12.dp
-private val FullScreenDetailsSpacing = 12.dp
-private val FullScreenInfoSpacing = 10.dp
-private val FullScreenTextSpacing = 2.dp
-private val FullScreenBadgeSpacing = 6.dp
-private val FullScreenIconSize = 44.dp
-private val FullScreenIconCornerRadius = 10.dp
-private val FullScreenCtaVerticalPadding = 13.dp
-private val FullScreenCtaCornerRadius = 10.dp
+private val NativeStrokeWidth = 1.dp
+private val FullScreenHeaderHeight = 48.dp
 private const val MAX_STARS = 5
 private const val EMPTY_STAR_ALPHA = 0.35f
 private val FilledStarColor = Color(0xFFFFB300)
 
-/**
- * Claims touches on the template background so they never reach the enclosing NativeAdView,
- * keeping only the registered asset views clickable. Asset views sit deeper in the hierarchy
- * and receive their events first.
- */
 private fun Modifier.consumeNonAssetTouches(): Modifier = pointerInput(Unit) {
     awaitPointerEventScope {
         while (true) {
@@ -512,5 +514,5 @@ private fun Modifier.consumeNonAssetTouches(): Modifier = pointerInput(Unit) {
 
 private fun Int?.orThemeColor(themeColor: Color): Color = this?.let(::Color) ?: themeColor
 
-private fun NativeAd.hasMedia(): Boolean =
+internal fun NativeAd.hasMedia(): Boolean =
     mediaContent.hasVideoContent || mediaContent.mainImage != null

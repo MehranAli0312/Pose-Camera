@@ -2,4 +2,6 @@
 <resources>
     <string name="ads_attribution_label">Anzeige</string>
     <string name="ads_advertisement_label">Werbung</string>
+    <string name="ads_collapse_ad">Anzeige einklappen</string>
+    <string name="ads_close_ad">Anzeige schließen</string>
 </resources>

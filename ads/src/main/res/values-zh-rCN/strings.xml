@@ -2,4 +2,6 @@
 <resources>
     <string name="ads_attribution_label">广告</string>
     <string name="ads_advertisement_label">广告</string>
+    <string name="ads_collapse_ad">收起广告</string>
+    <string name="ads_close_ad">关闭广告</string>
 </resources>

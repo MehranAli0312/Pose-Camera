@@ -8,8 +8,8 @@ import kotlinx.coroutines.launch
 
 class RateUsViewModel(private val rateUsUseCase: RateUsUseCase) : ViewModel() {
 
-    suspend fun shouldPrompt(savedShotCount: Int, matchScore: Int): Boolean =
-        rateUsUseCase.shouldPrompt(savedShotCount, matchScore)
+    suspend fun shouldPrompt(savedShotCount: Int): Boolean =
+        rateUsUseCase.shouldPrompt(savedShotCount)
 
     fun markPrompted() {
         viewModelScope.launch { rateUsUseCase.markPrompted() }

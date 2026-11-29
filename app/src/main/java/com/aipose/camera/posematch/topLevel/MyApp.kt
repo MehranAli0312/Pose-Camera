@@ -1,5 +1,6 @@
 package com.aipose.camera.posematch.topLevel
 
+import android.content.Context
 import android.app.Application
 import com.example.ads.AdsManager
 import com.example.ads.di.adsModule
@@ -16,6 +17,7 @@ import com.aipose.camera.posematch.di.repositoryModule
 import com.aipose.camera.posematch.di.useCaseModule
 import com.aipose.camera.posematch.di.viewModelModule
 import com.aipose.camera.posematch.ui.firebaseRemote.AppFirebaseRemote
+import com.google.android.play.core.splitcompat.SplitCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -27,6 +29,11 @@ import org.koin.core.context.startKoin
 class MyApp : Application() {
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        SplitCompat.install(this)
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -62,7 +69,7 @@ class MyApp : Application() {
                 remoteConfigStore = koin.get(),
                 coverState = koin.get(),
                 routeGate = koin.get(),
-                innerInterstitialAds = koin.get(),
+                paywallVisibility = koin.get(),
             )
 
             koin.get<AppFirebaseRemote>().create()

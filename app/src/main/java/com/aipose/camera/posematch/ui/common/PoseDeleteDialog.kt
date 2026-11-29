@@ -3,7 +3,7 @@ package com.aipose.camera.posematch.ui.common
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.aipose.camera.posematch.R
-import com.aipose.camera.posematch.ui.models.GlossyBadgePalette
+import com.aipose.camera.posematch.ui.models.PoseBadgePalette
 
 @Composable
 fun PoseDeleteDialog(
@@ -14,7 +14,7 @@ fun PoseDeleteDialog(
 ) {
     PoseDialog(
         iconRes = R.drawable.ic_trash,
-        iconPalette = GlossyBadgePalette.Rose,
+        iconPalette = PoseBadgePalette.Rose,
         title = title,
         message = message,
         confirmLabel = stringResource(R.string.action_delete),

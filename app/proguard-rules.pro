@@ -54,3 +54,6 @@
 
 -dontwarn coil.**
 -dontwarn androidx.compose.**
+-keep class com.aipose.camera.posematch.posedetection.MlKitPoseLandmarkEngine {
+    public <init>(android.content.Context);
+}

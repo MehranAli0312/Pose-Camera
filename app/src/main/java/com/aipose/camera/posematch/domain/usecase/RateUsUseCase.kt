@@ -1,19 +1,18 @@
 package com.aipose.camera.posematch.domain.usecase
 
-import com.aipose.camera.posematch.domain.models.PERFECT_MATCH_SCORE
 import com.aipose.camera.posematch.domain.models.RateUsOutcome
 import com.aipose.camera.posematch.domain.repo.RateUsRepository
 
-private const val MAX_PROMPTS = 3
-private const val MIN_SAVED_SHOTS = 3
+private val PROMPT_SAVED_SHOT_MILESTONES = listOf(1, 3)
 private const val POSITIVE_RATING = 5f
 
 class RateUsUseCase(private val rateUsRepository: RateUsRepository) {
 
-    suspend fun shouldPrompt(savedShotCount: Int, matchScore: Int): Boolean {
-        if (!isSatisfyingResult(savedShotCount, matchScore)) return false
+    suspend fun shouldPrompt(savedShotCount: Int): Boolean {
+        val milestoneIndex = PROMPT_SAVED_SHOT_MILESTONES.indexOf(savedShotCount)
+        if (milestoneIndex < 0) return false
         if (rateUsRepository.isSubmitted()) return false
-        return rateUsRepository.promptCount() < MAX_PROMPTS
+        return rateUsRepository.promptCount() <= milestoneIndex
     }
 
     suspend fun markPrompted() {
@@ -29,7 +28,4 @@ class RateUsUseCase(private val rateUsRepository: RateUsRepository) {
         rating > 0f -> RateUsOutcome.SendFeedback
         else -> RateUsOutcome.NotRated
     }
-
-    private fun isSatisfyingResult(savedShotCount: Int, matchScore: Int): Boolean =
-        savedShotCount >= MIN_SAVED_SHOTS && matchScore >= PERFECT_MATCH_SCORE
 }

@@ -42,7 +42,6 @@
     <string name="rate_us_premium_title">앱이 마음에 드시나요?</string>
     <string name="rate_us_premium_subtitle">별을 탭해 평가해 주세요. 여러분의 의견이 앱을 더 좋게 만듭니다.</string>
     <string name="rate_us_premium_action">지금 평가하기</string>
-    <string name="rate_us_premium_dismiss">나중에</string>
     <plurals name="rate_us_premium_star">
         <item quantity="other">별 %1$d개</item>
     </plurals>
@@ -79,22 +78,21 @@
     <string name="detail_match_score">일치 점수</string>
     <string name="detail_category">카테고리</string>
     <string name="action_reset">초기화</string>
+    <string name="action_undo">실행 취소</string>
+    <string name="action_redo">다시 실행</string>
+    <string name="edit_hold_to_compare">길게 눌러 비교</string>
     <string name="tab_filters">필터</string>
     <string name="tab_adjust">조정</string>
     <string name="share_frame">사진 공유</string>
     <string name="title_edit_photo">사진 편집</string>
     <string name="tab_crop">자르기</string>
-    <string name="camera_match_great">훌륭한 일치</string>
     <string name="camera_match_hint_hold">그대로 · 무릎을 조금 벌리세요</string>
     <string name="camera_match_hint_adjust">팔과 골반을 조정하세요</string>
     <string name="camera_match_hint_frame">윤곽선 안으로 들어오세요</string>
-    <string name="camera_best_score">최고 %1$d%%</string>
-    <string name="camera_overlay_opacity">윤곽선 불투명도</string>
+    <string name="camera_overlay_opacity">불투명도</string>
     <string name="camera_shutter">사진 촬영</string>
     <string name="edit_match_badge">%1$d%% 일치</string>
     <string name="edit_intensity">강도</string>
-    <string name="edit_compare">드래그해서 비교</string>
-    <string name="edit_reset_adjustments">조정 초기화</string>
     <string name="edit_straighten">수평 맞추기</string>
     <string name="crop_rotate_left">왼쪽 회전</string>
     <string name="crop_rotate_right">오른쪽 회전</string>
@@ -111,11 +109,11 @@
     <string name="camera_timer">타이머</string>
     <string name="camera_switch">카메라 전환</string>
     <string name="camera_selected">선택됨</string>
+    <string name="camera_pose_none">없음</string>
+    <string name="camera_more">더보기</string>
+    <string name="camera_last_photo">최근 사진</string>
+    <string name="camera_zoom">확대 %1$s×</string>
     <string name="pose_overlay">포즈 윤곽선</string>
-    <string name="match_status_almost">거의 다 왔어요…</string>
-    <string name="match_status_adjust">계속 포즈를 조정하세요</string>
-    <string name="match_status_raise">포즈를 맞춰 점수를 올리세요</string>
-    <string name="match_status_move">화면 안으로 들어와 맞추세요</string>
     <string name="great_match">훌륭한 일치!</string>
     <string name="action_discard">버리기</string>
     <string name="captured_frame">촬영한 사진</string>
@@ -163,8 +161,6 @@
     <string name="onboard_saved_label">컬렉션에 저장됨</string>
     <string name="saved_add">즐겨찾기에 추가</string>
     <string name="saved_remove">즐겨찾기에서 삭제</string>
-    <string name="saved_sort_newest">최신순</string>
-    <string name="saved_sort_highest_match">일치율 높은 순</string>
     <string name="saved_sort_name">이름순</string>
     <string name="saved_empty_poses">하트를 누른 포즈가 없습니다</string>
     <string name="saved_empty_poses_sub">포즈의 하트를 탭하면 여기에 보관됩니다.</string>
@@ -173,11 +169,9 @@
     <string name="settings_capture_timer_off">끔</string>
     <string name="settings_capture_timer_seconds">%1$d초</string>
     <string name="collections_search_hint">장소, 포즈, 점수로 검색</string>
-    <string name="collections_stat_shots">사진</string>
     <string name="collections_filter_all">전체</string>
     <string name="collections_filter_top_match">최고 일치</string>
     <string name="collections_filter_recent">최근</string>
-    <string name="collections_sort_title">사진 정렬</string>
     <string name="explore_title">모든 포즈</string>
     <string name="explore_search_hint">포즈, 분위기, 태그 검색</string>
     <string name="explore_sort_title">포즈 정렬</string>
@@ -188,9 +182,6 @@
     <string name="detail_today">오늘 %1$s</string>
     <string name="detail_yesterday">어제 %1$s</string>
     <string name="detail_reshoot">다시 찍기</string>
-    <string name="album_filter_all">전체 %1$d</string>
-    <string name="album_stat_average">평균</string>
-    <string name="album_stat_best">최고</string>
     <plurals name="collections_perfect_title">
         <item quantity="other">완벽한 사진 %1$d장</item>
     </plurals>
@@ -272,4 +263,18 @@
     <string name="pro_cta_access_free">무료로 이용하기</string>
     <string name="pro_badge_one_time">1회 결제</string>
     <string name="pro_price_per_year">%1$s/년</string>
+    <string name="pose_ai_title">Pose AI 매칭</string>
+    <string name="pose_ai_needs_download">실시간 매칭 점수를 보려면 Pose AI를 한 번 다운로드하세요.</string>
+    <string name="pose_ai_download">다운로드</string>
+    <string name="pose_ai_starting">Pose AI 준비 중…</string>
+    <string name="pose_ai_downloading">Pose AI 다운로드 중… %1$d%%</string>
+    <string name="pose_ai_installing">Pose AI 설치 중…</string>
+    <string name="pose_ai_offline">Pose AI를 다운로드하려면 인터넷에 연결하세요.</string>
+    <string name="pose_ai_failed">Pose AI를 다운로드할 수 없습니다.</string>
+    <string name="pose_ai_retry">다시 시도</string>
+    <string name="pose_ai_keep_shooting">그동안 계속 사진을 찍을 수 있어요.</string>
+    <string name="no_internet_title">오프라인 상태입니다</string>
+    <string name="no_internet_message">포즈, Pose AI, 업데이트에는 인터넷 연결이 필요합니다. Wi-Fi나 모바일 데이터를 켠 뒤 다시 시도하세요.</string>
+    <string name="no_internet_retry">연결 후 다시 시도</string>
+    <string name="no_internet_badge_cd">인터넷 연결 없음</string>
 </resources>

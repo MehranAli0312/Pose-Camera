@@ -152,8 +152,10 @@ private fun handleAt(
     val nearRight = abs(position.x - frame.right) <= touchRadius
     val nearTop = abs(position.y - frame.top) <= touchRadius
     val nearBottom = abs(position.y - frame.bottom) <= touchRadius
-    val withinVertical = position.y >= frame.top - touchRadius && position.y <= frame.bottom + touchRadius
-    val withinHorizontal = position.x >= frame.left - touchRadius && position.x <= frame.right + touchRadius
+    val withinVertical =
+        position.y >= frame.top - touchRadius && position.y <= frame.bottom + touchRadius
+    val withinHorizontal =
+        position.x >= frame.left - touchRadius && position.x <= frame.right + touchRadius
 
     return when {
         nearLeft && nearTop -> CropHandle.TopLeft

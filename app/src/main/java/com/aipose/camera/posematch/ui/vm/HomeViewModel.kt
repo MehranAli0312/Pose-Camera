@@ -2,12 +2,15 @@ package com.aipose.camera.posematch.ui.vm
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsAction
+import com.aipose.camera.posematch.domain.models.PoseAnalyticsSource
 import com.aipose.camera.posematch.domain.models.AnalyticsEvent
 import com.aipose.camera.posematch.domain.models.Pose
 import com.aipose.camera.posematch.domain.usecase.FavoritePoseUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
 import com.aipose.camera.posematch.domain.usecase.PremiumSubscriptionUseCase
+import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
 import com.aipose.camera.posematch.ui.models.PoseCategories
 import com.aipose.camera.posematch.ui.screens.home.models.HomeUiState
@@ -27,6 +30,7 @@ class HomeViewModel(
     private val favoritePoseUseCase: FavoritePoseUseCase,
     premiumSubscriptionUseCase: PremiumSubscriptionUseCase,
     private val trackEventUseCase: TrackEventUseCase,
+    private val poseAnalyticsUseCase: PoseAnalyticsUseCase,
 ) : ViewModel() {
 
     val showProBadge: StateFlow<Boolean> = premiumSubscriptionUseCase.observeFreeUser()
@@ -90,10 +94,17 @@ class HomeViewModel(
         lockedPose.value = null
     }
 
+    fun onPoseClicked(pose: Pose) {
+        viewModelScope.launch {
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.Click, pose, PoseAnalyticsSource.Home)
+        }
+    }
+
     fun unlockAfterRewardedAd(pose: Pose) {
         lockedPose.value = null
         viewModelScope.launch {
             poseLockUseCase.unlockWithRewardedAd(pose.id)
+            poseAnalyticsUseCase.track(PoseAnalyticsAction.UnlockSuccess, pose, PoseAnalyticsSource.Home)
             _unlockedPoseToOpen.value = pose.id
         }
     }

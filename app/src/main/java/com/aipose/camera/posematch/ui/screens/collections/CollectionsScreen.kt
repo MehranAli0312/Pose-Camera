@@ -23,15 +23,19 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.aipose.camera.posematch.R
+import com.aipose.camera.posematch.ads.CollectionsScreenBottom
+import com.aipose.camera.posematch.ads.rememberInnerInterstitial
 import com.aipose.camera.posematch.domain.models.AnalyticsEvent
-import com.aipose.camera.posematch.ui.common.PoseGlowBackground
-import com.aipose.camera.posematch.ui.common.PoseGlows
+import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.StudioSearchField
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
 import com.aipose.camera.posematch.ui.common.poseScreenPadding
-import com.aipose.camera.posematch.ui.graph.NavRoute
-import com.aipose.camera.posematch.ui.graph.navigateOnClick
+import com.aipose.camera.posematch.ui.common.rememberPoseCameraOpener
+import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
 import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
+import com.aipose.camera.posematch.ui.graph.NavRoute
+import com.aipose.camera.posematch.ui.graph.acceptNavigationClick
+import com.aipose.camera.posematch.ui.graph.navigateOnClick
 import com.aipose.camera.posematch.ui.screens.bottomSheet.PremiumFeatureBottomSheet
 import com.aipose.camera.posematch.ui.screens.collections.components.CaptureAlbumSection
 import com.aipose.camera.posematch.ui.screens.collections.components.CollectionsEmptyState
@@ -40,11 +44,12 @@ import com.aipose.camera.posematch.ui.screens.collections.components.Collections
 import com.aipose.camera.posematch.ui.screens.collections.components.FavoritePosesEmptyState
 import com.aipose.camera.posematch.ui.screens.collections.components.PerfectShotsCard
 import com.aipose.camera.posematch.ui.screens.collections.components.favoritePoseGridItems
-import com.aipose.camera.posematch.ui.screens.collections.models.AlbumAccent
 import com.aipose.camera.posematch.ui.screens.collections.models.CollectionsFilter
 import com.aipose.camera.posematch.ui.screens.collections.models.CollectionsUiState
 import com.aipose.camera.posematch.ui.screens.poseAlbum.models.adaptiveColumnCount
 import com.aipose.camera.posematch.ui.vm.CollectionsViewModel
+import com.example.ads.AdPlacement
+import com.example.ads.compose.AdsSlot
 import org.koin.androidx.compose.koinViewModel
 
 private val EmptyStateHeight = 320.dp
@@ -63,6 +68,8 @@ fun CollectionsScreen(
     val unlockedPoseToOpen by viewModel.unlockedPoseToOpen.collectAsStateWithLifecycle()
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
+    val openPoseCamera = rememberPoseCameraOpener(navController)
+    val innerInterstitial = rememberInnerInterstitial()
 
     LaunchedEffect(Unit) { viewModel.trackEvent(AnalyticsEvent.Collections) }
 
@@ -83,7 +90,7 @@ fun CollectionsScreen(
 
     val content = uiState as? CollectionsUiState.Content
 
-    PoseGlowBackground(glows = PoseGlows.Collections) {
+    PoseScreenBackground {
         Column(
             modifier = Modifier
                 .fillMaxHeight()
@@ -102,7 +109,7 @@ fun CollectionsScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(top = 14.dp, bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
                     item(key = SEARCH_KEY) {
                         StudioSearchField(
@@ -143,12 +150,11 @@ fun CollectionsScreen(
                                 sidePadding = FavoriteGridSidePadding,
                                 cardGap = FavoriteCardGap,
                                 onPoseClick = { favorite ->
+                                    viewModel.onPoseClicked(favorite.pose)
                                     if (favorite.isLocked) {
                                         viewModel.showLockedPose(favorite)
                                     } else {
-                                        navController.navigateOnClick(
-                                            NavRoute.CameraScreenRoute.routeFor(favorite.pose.id)
-                                        )
+                                        openPoseCamera(favorite.pose.id)
                                     }
                                 },
                                 onRemove = viewModel::removeFavoritePose,
@@ -170,12 +176,25 @@ fun CollectionsScreen(
                             ) { album ->
                                 CaptureAlbumSection(
                                     album = album,
-                                    accent = AlbumAccent.forLabel(album.locationLabel),
                                     onCaptureClick = { captureUi ->
                                         dismissKeyboard()
-                                        navController.navigateOnClick(
-                                            NavRoute.CaptureDetailScreenRoute.routeFor(captureUi.id)
-                                        )
+                                        if (navController.acceptNavigationClick()) {
+                                            innerInterstitial.showThen {
+                                                navController.navigate(
+                                                    NavRoute.CaptureDetailScreenRoute.routeFor(captureUi.id),
+                                                )
+                                            }
+                                        }
+                                    },
+                                    onSeeAll = {
+                                        dismissKeyboard()
+                                        if (navController.acceptNavigationClick()) {
+                                            innerInterstitial.showThen {
+                                                navController.navigate(
+                                                    NavRoute.CaptureAlbumScreenRoute.routeFor(album.locationLabel),
+                                                )
+                                            }
+                                        }
                                     },
                                 )
                             }
@@ -192,6 +211,12 @@ fun CollectionsScreen(
                     }
                 }
             }
+            if (content?.hasItems == true) {
+                AdsSlot(
+                    placement = AdPlacement.CollectionsScreenBottom,
+                    modifier = Modifier.safeBottomSystemBarsPadding(),
+                )
+            }
         }
     }
 
@@ -199,6 +224,7 @@ fun CollectionsScreen(
         PremiumFeatureBottomSheet(
             pose = pose,
             onRewardEarned = { viewModel.unlockAfterRewardedAd(pose) },
+            onAdShown = viewModel::dismissLockedPose,
             onGoPremiumClick = {
                 viewModel.dismissLockedPose()
                 navController.navigateOnClick(NavRoute.ProScreenRoute.route)

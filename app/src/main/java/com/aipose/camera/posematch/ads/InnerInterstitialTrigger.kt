@@ -2,6 +2,7 @@ package com.aipose.camera.posematch.ads
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -19,6 +20,8 @@ class InnerInterstitialTrigger internal constructor(
 fun rememberInnerInterstitial(): InnerInterstitialTrigger {
     val ads: InnerInterstitialAds = koinInject()
     val context = LocalContext.current
+
+    LaunchedEffect(ads) { ads.prepareWhileTriggerVisible() }
 
     return remember(ads, context) {
         InnerInterstitialTrigger(ads, context.findComponentActivity())

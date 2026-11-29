@@ -34,8 +34,8 @@ internal class DefaultAdsManager(
     private val initializer: SdkInitializer,
     private val consentManager: ConsentManager,
     private val fullScreenAds: FullScreenAdController,
-    private val bannerAds: BannerAdController,
     private val nativeAds: NativeAdController,
+    private val bannerAds: BannerAdController,
     private val preparedSlots: PreparedSlotController,
     private val slotStyles: AdSlotStyleProvider,
     proStatusProvider: ProStatusProvider,
@@ -100,10 +100,9 @@ internal class DefaultAdsManager(
             isReady.first { it }
             placements.forEach { placement ->
                 when (val style = styleFor(placement)) {
-                    is AdSlotStyle.Banner -> bannerAds.preload(placement, style.style)
                     is AdSlotStyle.Native -> nativeAds.preload(placement)
-                    is AdSlotStyle.BannerWithNativeBackfill ->
-                        bannerAds.preload(placement, style.style)
+                    is AdSlotStyle.Banner -> bannerAds.preload(placement, style.style)
+                    is AdSlotStyle.BannerWithNativeBackfill -> bannerAds.preload(placement, style.style)
                     AdSlotStyle.Hidden -> Unit
                 }
             }
@@ -197,8 +196,8 @@ internal class DefaultAdsManager(
 
     override fun destroy() {
         fullScreenAds.destroy()
-        bannerAds.destroy()
         nativeAds.destroy()
+        bannerAds.destroy()
         preparedSlots.destroy()
     }
 }

@@ -11,14 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.ui.theme.AppMainColor
-import com.aipose.camera.posematch.ui.theme.AppSecondaryColor
 
 @Composable
 fun AppRadioButton(
@@ -34,35 +32,8 @@ fun AppRadioButton(
         modifier = modifier
             .size(20.dp)
             .clip(CircleShape)
-            .background(
-                if (checked) Brush.linearGradient(
-                    colors = listOf(
-                        AppMainColor,
-                        AppSecondaryColor,
-                    ),
-                ) else Brush.linearGradient(
-                    colors = listOf(
-                        Color.Transparent,
-                        Color.Transparent,
-                    ),
-                ),
-                CircleShape
-            )
-            .border(
-                borderWidth,
-                if (!checked) Brush.linearGradient(
-                    colors = listOf(
-                        AppMainColor,
-                        AppSecondaryColor,
-                    ),
-                ) else Brush.linearGradient(
-                    colors = listOf(
-                        Color.Transparent,
-                        Color.Transparent,
-                    ),
-                ),
-                CircleShape
-            )
+            .background(if (checked) AppMainColor else Color.Transparent, CircleShape)
+            .border(borderWidth, if (checked) Color.Transparent else AppMainColor, CircleShape)
             .then(
                 if (enabled) Modifier.bounceClick { onCheckedChange() } else Modifier,
             ),

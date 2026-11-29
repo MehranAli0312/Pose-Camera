@@ -49,3 +49,21 @@ val AdPlacement.Companion.CameraScreenBottom: AdPlacement
 
 val AdPlacement.Companion.EditorScreenBottom: AdPlacement
     get() = AdPlacement("editor_screen_bottom")
+
+val AdPlacement.Companion.OnboardEndInterstitial: AdPlacement
+    get() = AdPlacement("onboard_end_interstitial")
+
+val AdPlacement.Companion.CollectionsScreenBottom: AdPlacement
+    get() = AdPlacement("collections_screen_bottom")
+
+val AdPlacement.Companion.CaptureAlbumScreenBottom: AdPlacement
+    get() = AdPlacement("capture_album_screen_bottom")
+
+val AdPlacement.Companion.CaptureDetailScreenBottom: AdPlacement
+    get() = AdPlacement("capture_detail_screen_bottom")
+
+val AdPlacement.Companion.SettingsScreenBottom: AdPlacement
+    get() = AdPlacement("settings_screen_bottom")
+
+val AdPlacement.Companion.HomeBottom: AdPlacement
+    get() = AdPlacement("home_bottom")
