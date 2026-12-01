@@ -116,6 +116,7 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
                 phases.mapIndexed { index, phase -> phase.toPhase(hasFollowingPhase = index < phases.lastIndex) }
             },
             offerId = offer.offerId,
+            offerTags = offer.offerTags,
         )
     }.orEmpty()
 

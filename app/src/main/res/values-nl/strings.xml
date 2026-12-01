@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">Levenslang</string>
     <string name="pro_plan_lifetime_note">Eenmalige betaling, voor altijd van jou</string>
     <string name="pro_plan_yearly_note">Eén keer per jaar gefactureerd</string>
-    <string name="pro_footnote_lifetime">%1$s eenmalig · Geen abonnement</string>
     <string name="pro_plan_yearly">Jaarlijks</string>
     <string name="pro_best_value">BESTE DEAL</string>
     <string name="pro_store_unavailable">Kan abonnementen niet laden. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="pro_retry">Opnieuw proberen</string>
-    <string name="pro_auto_renewal_note">Abonnement met automatische verlenging. Altijd opzegbaar</string>
     <string name="pro_purchase_success">Aankoop gelukt</string>
     <string name="pro_purchase_already_owned">Je hebt dit abonnement al</string>
     <string name="pro_purchase_cancelled">Aankoop geannuleerd</string>
@@ -260,11 +258,7 @@
     <string name="pro_plan_weekly">Wekelijks</string>
     <string name="pro_plan_weekly_note">Wekelijks gefactureerd · Altijd opzegbaar</string>
     <string name="pro_price_per_week">%1$s/week</string>
-    <string name="pro_save_percent">BESPAAR %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Wordt verlengd voor %1$s/week. Altijd opzegbaar in Google Play.</string>
-    <string name="pro_renewal_note_yearly">Wordt verlengd voor %1$s/jaar. Altijd opzegbaar in Google Play.</string>
     <string name="pro_cta_continue">Doorgaan</string>
-    <string name="pro_cta_access_free">Gratis toegang</string>
     <string name="pro_badge_one_time">EENMALIGE BETALING</string>
     <string name="pro_price_per_year">%1$s/jaar</string>
     <string name="onboard_ad_swipe_to_continue">Veeg om door te gaan</string>

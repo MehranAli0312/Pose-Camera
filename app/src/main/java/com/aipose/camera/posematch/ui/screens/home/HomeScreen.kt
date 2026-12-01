@@ -113,7 +113,11 @@ fun HomeScreen(
                 HomePoseCategories(
                     categories = content.categories,
                     selectedCategory = content.selectedCategory,
-                    onCategorySelect = viewModel::selectCategory,
+                    onCategorySelect = { category ->
+                        if (category != content.selectedCategory) {
+                            innerInterstitial.showThen { viewModel.selectCategory(category) }
+                        }
+                    },
                     modifier = Modifier.padding(horizontal = PoseScreenGutter),
                 )
             }

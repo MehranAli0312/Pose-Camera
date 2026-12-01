@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">永久版</string>
     <string name="pro_plan_lifetime_note">一次付费，永久拥有</string>
     <string name="pro_plan_yearly_note">每年收费一次</string>
-    <string name="pro_footnote_lifetime">%1$s 一次性 · 无需订阅</string>
     <string name="pro_plan_yearly">年度</string>
     <string name="pro_best_value">超值之选</string>
     <string name="pro_store_unavailable">无法加载方案。请检查网络连接后重试。</string>
     <string name="pro_retry">重试</string>
-    <string name="pro_auto_renewal_note">自动续订订阅。随时取消</string>
     <string name="pro_purchase_success">购买成功</string>
     <string name="pro_purchase_already_owned">您已拥有此方案</string>
     <string name="pro_purchase_cancelled">已取消购买</string>
@@ -253,11 +251,7 @@
     <string name="pro_plan_weekly">每周</string>
     <string name="pro_plan_weekly_note">每周收费 · 随时取消</string>
     <string name="pro_price_per_week">%1$s/周</string>
-    <string name="pro_save_percent">省 %1$d%%</string>
-    <string name="pro_renewal_note_weekly">以 %1$s/周 自动续订。可随时在 Google Play 中取消。</string>
-    <string name="pro_renewal_note_yearly">以 %1$s/年 自动续订。可随时在 Google Play 中取消。</string>
     <string name="pro_cta_continue">继续</string>
-    <string name="pro_cta_access_free">免费使用</string>
     <string name="pro_badge_one_time">一次性付款</string>
     <string name="pro_price_per_year">%1$s/年</string>
     <string name="onboard_ad_swipe_to_continue">滑动以继续</string>

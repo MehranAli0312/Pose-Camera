@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">Trọn đời</string>
     <string name="pro_plan_lifetime_note">Thanh toán một lần, của bạn mãi mãi</string>
     <string name="pro_plan_yearly_note">Thanh toán mỗi năm một lần</string>
-    <string name="pro_footnote_lifetime">%1$s một lần · Không đăng ký</string>
     <string name="pro_plan_yearly">Hằng năm</string>
     <string name="pro_best_value">ĐÁNG GIÁ NHẤT</string>
     <string name="pro_store_unavailable">Không thể tải các gói. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="pro_retry">Thử lại</string>
-    <string name="pro_auto_renewal_note">Gói đăng ký tự gia hạn. Hủy bất cứ lúc nào</string>
     <string name="pro_purchase_success">Mua thành công</string>
     <string name="pro_purchase_already_owned">Bạn đã sở hữu gói này</string>
     <string name="pro_purchase_cancelled">Đã hủy mua</string>
@@ -253,11 +251,7 @@
     <string name="pro_plan_weekly">Hằng tuần</string>
     <string name="pro_plan_weekly_note">Thanh toán mỗi tuần · Hủy bất cứ lúc nào</string>
     <string name="pro_price_per_week">%1$s/tuần</string>
-    <string name="pro_save_percent">TIẾT KIỆM %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Gia hạn với giá %1$s/tuần. Hủy bất cứ lúc nào trên Google Play.</string>
-    <string name="pro_renewal_note_yearly">Gia hạn với giá %1$s/năm. Hủy bất cứ lúc nào trên Google Play.</string>
     <string name="pro_cta_continue">Tiếp tục</string>
-    <string name="pro_cta_access_free">Truy cập miễn phí</string>
     <string name="pro_badge_one_time">THANH TOÁN MỘT LẦN</string>
     <string name="pro_price_per_year">%1$s/năm</string>
     <string name="onboard_ad_swipe_to_continue">Vuốt để tiếp tục</string>

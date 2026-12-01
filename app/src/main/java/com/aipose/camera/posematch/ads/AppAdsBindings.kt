@@ -40,14 +40,12 @@ val appAdsModule = module {
             missedSplashAd = get(),
         )
     }
-    single { RewardedUnlockSession() }
     single { LaunchFlowAds(adsManager = get(), store = get()) }
     single { com.aipose.camera.posematch.ui.screens.launch.LaunchFlowPlanner(get(), get()) }
     single {
         PhotoSaveInterstitialAds(
             adsManager = get(),
             commercialBreakAds = get(),
-            rewardedUnlockSession = get(),
         )
     }
 

@@ -1,6 +1,5 @@
 package com.aipose.camera.posematch.domain.usecase
 
-import com.aipose.camera.posematch.ads.RewardedUnlockSession
 import com.aipose.camera.posematch.domain.models.PoseLockAccess
 import com.aipose.camera.posematch.domain.repo.PoseLockRepository
 import com.aipose.camera.posematch.domain.repo.PremiumRepository
@@ -14,7 +13,6 @@ class PoseLockUseCase(
     private val poseLockRepository: PoseLockRepository,
     private val premiumRepository: PremiumRepository,
     private val remoteConfigStore: AdsRemoteConfigStore,
-    private val rewardedUnlockSession: RewardedUnlockSession,
 ) {
 
     fun observeAccess(): Flow<PoseLockAccess> = combine(
@@ -32,6 +30,5 @@ class PoseLockUseCase(
 
     suspend fun unlockWithRewardedAd(poseId: Int) {
         poseLockRepository.unlock(poseId)
-        rewardedUnlockSession.onPoseUnlockedByRewardedAd(poseId)
     }
 }

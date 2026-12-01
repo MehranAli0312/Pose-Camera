@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">Seumur hidup</string>
     <string name="pro_plan_lifetime_note">Bayar sekali, milik Anda selamanya</string>
     <string name="pro_plan_yearly_note">Ditagih sekali setahun</string>
-    <string name="pro_footnote_lifetime">%1$s sekali · Tanpa langganan</string>
     <string name="pro_plan_yearly">Tahunan</string>
     <string name="pro_best_value">PALING HEMAT</string>
     <string name="pro_store_unavailable">Tidak dapat memuat paket. Periksa koneksi Anda dan coba lagi.</string>
     <string name="pro_retry">Coba Lagi</string>
-    <string name="pro_auto_renewal_note">Langganan dengan perpanjangan otomatis. Batalkan kapan saja</string>
     <string name="pro_purchase_success">Pembelian berhasil</string>
     <string name="pro_purchase_already_owned">Anda sudah memiliki paket ini</string>
     <string name="pro_purchase_cancelled">Pembelian dibatalkan</string>
@@ -256,11 +254,7 @@
     <string name="pro_plan_weekly">Mingguan</string>
     <string name="pro_plan_weekly_note">Ditagih setiap minggu · Batalkan kapan saja</string>
     <string name="pro_price_per_week">%1$s/minggu</string>
-    <string name="pro_save_percent">HEMAT %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Diperpanjang seharga %1$s/minggu. Batalkan kapan saja di Google Play.</string>
-    <string name="pro_renewal_note_yearly">Diperpanjang seharga %1$s/tahun. Batalkan kapan saja di Google Play.</string>
     <string name="pro_cta_continue">Lanjutkan</string>
-    <string name="pro_cta_access_free">Akses Gratis</string>
     <string name="pro_badge_one_time">SEKALI BAYAR</string>
     <string name="pro_price_per_year">%1$s/tahun</string>
     <string name="pose_ai_title">Pencocokan Pose AI</string>

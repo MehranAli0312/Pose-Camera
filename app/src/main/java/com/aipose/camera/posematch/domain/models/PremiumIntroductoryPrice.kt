@@ -5,6 +5,7 @@ data class PremiumIntroductoryPrice(
     val periodQuantity: Int,
     val periodUnit: Unit,
     val billingCycleCount: Int,
+    val discountPercent: Int? = null,
 ) {
     enum class Unit { DAY, WEEK, MONTH, YEAR }
 

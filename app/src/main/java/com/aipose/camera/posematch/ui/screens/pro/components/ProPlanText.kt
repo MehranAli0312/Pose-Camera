@@ -88,32 +88,35 @@ private fun proRecurringPrice(details: PremiumPlan): String {
 @Composable
 internal fun proPlanBadge(option: ProPlanOption, isRecommended: Boolean): String? = when {
     option.details.isOneTime -> stringResource(R.string.pro_badge_one_time)
-    option.details.introductoryPrice != null -> stringResource(R.string.pro_offer_badge)
+    option.details.introductoryPrice != null -> {
+        val offer = option.details.introductoryPrice
+        when {
+            offer.isFirstYear && offer.discountPercent != null ->
+                stringResource(R.string.pro_offer_discount_first_year, offer.discountPercent)
+            offer.isFirstYear -> stringResource(R.string.pro_offer_fallback_first_year)
+            else -> stringResource(R.string.pro_offer_badge)
+        }
+    }
     isRecommended -> stringResource(R.string.pro_best_value)
     else -> null
 }
 
 @Composable
-internal fun proCtaText(state: ProPlansState): String = stringResource(
-    when {
-        state is ProPlansState.Unavailable -> R.string.pro_retry
-        state is ProPlansState.Content && state.startsWithTrial -> R.string.pro_cta_access_free
-        else -> R.string.pro_cta_continue
-    },
-)
+internal fun proCtaText(state: ProPlansState): String {
+    if (state is ProPlansState.Unavailable) return stringResource(R.string.pro_retry)
+    val offer = (state as? ProPlansState.Content)?.selectedPlan?.introductoryPrice
+    val discount = offer?.takeIf { it.isFirstYear }?.discountPercent
+    return if (discount != null) {
+        stringResource(R.string.pro_cta_get_discount, discount)
+    } else {
+        stringResource(R.string.pro_cta_continue)
+    }
+}
 
 @Composable
 internal fun proFootnote(state: ProPlansState): String = when (state) {
     ProPlansState.Unavailable -> stringResource(R.string.pro_store_unavailable)
-    ProPlansState.Loading -> stringResource(R.string.pro_auto_renewal_note)
-    is ProPlansState.Content -> {
-        val price = state.selectedPlan.formattedPrice.bidiIsolate()
-        when (state.selectedPlan.plan) {
-            ProPlan.YEARLY -> stringResource(R.string.pro_renewal_note_yearly, price)
-            ProPlan.WEEKLY -> stringResource(R.string.pro_renewal_note_weekly, price)
-            ProPlan.LIFETIME -> stringResource(R.string.pro_footnote_lifetime, price)
-        }
-    }
+    else -> stringResource(R.string.pro_cancel_anytime_google_play)
 }
 
 internal fun Context.proEventMessage(event: ProEvent): String = when (event) {

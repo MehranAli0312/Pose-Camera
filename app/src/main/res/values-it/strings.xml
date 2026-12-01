@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">A vita</string>
     <string name="pro_plan_lifetime_note">Pagamento unico, tuo per sempre</string>
     <string name="pro_plan_yearly_note">Fatturato una volta all\'anno</string>
-    <string name="pro_footnote_lifetime">%1$s una volta · Nessun abbonamento</string>
     <string name="pro_plan_yearly">Annuale</string>
     <string name="pro_best_value">PIÙ CONVENIENTE</string>
     <string name="pro_store_unavailable">Impossibile caricare i piani. Controlla la connessione e riprova.</string>
     <string name="pro_retry">Riprova</string>
-    <string name="pro_auto_renewal_note">Abbonamento con rinnovo automatico. Annulla quando vuoi</string>
     <string name="pro_purchase_success">Acquisto completato</string>
     <string name="pro_purchase_already_owned">Possiedi già questo piano</string>
     <string name="pro_purchase_cancelled">Acquisto annullato</string>
@@ -267,11 +265,7 @@
     <string name="pro_plan_weekly">Settimanale</string>
     <string name="pro_plan_weekly_note">Fatturato ogni settimana · Annulla quando vuoi</string>
     <string name="pro_price_per_week">%1$s/settimana</string>
-    <string name="pro_save_percent">RISPARMIA %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Si rinnova a %1$s/settimana. Annulla quando vuoi su Google Play.</string>
-    <string name="pro_renewal_note_yearly">Si rinnova a %1$s/anno. Annulla quando vuoi su Google Play.</string>
     <string name="pro_cta_continue">Continua</string>
-    <string name="pro_cta_access_free">Accedi gratis</string>
     <string name="pro_badge_one_time">PAGAMENTO UNICO</string>
     <string name="pro_price_per_year">%1$s/anno</string>
     <string name="onboard_ad_swipe_to_continue">Scorri per continuare</string>

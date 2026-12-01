@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">लाइफ़टाइम</string>
     <string name="pro_plan_lifetime_note">एक बार भुगतान, हमेशा के लिए आपका</string>
     <string name="pro_plan_yearly_note">साल में एक बार बिल</string>
-    <string name="pro_footnote_lifetime">%1$s एक बार · कोई सब्सक्रिप्शन नहीं</string>
     <string name="pro_plan_yearly">वार्षिक</string>
     <string name="pro_best_value">सबसे किफ़ायती</string>
     <string name="pro_store_unavailable">प्लान लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="pro_retry">फिर से कोशिश करें</string>
-    <string name="pro_auto_renewal_note">ऑटो-रिन्यूअल वाला सब्सक्रिप्शन. कभी भी रद्द करें</string>
     <string name="pro_purchase_success">खरीद सफल</string>
     <string name="pro_purchase_already_owned">यह प्लान आपके पास पहले से है</string>
     <string name="pro_purchase_cancelled">खरीद रद्द हुई</string>
@@ -260,11 +258,7 @@
     <string name="pro_plan_weekly">साप्ताहिक</string>
     <string name="pro_plan_weekly_note">हर हफ़्ते बिल · कभी भी रद्द करें</string>
     <string name="pro_price_per_week">%1$s/हफ़्ता</string>
-    <string name="pro_save_percent">%1$d%% बचाएँ</string>
-    <string name="pro_renewal_note_weekly">%1$s/हफ़्ता पर रिन्यू होगा. Google Play में कभी भी रद्द करें.</string>
-    <string name="pro_renewal_note_yearly">%1$s/साल पर रिन्यू होगा. Google Play में कभी भी रद्द करें.</string>
     <string name="pro_cta_continue">जारी रखें</string>
-    <string name="pro_cta_access_free">मुफ़्त में एक्सेस करें</string>
     <string name="pro_badge_one_time">एक बार भुगतान</string>
     <string name="pro_price_per_year">%1$s/साल</string>
     <string name="onboard_ad_swipe_to_continue">जारी रखने के लिए स्वाइप करें</string>

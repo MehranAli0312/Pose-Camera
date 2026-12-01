@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">Livstid</string>
     <string name="pro_plan_lifetime_note">Engångsbetalning, din för alltid</string>
     <string name="pro_plan_yearly_note">Debiteras en gång om året</string>
-    <string name="pro_footnote_lifetime">%1$s en gång · Inget abonnemang</string>
     <string name="pro_plan_yearly">Årsvis</string>
     <string name="pro_best_value">BÄST VÄRDE</string>
     <string name="pro_store_unavailable">Det gick inte att läsa in abonnemangen. Kontrollera anslutningen och försök igen.</string>
     <string name="pro_retry">Försök igen</string>
-    <string name="pro_auto_renewal_note">Abonnemanget förnyas automatiskt. Avsluta när som helst</string>
     <string name="pro_purchase_success">Köpet genomfördes</string>
     <string name="pro_purchase_already_owned">Du har redan det här abonnemanget</string>
     <string name="pro_purchase_cancelled">Köpet avbröts</string>
@@ -263,11 +261,7 @@
     <string name="pro_plan_weekly">Veckovis</string>
     <string name="pro_plan_weekly_note">Debiteras varje vecka · Avsluta när som helst</string>
     <string name="pro_price_per_week">%1$s/vecka</string>
-    <string name="pro_save_percent">SPARA %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Förnyas för %1$s/vecka. Avsluta när som helst i Google Play.</string>
-    <string name="pro_renewal_note_yearly">Förnyas för %1$s/år. Avsluta när som helst i Google Play.</string>
     <string name="pro_cta_continue">Fortsätt</string>
-    <string name="pro_cta_access_free">Få gratis åtkomst</string>
     <string name="pro_badge_one_time">ENGÅNGSBETALNING</string>
     <string name="pro_price_per_year">%1$s/år</string>
     <string name="pose_ai_title">Pose AI-matchning</string>

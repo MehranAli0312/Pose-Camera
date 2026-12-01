@@ -2,6 +2,7 @@ package com.aipose.camera.posematch.ui.screens.pro.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,7 +64,8 @@ internal fun ProPlanOptionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    val hasOffer = details?.introductoryPrice != null
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .alpha(if (!isLoading && details == null) UNAVAILABLE_ALPHA else 1f)
@@ -75,23 +77,35 @@ internal fun ProPlanOptionCard(
             }
             .bounceClick(enabled = enabled, onClick = onClick)
             .padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        ProPlanRadio(selected = selected)
-        Spacer(Modifier.width(14.dp))
-        ProPlanInfo(
-            plan = plan,
-            details = details,
-            isLoading = isLoading,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(12.dp))
-        ProPlanPrice(
-            details = details,
-            selected = selected,
-            isLoading = isLoading,
-            badge = badge,
-        )
+        if (hasOffer && badge != null) {
+            ProPlanChip(
+                text = badge,
+                modifier = Modifier.align(Alignment.End),
+                prominent = true,
+            )
+            Spacer(Modifier.height(6.dp))
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ProPlanRadio(selected = selected)
+            Spacer(Modifier.width(14.dp))
+            ProPlanInfo(
+                plan = plan,
+                details = details,
+                isLoading = isLoading,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(12.dp))
+            ProPlanPrice(
+                details = details,
+                selected = selected,
+                isLoading = isLoading,
+                badge = badge.takeUnless { hasOffer },
+            )
+        }
     }
 }
 
@@ -159,6 +173,8 @@ private fun ProPlanInfo(
             overflow = TextOverflow.Ellipsis,
         )
 
+        if (details?.introductoryPrice != null) return@Column
+
         Spacer(Modifier.height(4.dp))
 
         if (isLoading) {
@@ -170,7 +186,7 @@ private fun ProPlanInfo(
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
-                maxLines = if (details?.introductoryPrice != null) Int.MAX_VALUE else 2,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -185,16 +201,9 @@ private fun ProPlanPrice(
     badge: String?,
 ) {
     Column(horizontalAlignment = Alignment.End) {
-        if (details?.introductoryPrice != null) {
-            Text(
-                text = details.formattedPrice.bidiIsolate(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textDecoration = TextDecoration.LineThrough,
-            )
-        }
         when {
             isLoading -> ProPlanPlaceholder(width = 84.dp, height = 20.dp)
+            details?.introductoryPrice != null -> ProYearlyOfferPrices(details)
             details != null -> Text(
                 text = proPlanPrice(details),
                 style = MaterialTheme.typography.titleMedium.copy(
@@ -214,23 +223,52 @@ private fun ProPlanPrice(
 }
 
 @Composable
-private fun ProPlanChip(text: String) {
+private fun ProYearlyOfferPrices(details: PremiumPlan) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = details.formattedPrice.bidiIsolate(),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textDecoration = TextDecoration.LineThrough,
+            maxLines = 1,
+        )
+        Text(
+            text = proPlanPrice(details),
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 24.sp,
+                lineHeight = 28.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = PosePremiumGold,
+            ),
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun ProPlanChip(
+    text: String,
+    modifier: Modifier = Modifier,
+    prominent: Boolean = false,
+) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .clip(ChipShape)
             .background(PosePremiumGold)
-            .padding(horizontal = 10.dp, vertical = 3.dp),
+            .padding(horizontal = 10.dp, vertical = if (prominent) 5.dp else 3.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 10.sp,
-                lineHeight = 13.sp,
+                fontSize = if (prominent) 13.sp else 10.sp,
+                lineHeight = if (prominent) 17.sp else 13.sp,
                 fontWeight = FontWeight.Bold,
                 color = PosePremiumGoldInk,
             ),
-            maxLines = 1,
         )
     }
 }

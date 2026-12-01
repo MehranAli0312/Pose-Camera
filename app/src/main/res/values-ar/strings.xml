@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">مدى الحياة</string>
     <string name="pro_plan_lifetime_note">دفعة واحدة، ملكك إلى الأبد</string>
     <string name="pro_plan_yearly_note">تُدفع مرة واحدة سنويًا</string>
-    <string name="pro_footnote_lifetime">%1$s مرة واحدة · بدون اشتراك</string>
     <string name="pro_plan_yearly">سنوي</string>
     <string name="pro_best_value">أفضل قيمة</string>
     <string name="pro_store_unavailable">تعذّر تحميل الخطط. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="pro_retry">حاول مرة أخرى</string>
-    <string name="pro_auto_renewal_note">اشتراك يتجدد تلقائياً. يمكنك الإلغاء في أي وقت</string>
     <string name="pro_purchase_success">تم الشراء بنجاح</string>
     <string name="pro_purchase_already_owned">أنت تملك هذه الخطة بالفعل</string>
     <string name="pro_purchase_cancelled">تم إلغاء الشراء</string>
@@ -292,11 +290,7 @@
     <string name="pro_plan_weekly">أسبوعي</string>
     <string name="pro_plan_weekly_note">تُدفع أسبوعيًا · يمكنك الإلغاء في أي وقت</string>
     <string name="pro_price_per_week">%1$s/أسبوع</string>
-    <string name="pro_save_percent">وفّر %1$d%%</string>
-    <string name="pro_renewal_note_weekly">يتجدد بسعر %1$s أسبوعيًا. يمكنك الإلغاء في أي وقت من Google Play.</string>
-    <string name="pro_renewal_note_yearly">يتجدد بسعر %1$s سنويًا. يمكنك الإلغاء في أي وقت من Google Play.</string>
     <string name="pro_cta_continue">متابعة</string>
-    <string name="pro_cta_access_free">احصل على الوصول مجانًا</string>
     <string name="pro_badge_one_time">دفعة واحدة</string>
     <string name="pro_price_per_year">%1$s/سنة</string>
     <string name="pose_ai_title">مطابقة Pose AI</string>
@@ -322,4 +316,8 @@
     <plurals name="pro_offer_months"><item quantity="other">%d شهر</item></plurals>
     <plurals name="pro_offer_years"><item quantity="other">%d سنة</item></plurals>
     <plurals name="pro_offer_period_cycles"><item quantity="other">كل %1$s، عدد الدفعات %2$d</item></plurals>
+    <string name="pro_offer_discount_first_year">خصم %1$d%% على السنة الأولى</string>
+    <string name="pro_offer_fallback_first_year">عرض السنة الأولى</string>
+    <string name="pro_cta_get_discount">احصل على خصم %1$d%%</string>
+    <string name="pro_cancel_anytime_google_play">يمكنك الإلغاء في أي وقت من Google Play</string>
 </resources>

@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">Ömür boyu</string>
     <string name="pro_plan_lifetime_note">Tek seferlik ödeme, sonsuza dek sizin</string>
     <string name="pro_plan_yearly_note">Yılda bir kez faturalandırılır</string>
-    <string name="pro_footnote_lifetime">%1$s tek sefer · Abonelik yok</string>
     <string name="pro_plan_yearly">Yıllık</string>
     <string name="pro_best_value">EN İYİ FİYAT</string>
     <string name="pro_store_unavailable">Planlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="pro_retry">Tekrar Dene</string>
-    <string name="pro_auto_renewal_note">Otomatik yenilenen abonelik. İstediğiniz zaman iptal edin</string>
     <string name="pro_purchase_success">Satın alma başarılı</string>
     <string name="pro_purchase_already_owned">Bu plana zaten sahipsiniz</string>
     <string name="pro_purchase_cancelled">Satın alma iptal edildi</string>
@@ -260,11 +258,7 @@
     <string name="pro_plan_weekly">Haftalık</string>
     <string name="pro_plan_weekly_note">Haftalık faturalandırılır · İstediğiniz zaman iptal edin</string>
     <string name="pro_price_per_week">%1$s/hafta</string>
-    <string name="pro_save_percent">%%%1$d TASARRUF</string>
-    <string name="pro_renewal_note_weekly">%1$s/hafta ücretle yenilenir. Google Play\'den istediğiniz zaman iptal edin.</string>
-    <string name="pro_renewal_note_yearly">%1$s/yıl ücretle yenilenir. Google Play\'den istediğiniz zaman iptal edin.</string>
     <string name="pro_cta_continue">Devam et</string>
-    <string name="pro_cta_access_free">Ücretsiz eriş</string>
     <string name="pro_badge_one_time">TEK SEFERLİK ÖDEME</string>
     <string name="pro_price_per_year">%1$s/yıl</string>
     <string name="onboard_ad_swipe_to_continue">Devam etmek için kaydırın</string>

@@ -11,8 +11,6 @@
   "photo_save_interstitial": true,
   "rewarded_load_wait_sec": 10,
   "rewarded_fallback_wait_sec": 6,
-  "home_screen_bottom_ad": 1,
-  "home_screen_bottom_ad_type": 2,
   "language_screen_bottom_ad": 2,
   "onboard_screen_bottom_ad": 5,
   "success_screen_bottom_ad": 3,

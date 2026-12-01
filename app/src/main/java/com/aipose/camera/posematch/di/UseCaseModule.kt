@@ -29,7 +29,7 @@ val useCaseModule = module {
     factory { CameraSettingsUseCase(get()) }
     factory { PoseLibraryUseCase(get()) }
     factory { PoseMatchUseCase() }
-    factory { PoseLockUseCase(get(), get(), get(), get()) }
+    factory { PoseLockUseCase(get(), get(), get()) }
     factory { CaptureUseCase(get()) }
     factory { CaptureProgressUseCase() }
     factory { ProgressStatsUseCase(get()) }

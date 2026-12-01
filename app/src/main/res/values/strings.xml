@@ -41,8 +41,6 @@
     </plurals>
     <string name="pro_store_unavailable">Couldn\'t load plans. Check your connection and try again.</string>
     <string name="pro_retry">Try Again</string>
-    <string name="pro_footnote_lifetime">%1$s once · No subscription</string>
-    <string name="pro_auto_renewal_note">Subscription with auto-renewal. Cancel Anytime</string>
     <string name="pro_purchase_success">Purchase successful</string>
     <string name="pro_purchase_already_owned">You already own this plan</string>
     <string name="pro_purchase_cancelled">Purchase cancelled</string>
@@ -283,11 +281,7 @@
     <string name="pro_plan_weekly">Weekly</string>
     <string name="pro_plan_weekly_note">Billed weekly · Cancel anytime</string>
     <string name="pro_price_per_week">%1$s/week</string>
-    <string name="pro_save_percent">SAVE %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Renews at %1$s/week. Cancel anytime in Google Play.</string>
-    <string name="pro_renewal_note_yearly">Renews at %1$s/year. Cancel anytime in Google Play.</string>
     <string name="pro_cta_continue">Continue</string>
-    <string name="pro_cta_access_free">Access for Free</string>
     <string name="pro_badge_one_time">ONE-TIME PAYMENT</string>
     <string name="pro_price_per_year">%1$s/year</string>
     <string name="pose_detection_module_title" translatable="false">Pose AI</string>
@@ -314,4 +308,8 @@
     <plurals name="pro_offer_months"><item quantity="one">%d month</item><item quantity="other">%d months</item></plurals>
     <plurals name="pro_offer_years"><item quantity="one">%d year</item><item quantity="other">%d years</item></plurals>
     <plurals name="pro_offer_period_cycles"><item quantity="one">Every %1$s for %2$d payment</item><item quantity="other">Every %1$s for %2$d payments</item></plurals>
+    <string name="pro_offer_discount_first_year">%1$d%% off First Year</string>
+    <string name="pro_offer_fallback_first_year">First-year offer</string>
+    <string name="pro_cta_get_discount">Get %1$d%% off</string>
+    <string name="pro_cancel_anytime_google_play">Cancel anytime in Google Play</string>
 </resources>

@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">ตลอดชีพ</string>
     <string name="pro_plan_lifetime_note">จ่ายครั้งเดียว เป็นของคุณตลอดไป</string>
     <string name="pro_plan_yearly_note">เรียกเก็บปีละครั้ง</string>
-    <string name="pro_footnote_lifetime">%1$s ครั้งเดียว · ไม่มีการสมัครสมาชิก</string>
     <string name="pro_plan_yearly">รายปี</string>
     <string name="pro_best_value">คุ้มที่สุด</string>
     <string name="pro_store_unavailable">โหลดแพ็กเกจไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="pro_retry">ลองอีกครั้ง</string>
-    <string name="pro_auto_renewal_note">สมัครสมาชิกต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อ</string>
     <string name="pro_purchase_success">ซื้อสำเร็จ</string>
     <string name="pro_purchase_already_owned">คุณมีแผนนี้อยู่แล้ว</string>
     <string name="pro_purchase_cancelled">ยกเลิกการซื้อแล้ว</string>
@@ -256,11 +254,7 @@
     <string name="pro_plan_weekly">รายสัปดาห์</string>
     <string name="pro_plan_weekly_note">เรียกเก็บทุกสัปดาห์ · ยกเลิกได้ทุกเมื่อ</string>
     <string name="pro_price_per_week">%1$s/สัปดาห์</string>
-    <string name="pro_save_percent">ประหยัด %1$d%%</string>
-    <string name="pro_renewal_note_weekly">ต่ออายุในราคา %1$s/สัปดาห์ ยกเลิกได้ทุกเมื่อใน Google Play</string>
-    <string name="pro_renewal_note_yearly">ต่ออายุในราคา %1$s/ปี ยกเลิกได้ทุกเมื่อใน Google Play</string>
     <string name="pro_cta_continue">ดำเนินการต่อ</string>
-    <string name="pro_cta_access_free">เข้าใช้ฟรี</string>
     <string name="pro_badge_one_time">จ่ายครั้งเดียว</string>
     <string name="pro_price_per_year">%1$s/ปี</string>
     <string name="pose_ai_title">การจับคู่ Pose AI</string>

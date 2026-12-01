@@ -105,6 +105,7 @@ class PremiumPlanMappersTest {
         val base = subscriptionBasePlan("yearly-pro", "Rs 5,500", micros = 5_500_000_000L)
         val offer = base.copy(
             offerId = "yearly-offer",
+            offerTags = listOf("first-year-off-50"),
             pricingDetails = listOf(
                 phase(RecurringMode.DISCOUNTED, "Rs 2,750", "P1Y", micros = 2_750_000_000L),
             ) + base.pricingDetails,
@@ -115,6 +116,15 @@ class PremiumPlanMappersTest {
 
         assertEquals("yearly-offer", yearly.offerId)
         assertEquals("Rs 2,750", yearly.introductoryPrice?.formattedPrice)
+        assertEquals(50, yearly.introductoryPrice?.discountPercent)
+        val untagged = offer.copy(offerTags = emptyList())
+        assertEquals(50, listOf(base, untagged).toPremiumPlans().single().introductoryPrice?.discountPercent)
+        val differentPrice = untagged.copy(
+            pricingDetails = listOf(
+                phase(RecurringMode.DISCOUNTED, "Rs 3,000", "P1Y", micros = 3_000_000_000L),
+            ) + base.pricingDetails,
+        )
+        assertNull(listOf(base, differentPrice).toPremiumPlans().single().introductoryPrice?.discountPercent)
         assertTrue(yearly.introductoryPrice?.isFirstYear == true)
         assertEquals("Rs 5,500", yearly.formattedPrice)
         assertEquals(null, listOf(otherOffer, base).toPremiumPlans().single().offerId)

@@ -11,6 +11,7 @@ import com.pdfutility.billing.utilities.extensions.regularPhase
 private const val YEARLY_BASE_PLAN_ID = "yearly-pro"
 private const val YEARLY_OFFER_ID = "yearly-offer"
 private val OfferPeriod = Regex("P([1-9][0-9]*)([DWMY])")
+private val FirstYearDiscountTag = Regex("first-year-off-([1-9][0-9]?)")
 
 fun List<ProductDetail>.toPremiumPlans(): List<PremiumPlan> =
     ProPlan.entries.mapNotNull { plan -> toPremiumPlan(plan) }
@@ -61,7 +62,20 @@ private fun ProductDetail.introductoryPrice(): PremiumIntroductoryPrice? {
         "M" -> PremiumIntroductoryPrice.Unit.MONTH
         else -> PremiumIntroductoryPrice.Unit.YEAR
     }
-    return PremiumIntroductoryPrice(intro.price, quantity, unit, intro.billingCycleCount.coerceAtLeast(1))
+    val discountPercent = offerTags.mapNotNull { tag ->
+        FirstYearDiscountTag.matchEntire(tag)?.groupValues?.get(1)?.toInt()
+    }.distinct().singleOrNull()
+    return PremiumIntroductoryPrice(
+        formattedPrice = intro.price,
+        periodQuantity = quantity,
+        periodUnit = unit,
+        billingCycleCount = intro.billingCycleCount.coerceAtLeast(1),
+        discountPercent = discountPercent ?: 50.takeIf {
+            intro.priceAmountMicros > 0 &&
+                renewal.priceAmountMicros % 2 == 0L &&
+                intro.priceAmountMicros == renewal.priceAmountMicros / 2
+        },
+    )
 }
 
 private fun List<ProductDetail>.preferredBasePlanId(billingPeriod: String?): String? {

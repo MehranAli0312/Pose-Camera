@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">買い切り</string>
     <string name="pro_plan_lifetime_note">一度の支払いでずっと使える</string>
     <string name="pro_plan_yearly_note">年に1回請求</string>
-    <string name="pro_footnote_lifetime">%1$s 買い切り・サブスクなし</string>
     <string name="pro_plan_yearly">年間</string>
     <string name="pro_best_value">一番お得</string>
     <string name="pro_store_unavailable">プランを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="pro_retry">再試行</string>
-    <string name="pro_auto_renewal_note">自動更新のサブスクリプションです。いつでも解約できます</string>
     <string name="pro_purchase_success">購入が完了しました</string>
     <string name="pro_purchase_already_owned">このプランはすでに購入済みです</string>
     <string name="pro_purchase_cancelled">購入がキャンセルされました</string>
@@ -256,11 +254,7 @@
     <string name="pro_plan_weekly">週間</string>
     <string name="pro_plan_weekly_note">毎週請求・いつでも解約可能</string>
     <string name="pro_price_per_week">%1$s/週</string>
-    <string name="pro_save_percent">%1$d%%お得</string>
-    <string name="pro_renewal_note_weekly">%1$s/週で自動更新されます。Google Play でいつでも解約できます。</string>
-    <string name="pro_renewal_note_yearly">%1$s/年で自動更新されます。Google Play でいつでも解約できます。</string>
     <string name="pro_cta_continue">続ける</string>
-    <string name="pro_cta_access_free">無料でアクセス</string>
     <string name="pro_badge_one_time">買い切り</string>
     <string name="pro_price_per_year">%1$s/年</string>
     <string name="pose_ai_title">Pose AI マッチング</string>

@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">Навсегда</string>
     <string name="pro_plan_lifetime_note">Разовый платёж, ваше навсегда</string>
     <string name="pro_plan_yearly_note">Оплата раз в год</string>
-    <string name="pro_footnote_lifetime">%1$s один раз · Без подписки</string>
     <string name="pro_plan_yearly">Годовой</string>
     <string name="pro_best_value">ЛУЧШАЯ ЦЕНА</string>
     <string name="pro_store_unavailable">Не удалось загрузить тарифы. Проверьте подключение и повторите попытку.</string>
     <string name="pro_retry">Повторить</string>
-    <string name="pro_auto_renewal_note">Подписка с автопродлением. Отмена в любой момент</string>
     <string name="pro_purchase_success">Покупка успешна</string>
     <string name="pro_purchase_already_owned">Этот план уже ваш</string>
     <string name="pro_purchase_cancelled">Покупка отменена</string>
@@ -274,11 +272,7 @@
     <string name="pro_plan_weekly">Недельный</string>
     <string name="pro_plan_weekly_note">Оплата каждую неделю · Отмена в любой момент</string>
     <string name="pro_price_per_week">%1$s/неделя</string>
-    <string name="pro_save_percent">ЭКОНОМИЯ %1$d%%</string>
-    <string name="pro_renewal_note_weekly">Продлевается за %1$s/неделя. Отмена в любой момент в Google Play.</string>
-    <string name="pro_renewal_note_yearly">Продлевается за %1$s/год. Отмена в любой момент в Google Play.</string>
     <string name="pro_cta_continue">Продолжить</string>
-    <string name="pro_cta_access_free">Получить доступ бесплатно</string>
     <string name="pro_badge_one_time">РАЗОВЫЙ ПЛАТЁЖ</string>
     <string name="pro_price_per_year">%1$s/год</string>
     <string name="onboard_ad_swipe_to_continue">Проведите, чтобы продолжить</string>

@@ -8,7 +8,6 @@ import com.aipose.camera.posematch.ads.EditorScreenBottom
 import com.aipose.camera.posematch.ads.SettingsScreenBottom
 import com.aipose.camera.posematch.ads.HomeBottom
 import com.aipose.camera.posematch.ads.HomeInlineNative
-import com.aipose.camera.posematch.ads.HomeScreenBottom
 import com.aipose.camera.posematch.ads.LanguageScreenBottom
 import com.aipose.camera.posematch.ads.OnboardScreenBottom
 import com.aipose.camera.posematch.ads.OnboardingFullScreenNative
@@ -34,10 +33,6 @@ import kotlinx.serialization.json.Json
 data class AdsRemoteConfig(
     @SerialName("splash_interstitial")
     val splashInterstitial: Boolean = false,
-    @SerialName("home_screen_bottom_ad")
-    val homeScreenBottomAd: BottomAdPosition = BottomAdPosition.Off,
-    @SerialName("home_screen_bottom_ad_type")
-    val homeScreenBottomAdType: Int = AdRemoteStyles.NATIVE_SMALL,
     @SerialName("language_screen_bottom_ad")
     val languageScreenBottomAd: Int = AdRemoteStyles.OFF,
     @SerialName("onboard_screen_bottom_ad")
@@ -120,12 +115,6 @@ data class AdsRemoteConfig(
     val appUpdate: AppUpdateRemoteConfig = AppUpdateRemoteConfig(),
 ) {
     fun slotStyleFor(placement: AdPlacement): AdSlotStyle = when (placement) {
-        AdPlacement.HomeScreenBottom ->
-            if (homeScreenBottomAd == BottomAdPosition.Off) {
-                AdSlotStyle.Hidden
-            } else {
-                AdRemoteStyles.bannerOrNative(homeScreenBottomAdType)
-            }
         AdPlacement.LanguageScreenBottom ->
             AdRemoteStyles.bannerOrNative(languageScreenBottomAd)
 

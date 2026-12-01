@@ -24,12 +24,10 @@
     <string name="pro_plan_lifetime">평생 이용</string>
     <string name="pro_plan_lifetime_note">한 번 결제로 평생 이용</string>
     <string name="pro_plan_yearly_note">1년에 한 번 청구</string>
-    <string name="pro_footnote_lifetime">%1$s 1회 결제 · 구독 없음</string>
     <string name="pro_plan_yearly">연간</string>
     <string name="pro_best_value">최고 혜택</string>
     <string name="pro_store_unavailable">요금제를 불러올 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
     <string name="pro_retry">다시 시도</string>
-    <string name="pro_auto_renewal_note">자동 갱신 구독. 언제든 해지</string>
     <string name="pro_purchase_success">구매 완료</string>
     <string name="pro_purchase_already_owned">이미 이 요금제를 이용 중입니다</string>
     <string name="pro_purchase_cancelled">구매가 취소되었습니다</string>
@@ -256,11 +254,7 @@
     <string name="pro_plan_weekly">주간</string>
     <string name="pro_plan_weekly_note">매주 청구 · 언제든 해지</string>
     <string name="pro_price_per_week">%1$s/주</string>
-    <string name="pro_save_percent">%1$d%% 할인</string>
-    <string name="pro_renewal_note_weekly">%1$s/주로 갱신됩니다. Google Play에서 언제든 해지하세요.</string>
-    <string name="pro_renewal_note_yearly">%1$s/년으로 갱신됩니다. Google Play에서 언제든 해지하세요.</string>
     <string name="pro_cta_continue">계속</string>
-    <string name="pro_cta_access_free">무료로 이용하기</string>
     <string name="pro_badge_one_time">1회 결제</string>
     <string name="pro_price_per_year">%1$s/년</string>
     <string name="pose_ai_title">Pose AI 매칭</string>

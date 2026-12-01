@@ -12,7 +12,6 @@ sealed interface ProPlansState {
         val recommendedPlan: PremiumPlan?,
         val isPurchasing: Boolean,
     ) : ProPlansState {
-        val startsWithTrial: Boolean get() = selectedPlan.hasTrial
     }
 
     data object Unavailable : ProPlansState
