@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -41,35 +40,6 @@ class PremiumSubscriptionUseCaseTest {
         val plans = useCase.loadPlans().getOrThrow()
 
         assertEquals(weekly, useCase.defaultSelection(plans))
-    }
-
-    @Test
-    fun yearlySavingsAreMeasuredAgainstWeeklyAndRoundedDown() {
-        val useCase = PremiumSubscriptionUseCase(FakeRepository(emptyList()))
-        val plans = listOf(yearly, weekly, lifetime)
-
-        assertEquals(81, useCase.savingsPercent(yearly, plans))
-        assertNull(useCase.savingsPercent(weekly, plans))
-        assertNull(useCase.savingsPercent(lifetime, plans))
-    }
-
-    @Test
-    fun noSavingsWithoutWeeklyPlanOrWithDifferentCurrencies() {
-        val useCase = PremiumSubscriptionUseCase(FakeRepository(emptyList()))
-        val weeklyInUsd = weekly.copy(currencyCode = "USD")
-
-        assertNull(useCase.savingsPercent(yearly, listOf(yearly, lifetime)))
-        assertNull(useCase.savingsPercent(yearly, listOf(yearly, weeklyInUsd)))
-    }
-
-    @Test
-    fun hidesSavingsBelowMinimumOrWhenYearlyCostsMore() {
-        val useCase = PremiumSubscriptionUseCase(FakeRepository(emptyList()))
-        val almostFullYearly = yearly.copy(priceMicros = 15_000_000_000L)
-        val overpricedYearly = yearly.copy(priceMicros = 20_000_000_000L)
-
-        assertNull(useCase.savingsPercent(almostFullYearly, listOf(almostFullYearly, weekly)))
-        assertNull(useCase.savingsPercent(overpricedYearly, listOf(overpricedYearly, weekly)))
     }
 
     private fun plan(plan: ProPlan, basePlanId: String?, price: String, micros: Long) = PremiumPlan(

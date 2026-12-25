@@ -1,7 +1,7 @@
 package com.aipose.camera.posematch.ui.firebaseRemote
 
 import com.aipose.camera.posematch.ads.HomeInlineNative
-import com.aipose.camera.posematch.ads.HomeScreenBottom
+import com.aipose.camera.posematch.ads.HomeBottom
 import com.aipose.camera.posematch.ads.LanguageScreenBottom
 import com.aipose.camera.posematch.ads.OnboardScreenBottom
 import com.aipose.camera.posematch.ads.PoseAlbumInlineSecond
@@ -48,7 +48,6 @@ class AdsRemoteConfigJsonTest {
         val config = AdsRemoteConfig.fromJsonOrNull(
             """
             {
-              "home_screen_bottom_ad": 2,
               "onboarding_full_native_ad": 1,
               "premium_close_position": 1,
               "first_session_premium": 3,
@@ -59,7 +58,6 @@ class AdsRemoteConfigJsonTest {
             """,
         )
 
-        assertEquals(BottomAdPosition.AboveBottomBar, config?.homeScreenBottomAd)
         assertEquals(OnboardingNativeAdPosition.AfterFirstStep, config?.onboardingNativeAd)
         assertEquals(PremiumCloseButtonPosition.Left, config?.premiumClosePosition)
         assertEquals(FirstSessionPremium.AfterOnboarding, config?.firstSessionPremium)
@@ -71,8 +69,7 @@ class AdsRemoteConfigJsonTest {
     @Test
     fun everySlotUsesTheBannerOrNativeScale() {
         val config = AdsRemoteConfig(
-            homeScreenBottomAd = BottomAdPosition.BelowBottomBar,
-            homeScreenBottomAdType = AdRemoteStyles.COLLAPSIBLE_BOTTOM_BANNER,
+            homeBottomAd = AdRemoteStyles.COLLAPSIBLE_BOTTOM_BANNER,
             languageScreenBottomAd = AdRemoteStyles.MEDIUM_RECTANGLE,
             onboardScreenBottomAd = AdRemoteStyles.ADAPTIVE_BANNER,
             successScreenBottomAd = AdRemoteStyles.NATIVE_MEDIUM,
@@ -82,7 +79,7 @@ class AdsRemoteConfigJsonTest {
 
         assertEquals(
             AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM),
-            config.slotStyleFor(AdPlacement.HomeScreenBottom),
+            config.slotStyleFor(AdPlacement.HomeBottom),
         )
         assertEquals(
             AdSlotStyle.Banner(BannerStyle.MEDIUM_RECTANGLE),
@@ -107,10 +104,10 @@ class AdsRemoteConfigJsonTest {
     }
 
     @Test
-    fun homeBottomAdStaysHiddenWhileItsPositionIsOff() {
-        val config = AdsRemoteConfig(homeScreenBottomAdType = AdRemoteStyles.NATIVE_SMALL)
+    fun homeBottomAdDefaultsToHidden() {
+        val config = AdsRemoteConfig()
 
-        assertEquals(AdSlotStyle.Hidden, config.slotStyleFor(AdPlacement.HomeScreenBottom))
+        assertEquals(AdSlotStyle.Hidden, config.slotStyleFor(AdPlacement.HomeBottom))
     }
 
     @Test
@@ -169,8 +166,6 @@ class AdsRemoteConfigJsonTest {
           "inner_interstitial_splash_fallback": true,
           "photo_save_interstitial": false,
           "inter_load_wait_sec": 5,
-          "home_screen_bottom_ad": 0,
-          "home_screen_bottom_ad_type": 5,
           "language_screen_bottom_ad": 0,
           "onboard_screen_bottom_ad": 0,
           "success_screen_bottom_ad": 0,

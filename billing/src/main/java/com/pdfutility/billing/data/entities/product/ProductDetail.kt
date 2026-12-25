@@ -35,6 +35,7 @@ data class ProductDetail(
     var productType: ProductType,
     var pricingDetails: List<PricingPhase>,
     var offerId: String? = null,
+    val offerTags: List<String> = emptyList(),
 ) {
     constructor() : this(
         productId = "",

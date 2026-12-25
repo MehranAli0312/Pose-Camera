@@ -5,9 +5,6 @@ import com.example.ads.AdPlacement
 val AdPlacement.Companion.SplashFullscreen: AdPlacement
     get() = AdPlacement("splash_fullscreen")
 
-val AdPlacement.Companion.HomeScreenBottom: AdPlacement
-    get() = AdPlacement("home_screen_bottom")
-
 val AdPlacement.Companion.LanguageScreenBottom: AdPlacement
     get() = AdPlacement("language_screen_bottom")
 
