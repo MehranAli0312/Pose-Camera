@@ -35,10 +35,7 @@ import com.aipose.camera.posematch.ui.common.PoseScreenBackground
 import com.aipose.camera.posematch.ui.common.StudioSearchField
 import com.aipose.camera.posematch.ui.common.adaptiveWidth
 import com.aipose.camera.posematch.ui.common.rememberPoseCameraOpener
-import com.aipose.camera.posematch.ui.graph.NavRoute
-import com.aipose.camera.posematch.ui.graph.navigateOnClick
 import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
-import com.aipose.camera.posematch.ui.screens.bottomSheet.PremiumFeatureBottomSheet
 import com.aipose.camera.posematch.ui.screens.poseAlbum.components.ExploreCategoryChips
 import com.aipose.camera.posematch.ui.screens.poseAlbum.components.ExplorePosePlaceholderCard
 import com.aipose.camera.posematch.ui.screens.poseAlbum.components.ExploreHeader
@@ -63,19 +60,12 @@ fun PoseAlbumScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
-    val unlockedPoseToOpen by viewModel.unlockedPoseToOpen.collectAsStateWithLifecycle()
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val nativeAds = rememberPoseAlbumNativeAds()
     val openPoseCamera = rememberPoseCameraOpener(navController)
 
     LaunchedEffect(category) { viewModel.onCategoryRequested(category) }
-
-    LaunchedEffect(unlockedPoseToOpen) {
-        val poseId = unlockedPoseToOpen ?: return@LaunchedEffect
-        viewModel.consumeUnlockedPose()
-        navController.navigateOnClick(NavRoute.CameraScreenRoute.routeFor(poseId))
-    }
 
     val content = uiState as? PoseAlbumUiState.Content
 
@@ -153,13 +143,9 @@ fun PoseAlbumScreen(
                         poseAlbumPoseItems(
                             content = content,
                             adLayout = adLayout,
-                            onPoseClick = { pose, isLocked ->
+                            onPoseClick = { pose ->
                                 viewModel.onPoseClicked(pose)
-                                if (isLocked) {
-                                    viewModel.showLockedPose(pose)
-                                } else {
-                                    openPoseCamera(pose.id)
-                                }
+                                openPoseCamera(pose.id)
                             },
                             onToggleSaved = viewModel::toggleSaved,
                             prepareSecondAd = nativeAds::prepareSecond,
@@ -168,19 +154,6 @@ fun PoseAlbumScreen(
                 }
             }
         }
-    }
-
-    content?.lockedPose?.let { lockedPose ->
-        PremiumFeatureBottomSheet(
-            pose = lockedPose,
-            onRewardEarned = { viewModel.unlockAfterRewardedAd(lockedPose) },
-            onAdShown = viewModel::dismissLockedPose,
-            onGoPremiumClick = {
-                viewModel.dismissLockedPose()
-                navController.navigateOnClick(NavRoute.ProScreenRoute.route)
-            },
-            onDismissRequest = viewModel::dismissLockedPose,
-        )
     }
 
     if (content?.isSortSheetVisible == true) {

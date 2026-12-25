@@ -18,7 +18,7 @@ private const val SECOND_AD_KEY = "pose_album_ad_second"
 internal fun LazyGridScope.poseAlbumPoseItems(
     content: PoseAlbumUiState.Content,
     adLayout: PoseAlbumAdLayout,
-    onPoseClick: (pose: Pose, isLocked: Boolean) -> Unit,
+    onPoseClick: (Pose) -> Unit,
     onToggleSaved: (Pose) -> Unit,
     prepareSecondAd: () -> Unit,
 ) {
@@ -28,12 +28,10 @@ internal fun LazyGridScope.poseAlbumPoseItems(
 
     fun poseCards(from: Int, to: Int) {
         items(poses.subList(from, to), key = { pose -> pose.id }) { pose ->
-            val isLocked = pose.id in content.lockedPoseIds
             ExplorePoseCard(
                 pose = pose,
                 isSaved = pose.id in content.savedPoseIds,
-                isLocked = isLocked,
-                onClick = { onPoseClick(pose, isLocked) },
+                onClick = { onPoseClick(pose) },
                 onToggleSaved = { onToggleSaved(pose) },
             )
         }

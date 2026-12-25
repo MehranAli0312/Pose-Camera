@@ -7,8 +7,6 @@ import com.aipose.camera.posematch.domain.models.PoseMatch
 
 data class PoseCameraUiState(
     val poses: List<Pose> = emptyList(),
-    val lockedPoseIds: Set<Int> = emptySet(),
-    val lockedPose: Pose? = null,
     val selectedPose: Pose? = null,
     val overlay: OverlayTransform = OverlayTransform(),
     val cameraFacing: CameraFacing = CameraFacing.Back,

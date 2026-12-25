@@ -7,5 +7,4 @@ import com.aipose.camera.posematch.domain.models.Pose
 data class FavoritePose(
     val pose: Pose,
     val savedAtMillis: Long,
-    val isLocked: Boolean,
 )

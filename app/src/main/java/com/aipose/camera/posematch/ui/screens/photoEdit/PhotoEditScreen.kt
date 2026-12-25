@@ -44,14 +44,14 @@ fun PhotoEditScreen(
     val ads = rememberScreenAds()
     val draft = uiState.draft ?: return
 
-    LaunchedEffect(draft.poseId) { saveInterstitial.prepare(draft.poseId) }
+    LaunchedEffect(saveInterstitial) { saveInterstitial.prepare() }
 
     LaunchedEffect(Unit) { ads.preload(AdPlacement.SuccessScreenBottom) }
 
     LaunchedEffect(uiState.savedCaptureId) {
         val captureId = uiState.savedCaptureId ?: return@LaunchedEffect
         viewModel.onSavedCaptureHandled()
-        saveInterstitial.showThen(draft.poseId) {
+        saveInterstitial.showThen {
             navController.navigate(NavRoute.PhotoSuccessScreenRoute.routeFor(captureId)) {
                 popUpTo(NavRoute.PhotoEditScreenRoute.route) { inclusive = true }
             }

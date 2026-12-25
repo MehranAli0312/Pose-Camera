@@ -11,8 +11,6 @@ sealed interface PoseAlbumUiState {
         val selectedCategory: String?,
         val poses: List<Pose>,
         val savedPoseIds: Set<Int>,
-        val lockedPoseIds: Set<Int>,
-        val lockedPose: Pose?,
         val sort: PoseSort,
         val isSortSheetVisible: Boolean
     ) : PoseAlbumUiState

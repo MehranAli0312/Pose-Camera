@@ -47,7 +47,6 @@ import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.graph.acceptNavigationClick
 import com.aipose.camera.posematch.ui.graph.navigateAboveHome
 import com.aipose.camera.posematch.ui.graph.navigateOnClick
-import com.aipose.camera.posematch.ui.screens.bottomSheet.PremiumFeatureBottomSheet
 import com.aipose.camera.posematch.ui.screens.camera.components.CameraFocusRing
 import com.aipose.camera.posematch.ui.screens.camera.components.CameraGridOverlay
 import com.aipose.camera.posematch.ui.screens.camera.components.CameraMatchPill
@@ -276,7 +275,6 @@ fun PoseCameraScreen(
             PoseStrip(
                 poses = uiState.poses,
                 selectedPoseId = uiState.selectedPose?.id,
-                lockedPoseIds = uiState.lockedPoseIds,
                 onPoseSelected = viewModel::onPoseTapped,
                 onNoneSelected = viewModel::clearPose,
             )
@@ -314,18 +312,5 @@ fun PoseCameraScreen(
                 modifier = Modifier.fillMaxSize(),
             )
         }
-    }
-
-    uiState.lockedPose?.let { pose ->
-        PremiumFeatureBottomSheet(
-            pose = pose,
-            onRewardEarned = { viewModel.unlockAfterRewardedAd(pose) },
-            onAdShown = viewModel::dismissLockedPose,
-            onGoPremiumClick = {
-                viewModel.dismissLockedPose()
-                navController.navigateOnClick(NavRoute.ProScreenRoute.route)
-            },
-            onDismissRequest = viewModel::dismissLockedPose,
-        )
     }
 }

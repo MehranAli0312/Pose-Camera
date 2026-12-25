@@ -18,7 +18,6 @@
     <string name="pro_terms">Όροι</string>
     <string name="pro_privacy">Απόρρητο</string>
     <string name="pro_title_highlight">καλύτερη πόζα</string>
-    <string name="pro_benefit_poses">Όλες οι premium πόζες</string>
     <string name="pro_benefit_no_ads" formatted="false">100% χωρίς διαφημίσεις</string>
     <string name="pro_benefit_updates">Ζωντανοί οδηγοί κάμερας</string>
     <string name="pro_plan_lifetime">Ισόβια</string>
@@ -51,12 +50,8 @@
         <item quantity="one">%1$d ημέρα δωρεάν, μετά %2$s</item>
         <item quantity="other">%1$d ημέρες δωρεάν, μετά %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Φόρτωση διαφήμισης…</string>
     <string name="premium_feature_go_premium_title">Γίνετε Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Κλειδωμένη πόζα</string>
-    <string name="premium_pose_message">Δείτε μια σύντομη διαφήμιση για να ξεκλειδώσετε αυτήν την πόζα ή γίνετε Premium για να τις ξεκλειδώσετε όλες.</string>
-    <string name="premium_pose_watch_ad">Δείτε διαφήμιση για ξεκλείδωμα</string>
     <string name="nav_gallery">Συλλογές</string>
     <string name="nav_settings">Ρυθμίσεις</string>
     <string name="see_all">Όλα</string>
@@ -259,7 +254,7 @@
     <string name="onboard_ad_previous_cd">Προηγούμενη σελίδα</string>
     <string name="onboard_ad_next_cd">Επόμενη σελίδα</string>
     <string name="settings_pro_card_title">Κατάργηση διαφημίσεων</string>
-    <string name="settings_pro_card_subtitle">Όλες οι premium πόζες, ζωντανοί οδηγοί &amp; χωρίς διαφημίσεις</string>
+    <string name="settings_pro_card_subtitle">Ζωντανοί οδηγοί &amp; χωρίς διαφημίσεις</string>
     <string name="pro_plan_weekly">Εβδομαδιαίο</string>
     <string name="pro_plan_weekly_note">Χρέωση κάθε εβδομάδα · Ακύρωση οποτεδήποτε</string>
     <string name="pro_price_per_week">%1$s/εβδομάδα</string>

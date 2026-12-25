@@ -12,7 +12,7 @@ class EngagementNotificationPicker(private val random: Random = Random.Default) 
 
     fun pick(
         captures: List<Capture>,
-        freePoses: List<Pose>,
+        poses: List<Pose>,
         history: EngagementHistory,
         currentStreak: Int,
         nowMillis: Long,
@@ -23,7 +23,7 @@ class EngagementNotificationPicker(private val random: Random = Random.Default) 
         if (daysAway > LONG_ABSENCE_DAYS) return memoryOf(captures, nowMillis)
         return streakSaverOf(captures, currentStreak, today)
             ?: memoryOf(captures, nowMillis)
-            ?: comebackOf(captures, freePoses, daysAway)
+            ?: comebackOf(captures, poses, daysAway)
     }
 
     fun preferredHour(captures: List<Capture>): Int {
@@ -77,11 +77,11 @@ class EngagementNotificationPicker(private val random: Random = Random.Default) 
 
     private fun comebackOf(
         captures: List<Capture>,
-        freePoses: List<Pose>,
+        poses: List<Pose>,
         daysAway: Long,
     ): EngagementNotification? {
         if (daysAway !in COMEBACK_DAYS) return null
-        val pose = freePoses.randomOrNull(random)
+        val pose = poses.randomOrNull(random)
         return if (captures.isEmpty()) {
             EngagementNotification.FirstPhoto(pose)
         } else {

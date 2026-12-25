@@ -46,7 +46,6 @@ import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.graph.acceptNavigationClick
 import com.aipose.camera.posematch.ui.graph.navigateOnClick
 import com.aipose.camera.posematch.ui.screens.bottomSheet.ExitPopUp
-import com.aipose.camera.posematch.ui.screens.bottomSheet.PremiumFeatureBottomSheet
 import com.aipose.camera.posematch.ui.screens.home.components.HomeHeader
 import com.aipose.camera.posematch.ui.screens.home.components.HomePoseCategories
 import com.aipose.camera.posematch.ui.screens.home.components.homePoseGridItems
@@ -71,7 +70,6 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val showProBadge by viewModel.showProBadge.collectAsStateWithLifecycle()
-    val unlockedPoseToOpen by viewModel.unlockedPoseToOpen.collectAsStateWithLifecycle()
     val content = uiState as? HomeUiState.Content
     val inlineAdRules = rememberHomeInlineAdRules()
     val innerInterstitial = rememberInnerInterstitial()
@@ -87,12 +85,6 @@ fun HomeScreen(
     }
 
     BackHandler { showExitDialog.value = true }
-
-    LaunchedEffect(unlockedPoseToOpen) {
-        val poseId = unlockedPoseToOpen ?: return@LaunchedEffect
-        viewModel.consumeUnlockedPose()
-        navController.navigateOnClick(NavRoute.CameraScreenRoute.routeFor(poseId))
-    }
 
     PoseScreenBackground {
         Column(
@@ -165,19 +157,14 @@ fun HomeScreen(
                             homePoseGridItems(
                                 poses = content.poses,
                                 savedPoseIds = content.savedPoseIds,
-                                lockedPoseIds = content.lockedPoseIds,
                                 adPositions = inlineAdPositions,
                                 adStyle = inlineAdRules.style,
                                 adFeed = inlineAdFeed,
                                 bannerFeed = inlineBannerFeed,
                                 itemPadding = PoseItemPadding,
-                                onPoseClick = { pose, isLocked ->
+                                onPoseClick = { pose ->
                                     viewModel.onPoseClicked(pose)
-                                    if (isLocked) {
-                                        viewModel.showLockedPose(pose)
-                                    } else {
-                                        openPoseCamera(pose.id)
-                                    }
+                                    openPoseCamera(pose.id)
                                 },
                                 onToggleSaved = viewModel::toggleSaved,
                             )
@@ -190,19 +177,6 @@ fun HomeScreen(
                 modifier = Modifier.safeBottomSystemBarsPadding(),
             )
         }
-    }
-
-    content?.lockedPose?.let { lockedPose ->
-        PremiumFeatureBottomSheet(
-            pose = lockedPose,
-            onRewardEarned = { viewModel.unlockAfterRewardedAd(lockedPose) },
-            onAdShown = viewModel::dismissLockedPose,
-            onGoPremiumClick = {
-                viewModel.dismissLockedPose()
-                navController.navigateOnClick(NavRoute.ProScreenRoute.route)
-            },
-            onDismissRequest = viewModel::dismissLockedPose,
-        )
     }
 
     ExitPopUp(showExitDialog) {

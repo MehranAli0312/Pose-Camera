@@ -36,7 +36,6 @@ internal fun LazyListScope.favoritePoseGridItems(
                 ExplorePoseCard(
                     pose = favorite.pose,
                     isSaved = true,
-                    isLocked = favorite.isLocked,
                     onClick = { onPoseClick(favorite) },
                     onToggleSaved = { onRemove(favorite) },
                     modifier = Modifier.weight(1f),

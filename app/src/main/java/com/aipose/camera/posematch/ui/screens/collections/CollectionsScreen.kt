@@ -35,8 +35,6 @@ import com.aipose.camera.posematch.ui.common.safeBottomSystemBarsPadding
 import com.aipose.camera.posematch.ui.graph.popBackStackOnClick
 import com.aipose.camera.posematch.ui.graph.NavRoute
 import com.aipose.camera.posematch.ui.graph.acceptNavigationClick
-import com.aipose.camera.posematch.ui.graph.navigateOnClick
-import com.aipose.camera.posematch.ui.screens.bottomSheet.PremiumFeatureBottomSheet
 import com.aipose.camera.posematch.ui.screens.collections.components.CaptureAlbumSection
 import com.aipose.camera.posematch.ui.screens.collections.components.CollectionsEmptyState
 import com.aipose.camera.posematch.ui.screens.collections.components.CollectionsFilterChips
@@ -64,20 +62,12 @@ fun CollectionsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
-    val lockedPose by viewModel.lockedPose.collectAsStateWithLifecycle()
-    val unlockedPoseToOpen by viewModel.unlockedPoseToOpen.collectAsStateWithLifecycle()
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val openPoseCamera = rememberPoseCameraOpener(navController)
     val innerInterstitial = rememberInnerInterstitial()
 
     LaunchedEffect(Unit) { viewModel.trackEvent(AnalyticsEvent.Collections) }
-
-    LaunchedEffect(unlockedPoseToOpen) {
-        val poseId = unlockedPoseToOpen ?: return@LaunchedEffect
-        viewModel.consumeUnlockedPose()
-        navController.navigateOnClick(NavRoute.CameraScreenRoute.routeFor(poseId))
-    }
 
     fun dismissKeyboard() {
         keyboardController?.hide()
@@ -151,11 +141,7 @@ fun CollectionsScreen(
                                 cardGap = FavoriteCardGap,
                                 onPoseClick = { favorite ->
                                     viewModel.onPoseClicked(favorite.pose)
-                                    if (favorite.isLocked) {
-                                        viewModel.showLockedPose(favorite)
-                                    } else {
-                                        openPoseCamera(favorite.pose.id)
-                                    }
+                                    openPoseCamera(favorite.pose.id)
                                 },
                                 onRemove = viewModel::removeFavoritePose,
                             )
@@ -218,19 +204,6 @@ fun CollectionsScreen(
                 )
             }
         }
-    }
-
-    lockedPose?.let { pose ->
-        PremiumFeatureBottomSheet(
-            pose = pose,
-            onRewardEarned = { viewModel.unlockAfterRewardedAd(pose) },
-            onAdShown = viewModel::dismissLockedPose,
-            onGoPremiumClick = {
-                viewModel.dismissLockedPose()
-                navController.navigateOnClick(NavRoute.ProScreenRoute.route)
-            },
-            onDismissRequest = viewModel::dismissLockedPose,
-        )
     }
 }
 

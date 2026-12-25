@@ -1,12 +1,13 @@
 package com.aipose.camera.posematch.ads
 
 import androidx.activity.ComponentActivity
-import com.aipose.camera.posematch.ui.firebaseRemote.AdsRemoteConfigStore
 import com.example.ads.AdPlacement
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class MissedSplashAd(
-    private val store: AdsRemoteConfigStore,
     private val commercialBreakAds: CommercialBreakAds,
 ) {
 
@@ -14,14 +15,13 @@ class MissedSplashAd(
 
     private val isShowing = AtomicBoolean(false)
 
-    private val onboardEndInterstitialEligible = AtomicBoolean(false)
+    private val shownOnSplash = MutableStateFlow(false)
 
-    private val onboardEndInterstitialPending = AtomicBoolean(false)
+    val wasShownOnSplash: StateFlow<Boolean> = shownOnSplash.asStateFlow()
 
     fun onSplashAdResult(
         ads: ScreenAds,
         wasShown: Boolean,
-        isFirstSession: Boolean,
     ) {
         val missed = !wasShown &&
             ads.isAdsAllowedNow() &&
@@ -32,14 +32,7 @@ class MissedSplashAd(
                 "format=${ads.styleFor(AdPlacement.SplashFullscreen).format} -> pending=$missed",
         )
         pending.set(missed)
-        val config = store.current
-        onboardEndInterstitialEligible.set(
-            wasShown &&
-                isFirstSession &&
-                config.showOnboardingScreen &&
-                config.onboardInterAd,
-        )
-        onboardEndInterstitialPending.set(false)
+        shownOnSplash.value = wasShown
     }
 
     fun showThen(ads: ScreenAds, continueWhenShown: Boolean, onContinue: () -> Unit) {
@@ -88,62 +81,13 @@ class MissedSplashAd(
 
     fun showAtOnboardEndThen(
         ads: ScreenAds,
-        activity: ComponentActivity?,
-        showPremiumAfterOnboarding: Boolean,
         onContinue: () -> Unit,
-    ) {
-        if (pending.get()) {
-            showThen(ads, continueWhenShown = true, onContinue = onContinue)
-            return
-        }
-        if (showPremiumAfterOnboarding) {
-            onContinue()
-            return
-        }
-        showOnboardEndInterstitialThen(ads, activity, onContinue)
-    }
-
-    fun prepareOnboardEndInterstitial(ads: ScreenAds) {
-        val canPrepare = !pending.get() &&
-            onboardEndInterstitialEligible.compareAndSet(true, false)
-        if (!canPrepare) return
-        onboardEndInterstitialPending.set(true)
-        ads.loadOnDemand(AdPlacement.OnboardEndInterstitial)
-        SplashAdLog.d("onboard-end: loading interstitial from onboarding last page")
-    }
+    ) = showThen(ads, continueWhenShown = true, onContinue = onContinue)
 
     fun showAtPremiumExitThen(
         ads: ScreenAds,
-        activity: ComponentActivity?,
         onContinue: () -> Unit,
-    ) {
-        if (pending.get()) {
-            showThen(ads, continueWhenShown = true, onContinue = onContinue)
-            return
-        }
-        showOnboardEndInterstitialThen(ads, activity, onContinue)
-    }
-
-    private fun showOnboardEndInterstitialThen(
-        ads: ScreenAds,
-        activity: ComponentActivity?,
-        onContinue: () -> Unit,
-    ) {
-        val canShow = onboardEndInterstitialPending.getAndSet(false) &&
-            store.current.onboardInterAd &&
-            ads.isAdsAllowedNow()
-        SplashAdLog.d("onboard-end: canShow=$canShow")
-        if (!canShow || activity == null) {
-            onContinue()
-            return
-        }
-        commercialBreakAds.showThen(
-            activity = activity,
-            placement = AdPlacement.OnboardEndInterstitial,
-            onResult = { result -> SplashAdLog.d("onboard-end result=$result") },
-            onContinue = onContinue,
-        )
-    }
+    ) = showThen(ads, continueWhenShown = true, onContinue = onContinue)
 
     fun isPending(): Boolean = pending.get()
 
@@ -173,7 +117,5 @@ class MissedSplashAd(
 
     fun clear() {
         pending.set(false)
-        onboardEndInterstitialEligible.set(false)
-        onboardEndInterstitialPending.set(false)
     }
 }

@@ -75,11 +75,11 @@ The ads flow mirrors the Promptora app. `:ads` is a shared library module; keep 
 ├── FullScreenAdController (cache by format)├── AppAdsBindings.kt (Koin, fullscreen styles)
 ├── AdPool (banner/native reuse)            ├── InnerInterstitialAds (click counter)
 ├── NativeAdFeed / BannerAdFeed (lists)     ├── MissedSplashAd, CommercialBreakAds
-├── AdsSlot / AdsPreparedSlot / AdsFeed*    ├── ScreenAds.unlockWithAd (rewarded)
+├── AdsSlot / AdsPreparedSlot / AdsFeed*    ├── OnboardEndAd (onboarding inter)
 └── AdsAppLifecycleObserver (app open)      └── AdsRemoteConfig, AdUnitIds, HomeInlineAdRules
 ```
 
-- Screens never touch SDK objects. They render `AdsSlot` / `AdsPreparedSlot` / feed composables or call a trigger (`rememberInnerInterstitial`, `rememberMissedSplashAd`, `rememberScreenAds`).
+- Screens never touch SDK objects. They render `AdsSlot` / `AdsPreparedSlot` / feed composables or call a trigger (`rememberInnerInterstitial`, `rememberMissedSplashAd`, `rememberOnboardEndAd`, `rememberScreenAds`).
 - A new placement: add it to `AppAdPlacements.kt`, map its style in `AdsRemoteConfig.slotStyleFor` (banner/native) or `AppAdSlotStyleProvider.fullscreenStyleFor` (full screen), add its Remote Config key, and update the test template and Firebase JSON.
 - Pro users get no ads and no requests. Every gate already checks this; do not add a separate check.
 
@@ -90,27 +90,23 @@ All `*_screen_bottom_ad`, `home_bottom_ad`, `home_inline_native_ad`, `pose_album
 
 ### Ad units (`ad_units`)
 
-`splash_inter` (splash and onboarding-end inter), `activity_inter` (inner, photo save, rewarded fallback), `activity_banner`, `activity_native` (all screen, list and Home bottom ads), `onboard_full_native`, `app_open_on_resume`, `rewarded`. Do not add per-screen unit keys; every banner/native placement shares `activity_banner` / `activity_native`.
+`splash_inter` (splash and onboarding-end inter), `activity_inter` (inner, photo save), `activity_banner`, `activity_native` (all screen, list and Home bottom ads), `onboard_full_native`, `app_open_on_resume`, `rewarded` (no placement uses it now). Do not add per-screen unit keys; every banner/native placement shares `activity_banner` / `activity_native`.
 
 ### Inner interstitial (global click counter)
 
 - Shown only on forward navigation clicks: pose open (`rememberPoseCameraOpener`), Settings/Collections open, capture album/photo open, Settings → Language, Camera → Collections, Photo Success exits.
 - **Never on back.** No interstitial on back presses, top-bar back, discard or close actions.
 - `inner_interstitial_click_count` (default 3, clamped 1–50): every Nth click shows the ad. The counter is global across screens.
-- The counter resets to 0 whenever **any** full-screen ad becomes visible (rewarded, rewarded fallback, app open, splash, photo save, inner). This keeps a user who just watched a rewarded ad from getting an inter on the next click.
+- The counter resets to 0 whenever **any** full-screen ad becomes visible (app open, splash, onboarding end, photo save, inner). This keeps a user who just saw a full-screen ad from getting an inter on the next click.
 - Loading: the inner inter loads only when it is one click away from being due (counter ≥ `inner_interstitial_click_count - 1`): on that click, when a trigger screen is visible, or when a full-screen ad is dismissed (after the full-screen lock is free). Never load right after the counter resets; an ad loaded early and never shown lowers the show rate.
 - No inner inter on: paywall/Pro, Splash, Camera → Photo Edit (photo save has its own inter), and Language apply (the app restarts with the new language).
 
 ### Launch flow ads
 
 - Splash shows `splash_interstitial` if loaded within `splash_ad_max_wait_sec` (splash lasts at least 5 s).
-- Splash ad shown: onboarding-end inter (`onboard_inter_ad_key`, first session) loads on the last onboarding page and shows after onboarding, or at the premium cross when premium follows onboarding.
+- Splash ad shown: onboarding-end inter (`onboard_inter_ad_key`, first session) loads when onboarding opens and shows on leaving onboarding, before the paywall when premium follows it (`OnboardEndAd`, same flow as Keyboard-App). It depends on `MissedSplashAd.wasShownOnSplash`.
 - Splash ad missed: it is retried at Language **Done**, then at onboarding end, premium exit, or the first Home click. When the missed ad is shown, onboarding-end inter is neither loaded nor shown.
 - App open on resume is blocked on Camera/Photo Edit routes and while any paywall is visible (`TrackPaywallVisibility`).
-
-### Rewarded unlock
-
-`ScreenAds.unlockWithAd(PremiumRewarded, RewardedFallbackInterstitial)`: rewarded first (`rewarded_load_wait_sec`), interstitial fallback (`rewarded_fallback_wait_sec`). The lock sheet closes as soon as the ad covers the screen (`onAdShown`); the unlock still completes after the ad.
 
 ### Lists and banners
 
@@ -120,14 +116,10 @@ All `*_screen_bottom_ad`, `home_bottom_ad`, `home_inline_native_ad`, `pose_album
 - `BannerAdView` hosts the SDK view inside its own `FrameLayout` and only clears that container on release. Do not go back to returning `ad.getView()` directly from `AndroidView`: in lazy lists the old item then removes the banner from the new item and the slot shows empty.
 - Hide bottom ads when the screen has no content (Collections shows its bottom ad only when the open tab has items).
 
-### Locked poses
-
-`premium_feature_dialog` (1 = on) enables locks for free users. `locked_pose_indexes` maps category → 0-based indexes (poses sorted by id inside the category). A listed category locks only those indexes, `[]` unlocks the whole category, and a missing category falls back to `LockedPoseCatalog` defaults.
-
 ### Analytics
 
 - Ad events: `ad_requested`, `ad_show_called`, `ad_show_skipped`, `ad_loaded`, `ad_failed`, `ad_shown`, `ad_impression`, `ad_clicked`, `ad_dismissed`, `ad_reward_earned`, with params `ad_format`, `ad_placement`, `ad_detail`, `user_flow`.
-- Pose events: `pose_click`, `pose_camera_open`, `pose_unlock_success`, with params `pose_id`, `pose_name`, `pose_category`, `pose_index`, `pose_category_index` (e.g. `Viral_3`), `pose_locked`, `pose_source`, `user_flow`.
+- Pose events: `pose_click`, `pose_camera_open`, with params `pose_id`, `pose_name`, `pose_category`, `pose_index`, `pose_category_index` (e.g. `Viral_3`), `pose_source`, `user_flow`.
 
 ### Pose images (asset pack)
 

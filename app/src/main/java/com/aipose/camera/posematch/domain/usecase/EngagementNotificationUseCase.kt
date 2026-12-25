@@ -16,7 +16,6 @@ class EngagementNotificationUseCase(
     private val captureRepository: CaptureRepository,
     private val poseRepository: PoseRepository,
     private val splashStatusRepository: SplashStatusRepository,
-    private val poseLockUseCase: PoseLockUseCase,
     private val captureProgressUseCase: CaptureProgressUseCase,
     private val remoteConfigStore: AdsRemoteConfigStore,
     private val picker: EngagementNotificationPicker,
@@ -43,7 +42,7 @@ class EngagementNotificationUseCase(
     private suspend fun showBestNotification(captures: List<Capture>, nowMillis: Long) {
         val notification = picker.pick(
             captures = captures,
-            freePoses = freePoses(),
+            poses = bundledPoses(),
             history = notificationRepository.history(),
             currentStreak = captureProgressUseCase.currentStreak(captures, nowMillis),
             nowMillis = nowMillis,
@@ -59,10 +58,7 @@ class EngagementNotificationUseCase(
 
     private suspend fun captures(): List<Capture> = captureRepository.observeCaptures().first()
 
-    private suspend fun freePoses(): List<Pose> {
-        val poses = poseRepository.observePoses().first()
+    private suspend fun bundledPoses(): List<Pose> =
+        poseRepository.observePoses().first()
             .filter { pose -> pose.source == PoseSource.Bundled }
-        val lockedIds = poseLockUseCase.observeAccess().first().lockedIdsIn(poses)
-        return poses.filterNot { pose -> pose.id in lockedIds }
-    }
 }

@@ -50,7 +50,6 @@ class AdsRemoteConfigJsonTest {
             {
               "home_screen_bottom_ad": 2,
               "onboarding_full_native_ad": 1,
-              "premium_feature_dialog": 1,
               "premium_close_position": 1,
               "first_session_premium": 3,
               "returning_session_premium": 1,
@@ -62,7 +61,6 @@ class AdsRemoteConfigJsonTest {
 
         assertEquals(BottomAdPosition.AboveBottomBar, config?.homeScreenBottomAd)
         assertEquals(OnboardingNativeAdPosition.AfterFirstStep, config?.onboardingNativeAd)
-        assertEquals(PremiumFeatureDialogMode.On, config?.premiumFeatureDialog)
         assertEquals(PremiumCloseButtonPosition.Left, config?.premiumClosePosition)
         assertEquals(FirstSessionPremium.AfterOnboarding, config?.firstSessionPremium)
         assertEquals(ReturningSessionPremium.AfterSplash, config?.returningSessionPremium)
@@ -171,8 +169,6 @@ class AdsRemoteConfigJsonTest {
           "inner_interstitial_splash_fallback": true,
           "photo_save_interstitial": false,
           "inter_load_wait_sec": 5,
-          "rewarded_load_wait_sec": 10,
-          "rewarded_fallback_wait_sec": 6,
           "home_screen_bottom_ad": 0,
           "home_screen_bottom_ad_type": 5,
           "language_screen_bottom_ad": 0,
@@ -192,8 +188,6 @@ class AdsRemoteConfigJsonTest {
           "home_inline_ad_max": 2,
           "onboarding_full_native_ad": 0,
           "onboarding_full_native_close_delay_sec": 0,
-          "premium_feature_dialog": 0,
-          "locked_pose_indexes": {},
           "premium_close_delay_sec": 0,
           "premium_close_position": 0,
           "ad_units": {

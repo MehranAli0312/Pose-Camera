@@ -18,7 +18,6 @@
     <string name="pro_terms">शर्तें</string>
     <string name="pro_privacy">गोपनीयता</string>
     <string name="pro_title_highlight">बेस्ट पोज़</string>
-    <string name="pro_benefit_poses">सभी प्रीमियम पोज़</string>
     <string name="pro_benefit_no_ads" formatted="false">100% विज्ञापन-मुक्त</string>
     <string name="pro_benefit_updates">लाइव कैमरा गाइड</string>
     <string name="pro_plan_lifetime">लाइफ़टाइम</string>
@@ -51,12 +50,8 @@
         <item quantity="one">%1$d दिन मुफ़्त, फिर %2$s</item>
         <item quantity="other">%1$d दिन मुफ़्त, फिर %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">विज्ञापन लोड हो रहा है…</string>
     <string name="premium_feature_go_premium_title">Premium लें</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">लॉक पोज़</string>
-    <string name="premium_pose_message">यह पोज़ अनलॉक करने के लिए एक छोटा विज्ञापन देखें, या सभी अनलॉक करने के लिए Premium लें।</string>
-    <string name="premium_pose_watch_ad">अनलॉक करने के लिए विज्ञापन देखें</string>
     <string name="nav_gallery">कलेक्शन</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="see_all">सभी देखें</string>
@@ -256,7 +251,7 @@
     <string name="notification_action_view">देखें</string>
     <string name="notification_action_not_interested">दिलचस्पी नहीं</string>
     <string name="settings_pro_card_title">विज्ञापन हटाएं</string>
-    <string name="settings_pro_card_subtitle">सभी प्रीमियम पोज़, लाइव गाइड और कोई विज्ञापन नहीं</string>
+    <string name="settings_pro_card_subtitle">लाइव गाइड और कोई विज्ञापन नहीं</string>
     <string name="pro_plan_weekly">साप्ताहिक</string>
     <string name="pro_plan_weekly_note">हर हफ़्ते बिल · कभी भी रद्द करें</string>
     <string name="pro_price_per_week">%1$s/हफ़्ता</string>

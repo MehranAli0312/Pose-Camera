@@ -16,7 +16,6 @@ import com.aipose.camera.posematch.domain.usecase.CameraSettingsUseCase
 import com.aipose.camera.posematch.domain.usecase.CaptureUseCase
 import com.aipose.camera.posematch.domain.usecase.PhotoEditUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
-import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseMatchUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
@@ -28,7 +27,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -40,7 +38,6 @@ class PoseCameraViewModel(
     private val captureUseCase: CaptureUseCase,
     private val cameraSettingsUseCase: CameraSettingsUseCase,
     private val photoEditUseCase: PhotoEditUseCase,
-    private val poseLockUseCase: PoseLockUseCase,
     private val poseFrameAnalyzer: PoseFrameAnalyzer,
     private val trackEventUseCase: TrackEventUseCase,
     private val poseAnalyticsUseCase: PoseAnalyticsUseCase,
@@ -55,7 +52,6 @@ class PoseCameraViewModel(
     private var greatMatchJob: Job? = null
     private var isPoseCleared = false
     private var requestedPoseId: Int? = null
-    private var promptedRequestedPoseId: Int? = null
     private var cameraOpenTrackedPoseId: Int? = null
 
     val frameAnalyzer: ImageAnalysis.Analyzer = poseFrameAnalyzer
@@ -77,31 +73,11 @@ class PoseCameraViewModel(
 
     fun onPoseTapped(pose: Pose) {
         trackPose(PoseAnalyticsAction.Click, pose, PoseAnalyticsSource.CameraStrip)
-        if (pose.id in _uiState.value.lockedPoseIds) showLockedPose(pose) else selectPose(pose)
+        selectPose(pose)
     }
 
     fun onPoseDetectionReady() {
         if (referenceLandmarks.isEmpty()) _uiState.value.selectedPose?.let(::loadReference)
-    }
-
-    fun dismissLockedPose() {
-        _uiState.update { state -> state.copy(lockedPose = null) }
-    }
-
-    fun unlockAfterRewardedAd(pose: Pose) {
-        viewModelScope.launch { trackEventUseCase.track(AnalyticsEvent.PoseUnlocked) }
-        _uiState.update { state -> state.copy(lockedPose = null) }
-        viewModelScope.launch {
-            poseLockUseCase.unlockWithRewardedAd(pose.id)
-            poseAnalyticsUseCase.track(PoseAnalyticsAction.UnlockSuccess, pose, PoseAnalyticsSource.Camera)
-            selectPose(pose)
-        }
-    }
-
-    private fun showLockedPose(pose: Pose) {
-        _uiState.update { state ->
-            state.copy(lockedPose = pose)
-        }
     }
 
     private fun trackCameraOpen(pose: Pose) {
@@ -115,14 +91,8 @@ class PoseCameraViewModel(
     }
 
     private fun openRequestedPose(pose: Pose) {
-        if (pose.id !in _uiState.value.lockedPoseIds) {
-            trackCameraOpen(pose)
-            selectPose(pose)
-            return
-        }
-        if (promptedRequestedPoseId == pose.id) return
-        promptedRequestedPoseId = pose.id
-        showLockedPose(pose)
+        trackCameraOpen(pose)
+        selectPose(pose)
     }
 
     fun clearPose() {
@@ -281,17 +251,14 @@ class PoseCameraViewModel(
 
     private fun observePoses() {
         viewModelScope.launch {
-            combine(
-                poseLibraryUseCase.observePoses(),
-                poseLockUseCase.observeAccess(),
-            ) { poses, access -> poses to access.lockedIdsIn(poses) }.collect { (poses, lockedIds) ->
-                _uiState.update { state -> state.copy(poses = poses, lockedPoseIds = lockedIds) }
+            poseLibraryUseCase.observePoses().collect { poses ->
+                _uiState.update { state -> state.copy(poses = poses) }
                 val requested = requestedPoseId
                 if (requested != null && _uiState.value.selectedPose?.id != requested) {
                     poses.firstOrNull { it.id == requested }?.let(::openRequestedPose)
                 }
                 if (_uiState.value.selectedPose == null && !isPoseCleared) {
-                    poses.firstOrNull { it.id !in lockedIds }?.let(::selectPose)
+                    poses.firstOrNull()?.let(::selectPose)
                 }
             }
         }

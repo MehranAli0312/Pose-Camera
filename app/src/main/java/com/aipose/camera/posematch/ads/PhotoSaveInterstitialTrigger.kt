@@ -12,9 +12,9 @@ class PhotoSaveInterstitialTrigger internal constructor(
     private val ads: PhotoSaveInterstitialAds,
     private val activity: ComponentActivity?,
 ) {
-    fun prepare(poseId: Int?) = ads.prepare(poseId)
+    fun prepare() = ads.prepare()
 
-    fun showThen(poseId: Int?, onContinue: () -> Unit) = ads.showThen(activity, poseId, onContinue)
+    fun showThen(onContinue: () -> Unit) = ads.showThen(activity, onContinue)
 }
 
 @Composable

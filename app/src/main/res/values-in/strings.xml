@@ -18,7 +18,6 @@
     <string name="pro_terms">Ketentuan</string>
     <string name="pro_privacy">Privasi</string>
     <string name="pro_title_highlight">Pose terbaikmu</string>
-    <string name="pro_benefit_poses">Semua pose premium</string>
     <string name="pro_benefit_no_ads" formatted="false">100% bebas iklan</string>
     <string name="pro_benefit_updates">Panduan kamera langsung</string>
     <string name="pro_plan_lifetime">Seumur hidup</string>
@@ -49,12 +48,8 @@
     <plurals name="pro_trial_then_price">
         <item quantity="other">Gratis %1$d hari, lalu %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Memuat iklan…</string>
     <string name="premium_feature_go_premium_title">Jadi Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Pose terkunci</string>
-    <string name="premium_pose_message">Tonton iklan singkat untuk membuka pose ini, atau jadi Premium untuk membuka semuanya.</string>
-    <string name="premium_pose_watch_ad">Tonton iklan untuk membuka</string>
     <string name="nav_gallery">Koleksi</string>
     <string name="nav_settings">Setelan</string>
     <string name="see_all">Lihat semua</string>
@@ -252,7 +247,7 @@
     <string name="onboard_ad_previous_cd">Halaman sebelumnya</string>
     <string name="onboard_ad_next_cd">Halaman berikutnya</string>
     <string name="settings_pro_card_title">Hapus iklan</string>
-    <string name="settings_pro_card_subtitle">Semua pose premium, panduan langsung &amp; tanpa iklan</string>
+    <string name="settings_pro_card_subtitle">Panduan langsung &amp; tanpa iklan</string>
     <string name="pro_plan_weekly">Mingguan</string>
     <string name="pro_plan_weekly_note">Ditagih setiap minggu · Batalkan kapan saja</string>
     <string name="pro_price_per_week">%1$s/minggu</string>

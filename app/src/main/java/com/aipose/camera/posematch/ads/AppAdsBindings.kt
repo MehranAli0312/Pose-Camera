@@ -30,7 +30,7 @@ val appAdsModule = module {
     single { AdLoadingCoverState() }
     single { AppOpenRouteGate() }
     single { PaywallVisibility() }
-    single { MissedSplashAd(store = get(), commercialBreakAds = get()) }
+    single { MissedSplashAd(commercialBreakAds = get()) }
     single { CommercialBreakAds(adsManager = get(), store = get(), coverState = get()) }
     single {
         InnerInterstitialAds(
@@ -40,14 +40,12 @@ val appAdsModule = module {
             missedSplashAd = get(),
         )
     }
-    single { RewardedUnlockSession() }
     single { LaunchFlowAds(adsManager = get(), store = get()) }
     single { com.aipose.camera.posematch.ui.screens.launch.LaunchFlowPlanner(get(), get()) }
     single {
         PhotoSaveInterstitialAds(
             adsManager = get(),
             commercialBreakAds = get(),
-            rewardedUnlockSession = get(),
         )
     }
 
@@ -86,8 +84,6 @@ internal class AppAdSlotStyleProvider(
             AdPlacement.InnerInterstitial -> store.current.innerInterstitial.toInterstitialStyle()
             AdPlacement.PhotoSaveInterstitial ->
                 store.current.photoSaveInterstitial.toInterstitialStyle()
-            AdPlacement.PremiumRewarded -> FullscreenAdStyle.Rewarded
-            AdPlacement.RewardedFallbackInterstitial -> FullscreenAdStyle.Interstitial
             AdPlacement.OnboardEndInterstitial ->
                 store.current.onboardInterAd.toInterstitialStyle()
             else -> FullscreenAdStyle.Hidden

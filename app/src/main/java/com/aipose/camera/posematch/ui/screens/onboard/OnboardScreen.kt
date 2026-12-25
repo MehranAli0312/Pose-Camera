@@ -24,6 +24,7 @@ import com.aipose.camera.posematch.ads.LaunchFlowAds
 import com.aipose.camera.posematch.ads.AdSlotReleaseEffect
 import com.aipose.camera.posematch.ads.OnboardScreenBottom
 import com.aipose.camera.posematch.ads.rememberMissedSplashAd
+import com.aipose.camera.posematch.ads.rememberOnboardEndAd
 import com.aipose.camera.posematch.ads.rememberOnboardingNativeAd
 import com.aipose.camera.posematch.domain.models.AnalyticsEvent
 import com.aipose.camera.posematch.ui.screens.onboard.components.OnboardBackdrop
@@ -37,7 +38,6 @@ import com.aipose.camera.posematch.ui.screens.onboard.models.onboardPages
 import com.aipose.camera.posematch.ui.screens.onboard.models.stepIndexAt
 import com.aipose.camera.posematch.ui.screens.launch.navigateLaunchFlow
 import com.aipose.camera.posematch.ui.screens.launch.models.LaunchFlow
-import com.aipose.camera.posematch.ui.screens.launch.models.LaunchStep
 import com.aipose.camera.posematch.ui.vm.SplashViewModel
 import com.example.ads.AdPlacement
 import kotlin.math.abs
@@ -59,6 +59,7 @@ fun OnboardScreen(
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     val missedSplashAd = rememberMissedSplashAd()
+    val onboardEndAd = rememberOnboardEndAd()
     val launchFlowAds: LaunchFlowAds = koinInject()
     val currentPage = pagerState.currentPage
     val currentStepIndex = pages.stepIndexAt(currentPage)
@@ -70,6 +71,7 @@ fun OnboardScreen(
     val isBottomAdVisible by remember(pagerState, adPageIndex) {
         derivedStateOf { pagerState.settledPage != adPageIndex }
     }
+    var isFinishing by remember { mutableStateOf(false) }
     var bottomAdHeight by remember { mutableStateOf(0.dp) }
     val adPageBottomReserved by animateDpAsState(
         targetValue = if (isBottomAdVisible) bottomAdHeight else 0.dp,
@@ -82,20 +84,16 @@ fun OnboardScreen(
         }
     }
 
-    LaunchedEffect(isLastPage, missedSplashAd, launchFlow) {
-        if (isLastPage) {
-            missedSplashAd.prepareOnboardEndInterstitial()
-        }
-    }
-
     fun finishOnboarding() {
-        missedSplashAd.showAtOnboardEndThen(
-            showPremiumAfterOnboarding = launchFlow.steps.firstOrNull() == LaunchStep.Premium,
-        ) {
-            scope.launch {
-                splashViewModel.trackScreen(AnalyticsEvent.OnboardComplete)
-                splashViewModel.writeSplashStatus()
-                navController.navigateLaunchFlow(launchFlow, launchFlowAds)
+        if (isFinishing) return
+        isFinishing = true
+        missedSplashAd.showAtOnboardEndThen {
+            onboardEndAd.showThen {
+                scope.launch {
+                    splashViewModel.trackScreen(AnalyticsEvent.OnboardComplete)
+                    splashViewModel.writeSplashStatus()
+                    navController.navigateLaunchFlow(launchFlow, launchFlowAds)
+                }
             }
         }
     }

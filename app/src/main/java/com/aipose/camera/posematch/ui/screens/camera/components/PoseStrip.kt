@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,7 +26,6 @@ import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.domain.models.Pose
 import com.aipose.camera.posematch.ui.common.PoseImage
 import com.aipose.camera.posematch.ui.common.bounceClick
-import com.aipose.camera.posematch.ui.theme.PosePremiumGold
 import com.aipose.camera.posematch.ui.theme.PoseVioletLight
 
 private val ItemShape = RoundedCornerShape(12.dp)
@@ -36,9 +34,7 @@ private val ItemWidth = 56.dp
 private val ItemHeight = 72.dp
 private val BadgeSize = 18.dp
 private val BadgeGlyphSize = 9.dp
-private val LockGlyphSize = 10.dp
 private const val BORDER_ALPHA = 0.14f
-private const val LOCK_FILL_ALPHA = 0.6f
 private const val NONE_ITEM_KEY = "none"
 private const val NONE_FILL_ALPHA = 0.08f
 private val NoneGlyphSize = 22.dp
@@ -47,12 +43,10 @@ private val NoneGlyphSize = 22.dp
 internal fun PoseStrip(
     poses: List<Pose>,
     selectedPoseId: Int?,
-    lockedPoseIds: Set<Int>,
     onPoseSelected: (Pose) -> Unit,
     onNoneSelected: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val orderedPoses = remember(poses, lockedPoseIds) { poses.sortedBy { pose -> pose.id in lockedPoseIds } }
     LazyRow(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -65,11 +59,10 @@ internal fun PoseStrip(
                 modifier = Modifier.padding(horizontal = ItemSpacing),
             )
         }
-        items(orderedPoses, key = { pose -> pose.id }) { pose ->
+        items(poses, key = { pose -> pose.id }) { pose ->
             PoseStripItem(
                 pose = pose,
                 isSelected = pose.id == selectedPoseId,
-                isLocked = pose.id in lockedPoseIds,
                 onClick = { onPoseSelected(pose) },
                 modifier = Modifier.padding(horizontal = ItemSpacing),
             )
@@ -81,7 +74,6 @@ internal fun PoseStrip(
 private fun PoseStripItem(
     pose: Pose,
     isSelected: Boolean,
-    isLocked: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -105,9 +97,6 @@ private fun PoseStripItem(
             contentDescription = pose.title,
             modifier = Modifier.fillMaxSize(),
         )
-        if (isLocked) {
-            PoseStripLockBadge(modifier = Modifier.align(Alignment.TopStart))
-        }
         if (isSelected) {
             Box(
                 modifier = Modifier
@@ -126,25 +115,6 @@ private fun PoseStripItem(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun PoseStripLockBadge(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .padding(4.dp)
-            .size(BadgeSize)
-            .clip(CircleShape)
-            .background(Color.Black.copy(alpha = LOCK_FILL_ALPHA)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Image(
-            painter = painterResource(R.drawable.ic_hero_lock_small),
-            contentDescription = stringResource(R.string.pose_pro_badge),
-            colorFilter = ColorFilter.tint(PosePremiumGold),
-            modifier = Modifier.size(LockGlyphSize),
-        )
     }
 }
 

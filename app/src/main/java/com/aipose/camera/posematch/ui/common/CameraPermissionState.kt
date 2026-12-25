@@ -26,10 +26,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 private const val CAMERA_PERMISSION = Manifest.permission.CAMERA
-private val LOCATION_PERMISSIONS = listOf(
-    Manifest.permission.ACCESS_FINE_LOCATION,
-    Manifest.permission.ACCESS_COARSE_LOCATION,
-)
+private const val LOCATION_PERMISSION = Manifest.permission.ACCESS_COARSE_LOCATION
 
 @Immutable
 data class CameraPermissionState(
@@ -97,12 +94,12 @@ fun rememberCameraPermissionState(): CameraPermissionState {
 
 private fun Context.missingEntryPermissions(activity: Activity?): List<String> = buildList {
     if (!isGranted(CAMERA_PERMISSION)) add(CAMERA_PERMISSION)
-    if (shouldPromptLocation(activity)) addAll(LOCATION_PERMISSIONS)
+    if (shouldPromptLocation(activity)) add(LOCATION_PERMISSION)
 }
 
 private fun Context.shouldPromptLocation(activity: Activity?): Boolean =
-    LOCATION_PERMISSIONS.none(::isGranted) &&
-        activity?.isRationaleHidden(Manifest.permission.ACCESS_FINE_LOCATION) != false
+    !isGranted(LOCATION_PERMISSION) &&
+        activity?.isRationaleHidden(LOCATION_PERMISSION) != false
 
 private fun Activity.isRationaleHidden(permission: String): Boolean =
     !ActivityCompat.shouldShowRequestPermissionRationale(this, permission)

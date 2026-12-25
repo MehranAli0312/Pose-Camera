@@ -121,7 +121,6 @@ fun SplashScreen(
                     missedSplashAd.onSplashAdResult(
                         ads = ads,
                         wasShown = result.wasShown,
-                        isFirstSession = isFirstSession,
                     )
                 },
                 onDone = finishSplash,
@@ -131,7 +130,6 @@ fun SplashScreen(
             missedSplashAd.onSplashAdResult(
                 ads = ads,
                 wasShown = false,
-                isFirstSession = isFirstSession,
             )
             finishSplash()
         }

@@ -20,7 +20,6 @@ enum class AnalyticsEvent(val eventName: String) {
     OnboardComplete("onboard_complete"),
     PoseSelected("pose_selected"),
     PoseImported("pose_imported"),
-    PoseUnlocked("pose_unlocked"),
     CaptureSuccess("capture_success"),
     CaptureFailed("capture_failed"),
     CaptureShared("capture_shared"),

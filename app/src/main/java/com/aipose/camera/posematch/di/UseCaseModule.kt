@@ -12,7 +12,6 @@ import com.aipose.camera.posematch.domain.usecase.CaptureUseCase
 import com.aipose.camera.posematch.domain.usecase.LanguageUseCase
 import com.aipose.camera.posematch.domain.usecase.PhotoEditUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
-import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseMatchUseCase
 import com.aipose.camera.posematch.domain.usecase.PremiumSubscriptionUseCase
 import com.aipose.camera.posematch.domain.usecase.RateUsUseCase
@@ -29,7 +28,6 @@ val useCaseModule = module {
     factory { CameraSettingsUseCase(get()) }
     factory { PoseLibraryUseCase(get()) }
     factory { PoseMatchUseCase() }
-    factory { PoseLockUseCase(get(), get(), get(), get()) }
     factory { CaptureUseCase(get()) }
     factory { CaptureProgressUseCase() }
     factory { ProgressStatsUseCase(get()) }
@@ -40,7 +38,7 @@ val useCaseModule = module {
     factory { PremiumSubscriptionUseCase(get()) }
     factory { TrackEventUseCase(get()) }
     factory { InternetAccessUseCase(get()) }
-    factory { PoseAnalyticsUseCase(get(), get(), get()) }
+    factory { PoseAnalyticsUseCase(get(), get()) }
     factory { EngagementNotificationPicker() }
     factory {
         EngagementNotificationUseCase(
@@ -48,7 +46,6 @@ val useCaseModule = module {
             captureRepository = get(),
             poseRepository = get(),
             splashStatusRepository = get(),
-            poseLockUseCase = get(),
             captureProgressUseCase = get(),
             remoteConfigStore = get(),
             picker = get(),

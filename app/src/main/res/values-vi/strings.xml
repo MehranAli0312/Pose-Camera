@@ -18,7 +18,6 @@
     <string name="pro_terms">Điều khoản</string>
     <string name="pro_privacy">Quyền riêng tư</string>
     <string name="pro_title_highlight">Dáng chụp đẹp nhất</string>
-    <string name="pro_benefit_poses">Mọi dáng pose cao cấp</string>
     <string name="pro_benefit_no_ads" formatted="false">100% không quảng cáo</string>
     <string name="pro_benefit_updates">Hướng dẫn camera trực tiếp</string>
     <string name="pro_plan_lifetime">Trọn đời</string>
@@ -49,12 +48,8 @@
     <plurals name="pro_trial_then_price">
         <item quantity="other">Miễn phí %1$d ngày, sau đó %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Đang tải quảng cáo…</string>
     <string name="premium_feature_go_premium_title">Nâng cấp Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Dáng pose bị khóa</string>
-    <string name="premium_pose_message">Xem một quảng cáo ngắn để mở khóa dáng pose này, hoặc nâng cấp Premium để mở khóa tất cả.</string>
-    <string name="premium_pose_watch_ad">Xem quảng cáo để mở khóa</string>
     <string name="nav_gallery">Bộ sưu tập</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="see_all">Xem tất cả</string>
@@ -249,7 +244,7 @@
     <string name="notification_action_view">Xem</string>
     <string name="notification_action_not_interested">Không quan tâm</string>
     <string name="settings_pro_card_title">Xóa quảng cáo</string>
-    <string name="settings_pro_card_subtitle">Tất cả tư thế cao cấp, hướng dẫn trực tiếp &amp; không quảng cáo</string>
+    <string name="settings_pro_card_subtitle">Hướng dẫn trực tiếp &amp; không quảng cáo</string>
     <string name="pro_plan_weekly">Hằng tuần</string>
     <string name="pro_plan_weekly_note">Thanh toán mỗi tuần · Hủy bất cứ lúc nào</string>
     <string name="pro_price_per_week">%1$s/tuần</string>

@@ -18,24 +18,21 @@ private const val INLINE_AD_KEY = "home_inline_ad_"
 internal fun LazyGridScope.homePoseGridItems(
     poses: List<Pose>,
     savedPoseIds: Set<Int>,
-    lockedPoseIds: Set<Int>,
     adPositions: List<Int>,
     adStyle: AdSlotStyle,
     adFeed: NativeAdFeed?,
     bannerFeed: BannerAdFeed?,
     itemPadding: Dp,
-    onPoseClick: (pose: Pose, isLocked: Boolean) -> Unit,
+    onPoseClick: (Pose) -> Unit,
     onToggleSaved: (Pose) -> Unit,
 ) {
     fun poseCards(from: Int, to: Int) {
         if (from >= to) return
         items(poses.subList(from, to), key = { pose -> pose.id }) { pose ->
-            val isLocked = pose.id in lockedPoseIds
             ExplorePoseCard(
                 pose = pose,
                 isSaved = pose.id in savedPoseIds,
-                isLocked = isLocked,
-                onClick = { onPoseClick(pose, isLocked) },
+                onClick = { onPoseClick(pose) },
                 onToggleSaved = { onToggleSaved(pose) },
                 modifier = Modifier.padding(itemPadding),
             )

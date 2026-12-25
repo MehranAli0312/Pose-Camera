@@ -18,7 +18,6 @@
     <string name="pro_terms">Términos</string>
     <string name="pro_privacy">Privacidad</string>
     <string name="pro_title_highlight">mejor pose</string>
-    <string name="pro_benefit_poses">Todas las poses premium</string>
     <string name="pro_benefit_no_ads" formatted="false">100 % sin anuncios</string>
     <string name="pro_benefit_updates">Guías de cámara en vivo</string>
     <string name="pro_plan_lifetime">De por vida</string>
@@ -53,12 +52,8 @@
         <item quantity="many">%1$d días gratis, luego %2$s</item>
         <item quantity="other">%1$d días gratis, luego %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Cargando anuncio…</string>
     <string name="premium_feature_go_premium_title">Hazte Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Pose bloqueada</string>
-    <string name="premium_pose_message">Mira un anuncio corto para desbloquear esta pose o hazte Premium para desbloquearlas todas.</string>
-    <string name="premium_pose_watch_ad">Ver anuncio para desbloquear</string>
     <string name="nav_gallery">Colecciones</string>
     <string name="nav_settings">Ajustes</string>
     <string name="see_all">Ver todo</string>
@@ -263,7 +258,7 @@
     <string name="notification_action_view">Ver</string>
     <string name="notification_action_not_interested">No me interesa</string>
     <string name="settings_pro_card_title">Eliminar anuncios</string>
-    <string name="settings_pro_card_subtitle">Todas las poses premium, guías en vivo y sin anuncios</string>
+    <string name="settings_pro_card_subtitle">Guías en vivo y sin anuncios</string>
     <string name="pro_plan_weekly">Semanal</string>
     <string name="pro_plan_weekly_note">Se cobra cada semana · Cancela cuando quieras</string>
     <string name="pro_price_per_week">%1$s/semana</string>

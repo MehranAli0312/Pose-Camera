@@ -15,7 +15,6 @@ import com.aipose.camera.posematch.domain.usecase.CaptureProgressUseCase
 import com.aipose.camera.posematch.domain.usecase.CaptureUseCase
 import com.aipose.camera.posematch.domain.usecase.FavoritePoseUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseLibraryUseCase
-import com.aipose.camera.posematch.domain.usecase.PoseLockUseCase
 import com.aipose.camera.posematch.domain.usecase.PoseAnalyticsUseCase
 import com.aipose.camera.posematch.domain.usecase.TrackEventUseCase
 import com.aipose.camera.posematch.ui.screens.collections.models.CaptureAlbum
@@ -47,7 +46,6 @@ class CollectionsViewModel(
     private val captureUseCase: CaptureUseCase,
     private val captureProgressUseCase: CaptureProgressUseCase,
     private val favoritePoseUseCase: FavoritePoseUseCase,
-    private val poseLockUseCase: PoseLockUseCase,
     poseLibraryUseCase: PoseLibraryUseCase,
     private val trackEventUseCase: TrackEventUseCase,
     private val poseAnalyticsUseCase: PoseAnalyticsUseCase,
@@ -62,11 +60,6 @@ class CollectionsViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT), null)
 
     private val _filter = MutableStateFlow(CollectionsFilter.All)
-    private val _lockedPose = MutableStateFlow<Pose?>(null)
-    val lockedPose = _lockedPose.asStateFlow()
-
-    private val _unlockedPoseToOpen = MutableStateFlow<Int?>(null)
-    val unlockedPoseToOpen = _unlockedPoseToOpen.asStateFlow()
 
     private val controls = combine(
         _query,
@@ -77,16 +70,13 @@ class CollectionsViewModel(
 
     private val favoritePoses = combine(
         poseLibraryUseCase.observePoses(),
-        poseLockUseCase.observeAccess(),
         favoritePoseUseCase.observeFavorites(),
-    ) { poses, access, favorites ->
-        val lockedIds = access.lockedIdsIn(poses)
+    ) { poses, favorites ->
         poses.mapNotNull { pose ->
             favorites[pose.id]?.let { savedAt ->
                 FavoritePose(
                     pose = pose,
                     savedAtMillis = savedAt,
-                    isLocked = pose.id in lockedIds,
                 )
             }
         }
@@ -144,31 +134,10 @@ class CollectionsViewModel(
         viewModelScope.launch { favoritePoseUseCase.setFavorite(favorite.pose.id, false) }
     }
 
-    fun showLockedPose(favorite: FavoritePose) {
-        _lockedPose.value = favorite.pose
-    }
-
-    fun dismissLockedPose() {
-        _lockedPose.value = null
-    }
-
     fun onPoseClicked(pose: Pose) {
         viewModelScope.launch {
             poseAnalyticsUseCase.track(PoseAnalyticsAction.Click, pose, PoseAnalyticsSource.Collections)
         }
-    }
-
-    fun unlockAfterRewardedAd(pose: Pose) {
-        _lockedPose.value = null
-        viewModelScope.launch {
-            poseLockUseCase.unlockWithRewardedAd(pose.id)
-            poseAnalyticsUseCase.track(PoseAnalyticsAction.UnlockSuccess, pose, PoseAnalyticsSource.Collections)
-            _unlockedPoseToOpen.value = pose.id
-        }
-    }
-
-    fun consumeUnlockedPose() {
-        _unlockedPoseToOpen.value = null
     }
 
     fun trackEvent(event: AnalyticsEvent) {

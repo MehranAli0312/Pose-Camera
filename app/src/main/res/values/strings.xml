@@ -27,7 +27,6 @@
     <string name="pro_privacy">Privacy</string>
     <string name="pro_title">Your best pose starts here</string>
     <string name="pro_title_highlight">best pose</string>
-    <string name="pro_benefit_poses">All premium poses</string>
     <string name="pro_benefit_no_ads" formatted="false">100% ad-free</string>
     <string name="pro_benefit_updates">Live camera guides</string>
     <string name="pro_plan_lifetime">Lifetime</string>
@@ -52,12 +51,8 @@
     <string name="pro_restore_success">Purchase restored</string>
     <string name="pro_restore_nothing_found">No active purchase found for this Google account</string>
     <string name="pro_restore_failed">Couldn\'t reach Google Play. Try again</string>
-    <string name="premium_feature_free_access_loading">Loading ad…</string>
     <string name="premium_feature_go_premium_title">Go Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Locked pose</string>
-    <string name="premium_pose_message">Watch a short ad to unlock this pose, or go premium to unlock them all.</string>
-    <string name="premium_pose_watch_ad">Watch ad to unlock</string>
     <string name="nav_gallery">Collections</string>
     <string name="nav_settings">Settings</string>
     <string name="see_all">See all</string>
@@ -279,7 +274,7 @@
     <string name="onboard_ad_previous_cd">Previous page</string>
     <string name="onboard_ad_next_cd">Next page</string>
     <string name="settings_pro_card_title">Remove ads</string>
-    <string name="settings_pro_card_subtitle">All premium poses, live guides &amp; no ads</string>
+    <string name="settings_pro_card_subtitle">Live guides &amp; no ads</string>
     <string name="pro_plan_weekly">Weekly</string>
     <string name="pro_plan_weekly_note">Billed weekly · Cancel anytime</string>
     <string name="pro_price_per_week">%1$s/week</string>

@@ -25,7 +25,6 @@ class TrackPoseEventTest {
                 action = PoseAnalyticsAction.Click,
                 pose = pose,
                 categoryIndex = 3,
-                isLocked = true,
                 source = PoseAnalyticsSource.Home,
             ),
         )
@@ -38,7 +37,6 @@ class TrackPoseEventTest {
                 "pose_category" to "Viral",
                 "pose_index" to "3",
                 "pose_category_index" to "Viral_3",
-                "pose_locked" to "true",
                 "pose_source" to "home",
                 "user_flow" to "returning",
             ),

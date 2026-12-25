@@ -7,7 +7,6 @@ import com.example.ads.AdsManager
 class PhotoSaveInterstitialAds(
     private val adsManager: AdsManager,
     private val commercialBreakAds: CommercialBreakAds,
-    private val rewardedUnlockSession: RewardedUnlockSession,
 ) {
 
     private val placement: AdPlacement get() = AdPlacement.PhotoSaveInterstitial
@@ -15,13 +14,13 @@ class PhotoSaveInterstitialAds(
     private val isEnabled: Boolean
         get() = adsManager.fullscreenStyleFor(placement).isVisible
 
-    fun prepare(poseId: Int?) {
-        if (!allowsPose(poseId)) return
+    fun prepare() {
+        if (!isEnabled) return
         adsManager.loadOnDemand(placement)
     }
 
-    fun showThen(activity: ComponentActivity?, poseId: Int?, onContinue: () -> Unit) {
-        if (activity == null || !allowsPose(poseId)) {
+    fun showThen(activity: ComponentActivity?, onContinue: () -> Unit) {
+        if (activity == null || !isEnabled) {
             onContinue()
             return
         }
@@ -32,7 +31,4 @@ class PhotoSaveInterstitialAds(
             onContinue = onContinue,
         )
     }
-
-    private fun allowsPose(poseId: Int?): Boolean =
-        isEnabled && !rewardedUnlockSession.hasWatchedRewardedAdFor(poseId)
 }

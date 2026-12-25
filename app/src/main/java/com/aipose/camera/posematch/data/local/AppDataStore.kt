@@ -123,17 +123,6 @@ class AppDataStore(private val context: Context) {
         }
     }
 
-    fun getUnlockedPoses() = preferences.data.map { stored ->
-        stored[AppPreferencesKeys.UNLOCKED_POSES].orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
-    }
-
-    suspend fun unlockPose(poseId: Int) {
-        preferences.edit { stored ->
-            stored[AppPreferencesKeys.UNLOCKED_POSES] =
-                stored[AppPreferencesKeys.UNLOCKED_POSES].orEmpty() + poseId.toString()
-        }
-    }
-
     suspend fun getEngagementHistory(): EngagementHistory =
         preferences.data.map { stored ->
             EngagementHistory(

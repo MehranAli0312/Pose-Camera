@@ -18,7 +18,6 @@
     <string name="pro_terms">Умови</string>
     <string name="pro_privacy">Конфіденційність</string>
     <string name="pro_title_highlight">найкраща поза</string>
-    <string name="pro_benefit_poses">Усі преміум-пози</string>
     <string name="pro_benefit_no_ads" formatted="false">100% без реклами</string>
     <string name="pro_benefit_updates">Підказки камери в реальному часі</string>
     <string name="pro_plan_lifetime">Назавжди</string>
@@ -55,12 +54,8 @@
         <item quantity="many">%1$d днів безкоштовно, потім %2$s</item>
         <item quantity="other">%1$d дня безкоштовно, потім %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Завантаження реклами…</string>
     <string name="premium_feature_go_premium_title">Перейти на Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Заблокована поза</string>
-    <string name="premium_pose_message">Перегляньте коротку рекламу, щоб відкрити цю позу, або перейдіть на Premium, щоб відкрити всі.</string>
-    <string name="premium_pose_watch_ad">Дивитися рекламу й відкрити</string>
     <string name="nav_gallery">Колекції</string>
     <string name="nav_settings">Налаштування</string>
     <string name="see_all">Усі</string>
@@ -270,7 +265,7 @@
     <string name="notification_action_view">Переглянути</string>
     <string name="notification_action_not_interested">Не цікаво</string>
     <string name="settings_pro_card_title">Прибрати рекламу</string>
-    <string name="settings_pro_card_subtitle">Усі преміум-пози, живі підказки та без реклами</string>
+    <string name="settings_pro_card_subtitle">Живі підказки та без реклами</string>
     <string name="pro_plan_weekly">Тижневий</string>
     <string name="pro_plan_weekly_note">Оплата щотижня · Скасуйте будь-коли</string>
     <string name="pro_price_per_week">%1$s/тиждень</string>

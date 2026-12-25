@@ -12,7 +12,5 @@ sealed interface HomeUiState {
         val selectedCategory: String?,
         val poses: List<Pose>,
         val savedPoseIds: Set<Int>,
-        val lockedPoseIds: Set<Int>,
-        val lockedPose: Pose?,
     ) : HomeUiState
 }

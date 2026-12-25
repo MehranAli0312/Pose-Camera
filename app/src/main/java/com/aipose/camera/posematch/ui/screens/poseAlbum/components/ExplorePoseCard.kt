@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.sp
 import com.aipose.camera.posematch.R
 import com.aipose.camera.posematch.domain.models.Pose
 import com.aipose.camera.posematch.ui.common.PoseImage
-import com.aipose.camera.posematch.ui.common.PoseProBadge
 import com.aipose.camera.posematch.ui.common.bounceClick
 import com.aipose.camera.posematch.ui.common.click
 import com.aipose.camera.posematch.ui.models.PoseDifficulty
@@ -59,7 +58,6 @@ private val CardScrim = Brush.verticalGradient(
 internal fun ExplorePoseCard(
     pose: Pose,
     isSaved: Boolean,
-    isLocked: Boolean,
     onClick: () -> Unit,
     onToggleSaved: () -> Unit,
     modifier: Modifier = Modifier,
@@ -80,13 +78,6 @@ internal fun ExplorePoseCard(
                 .fillMaxSize()
                 .background(CardScrim),
         )
-        if (isLocked) {
-            PoseProBadge(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(12.dp),
-            )
-        }
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)

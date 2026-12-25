@@ -18,7 +18,6 @@
     <string name="pro_terms">ข้อกำหนด</string>
     <string name="pro_privacy">ความเป็นส่วนตัว</string>
     <string name="pro_title_highlight">ท่าโพสที่ดีที่สุด</string>
-    <string name="pro_benefit_poses">ท่าโพสพรีเมียมทั้งหมด</string>
     <string name="pro_benefit_no_ads" formatted="false">ไม่มีโฆษณา 100%</string>
     <string name="pro_benefit_updates">คำแนะนำกล้องแบบสด</string>
     <string name="pro_plan_lifetime">ตลอดชีพ</string>
@@ -49,12 +48,8 @@
     <plurals name="pro_trial_then_price">
         <item quantity="other">ฟรี %1$d วัน จากนั้น %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">กำลังโหลดโฆษณา…</string>
     <string name="premium_feature_go_premium_title">อัปเกรดเป็น Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">ท่าโพสที่ล็อกอยู่</string>
-    <string name="premium_pose_message">ดูโฆษณาสั้นๆ เพื่อปลดล็อกท่าโพสนี้ หรืออัปเกรดเป็น Premium เพื่อปลดล็อกทั้งหมด</string>
-    <string name="premium_pose_watch_ad">ดูโฆษณาเพื่อปลดล็อก</string>
     <string name="nav_gallery">คอลเลกชัน</string>
     <string name="nav_settings">การตั้งค่า</string>
     <string name="see_all">ดูทั้งหมด</string>
@@ -252,7 +247,7 @@
     <string name="onboard_ad_previous_cd">หน้าก่อนหน้า</string>
     <string name="onboard_ad_next_cd">หน้าถัดไป</string>
     <string name="settings_pro_card_title">ลบโฆษณา</string>
-    <string name="settings_pro_card_subtitle">ท่าโพสพรีเมียมทั้งหมด คำแนะนำสด และไม่มีโฆษณา</string>
+    <string name="settings_pro_card_subtitle">คำแนะนำสด และไม่มีโฆษณา</string>
     <string name="pro_plan_weekly">รายสัปดาห์</string>
     <string name="pro_plan_weekly_note">เรียกเก็บทุกสัปดาห์ · ยกเลิกได้ทุกเมื่อ</string>
     <string name="pro_price_per_week">%1$s/สัปดาห์</string>

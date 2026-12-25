@@ -35,12 +35,6 @@ val AdPlacement.Companion.AppOpenResume: AdPlacement
 val AdPlacement.Companion.InnerInterstitial: AdPlacement
     get() = AdPlacement("inner_interstitial")
 
-val AdPlacement.Companion.PremiumRewarded: AdPlacement
-    get() = AdPlacement("premium_rewarded")
-
-val AdPlacement.Companion.RewardedFallbackInterstitial: AdPlacement
-    get() = AdPlacement("rewarded_fallback_interstitial")
-
 val AdPlacement.Companion.PhotoSaveInterstitial: AdPlacement
     get() = AdPlacement("photo_save_interstitial")
 

@@ -37,7 +37,6 @@ class TrackEventUseCase(private val analyticsRepository: AnalyticsRepository) {
                 put(POSE_INDEX_PARAM, index.toString())
                 put(POSE_CATEGORY_INDEX_PARAM, pose.category + CATEGORY_INDEX_SEPARATOR + index)
             }
-            put(POSE_LOCKED_PARAM, event.isLocked.toString())
             put(POSE_SOURCE_PARAM, event.source.value)
             put(USER_FLOW_PARAM, analyticsRepository.userFlow().value)
         }
@@ -64,7 +63,6 @@ class TrackEventUseCase(private val analyticsRepository: AnalyticsRepository) {
         const val POSE_CATEGORY_PARAM = "pose_category"
         const val POSE_INDEX_PARAM = "pose_index"
         const val POSE_CATEGORY_INDEX_PARAM = "pose_category_index"
-        const val POSE_LOCKED_PARAM = "pose_locked"
         const val POSE_SOURCE_PARAM = "pose_source"
         const val CATEGORY_INDEX_SEPARATOR = "_"
         const val MAX_PARAM_VALUE_LENGTH = 100

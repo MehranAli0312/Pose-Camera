@@ -10,19 +10,16 @@ import kotlinx.coroutines.flow.first
 
 class PoseAnalyticsUseCase(
     private val poseRepository: PoseRepository,
-    private val poseLockUseCase: PoseLockUseCase,
     private val trackEventUseCase: TrackEventUseCase,
 ) {
 
     suspend fun track(action: PoseAnalyticsAction, pose: Pose, source: PoseAnalyticsSource) {
         val poses = poseRepository.observePoses().first()
-        val lockedIds = poseLockUseCase.observeAccess().first().lockedIdsIn(poses)
         trackEventUseCase.trackPose(
             PoseAnalyticsEvent(
                 action = action,
                 pose = pose,
                 categoryIndex = poses.categoryIndexes()[pose.id],
-                isLocked = pose.id in lockedIds,
                 source = source,
             ),
         )

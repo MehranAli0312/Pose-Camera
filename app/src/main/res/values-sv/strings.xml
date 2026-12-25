@@ -18,7 +18,6 @@
     <string name="pro_terms">Villkor</string>
     <string name="pro_privacy">Integritet</string>
     <string name="pro_title_highlight">bästa pose</string>
-    <string name="pro_benefit_poses">Alla premiumposer</string>
     <string name="pro_benefit_no_ads" formatted="false">100 % annonsfritt</string>
     <string name="pro_benefit_updates">Livekameraguider</string>
     <string name="pro_plan_lifetime">Livstid</string>
@@ -51,12 +50,8 @@
         <item quantity="one">%1$d dag gratis, sedan %2$s</item>
         <item quantity="other">%1$d dagar gratis, sedan %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Läser in annons…</string>
     <string name="premium_feature_go_premium_title">Skaffa Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Låst pose</string>
-    <string name="premium_pose_message">Titta på en kort annons för att låsa upp den här posen, eller skaffa Premium för att låsa upp alla.</string>
-    <string name="premium_pose_watch_ad">Titta på annons för att låsa upp</string>
     <string name="nav_gallery">Samlingar</string>
     <string name="nav_settings">Inställningar</string>
     <string name="see_all">Visa alla</string>
@@ -259,7 +254,7 @@
     <string name="onboard_ad_previous_cd">Föregående sida</string>
     <string name="onboard_ad_next_cd">Nästa sida</string>
     <string name="settings_pro_card_title">Ta bort annonser</string>
-    <string name="settings_pro_card_subtitle">Alla premiumposer, liveguider och inga annonser</string>
+    <string name="settings_pro_card_subtitle">Liveguider och inga annonser</string>
     <string name="pro_plan_weekly">Veckovis</string>
     <string name="pro_plan_weekly_note">Debiteras varje vecka · Avsluta när som helst</string>
     <string name="pro_price_per_week">%1$s/vecka</string>

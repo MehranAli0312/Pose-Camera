@@ -18,7 +18,6 @@
     <string name="pro_terms">Koşullar</string>
     <string name="pro_privacy">Gizlilik</string>
     <string name="pro_title_highlight">En iyi pozun</string>
-    <string name="pro_benefit_poses">Tüm premium pozlar</string>
     <string name="pro_benefit_no_ads" formatted="false">%100 reklamsız</string>
     <string name="pro_benefit_updates">Canlı kamera rehberleri</string>
     <string name="pro_plan_lifetime">Ömür boyu</string>
@@ -51,12 +50,8 @@
         <item quantity="one">%1$d gün ücretsiz, ardından %2$s</item>
         <item quantity="other">%1$d gün ücretsiz, ardından %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Reklam yükleniyor…</string>
     <string name="premium_feature_go_premium_title">Premium\'a geç</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Kilitli poz</string>
-    <string name="premium_pose_message">Bu pozun kilidini açmak için kısa bir reklam izle ya da hepsinin kilidini açmak için Premium\'a geç.</string>
-    <string name="premium_pose_watch_ad">Kilidi açmak için reklam izle</string>
     <string name="nav_gallery">Koleksiyonlar</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="see_all">Tümünü gör</string>
@@ -256,7 +251,7 @@
     <string name="notification_action_view">Görüntüle</string>
     <string name="notification_action_not_interested">İlgilenmiyorum</string>
     <string name="settings_pro_card_title">Reklamları kaldır</string>
-    <string name="settings_pro_card_subtitle">Tüm premium pozlar, canlı rehberler ve reklamsız</string>
+    <string name="settings_pro_card_subtitle">Canlı rehberler ve reklamsız</string>
     <string name="pro_plan_weekly">Haftalık</string>
     <string name="pro_plan_weekly_note">Haftalık faturalandırılır · İstediğiniz zaman iptal edin</string>
     <string name="pro_price_per_week">%1$s/hafta</string>

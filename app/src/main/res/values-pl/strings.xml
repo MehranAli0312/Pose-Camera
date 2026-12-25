@@ -18,7 +18,6 @@
     <string name="pro_terms">Warunki</string>
     <string name="pro_privacy">Prywatność</string>
     <string name="pro_title_highlight">najlepsza poza</string>
-    <string name="pro_benefit_poses">Wszystkie pozy premium</string>
     <string name="pro_benefit_no_ads" formatted="false">100% bez reklam</string>
     <string name="pro_benefit_updates">Wskazówki kamery na żywo</string>
     <string name="pro_plan_lifetime">Dożywotnio</string>
@@ -55,12 +54,8 @@
         <item quantity="many">%1$d dni za darmo, potem %2$s</item>
         <item quantity="other">%1$d dnia za darmo, potem %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Ładowanie reklamy…</string>
     <string name="premium_feature_go_premium_title">Przejdź na Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Zablokowana poza</string>
-    <string name="premium_pose_message">Obejrzyj krótką reklamę, aby odblokować tę pozę, lub przejdź na Premium, aby odblokować wszystkie.</string>
-    <string name="premium_pose_watch_ad">Obejrzyj reklamę, aby odblokować</string>
     <string name="nav_gallery">Kolekcje</string>
     <string name="nav_settings">Ustawienia</string>
     <string name="see_all">Zobacz wszystko</string>
@@ -270,7 +265,7 @@
     <string name="notification_action_view">Zobacz</string>
     <string name="notification_action_not_interested">Nie interesuje mnie</string>
     <string name="settings_pro_card_title">Usuń reklamy</string>
-    <string name="settings_pro_card_subtitle">Wszystkie pozy premium, przewodniki na żywo i brak reklam</string>
+    <string name="settings_pro_card_subtitle">Przewodniki na żywo i brak reklam</string>
     <string name="pro_plan_weekly">Tygodniowo</string>
     <string name="pro_plan_weekly_note">Płatne co tydzień · Anuluj w każdej chwili</string>
     <string name="pro_price_per_week">%1$s/tydzień</string>

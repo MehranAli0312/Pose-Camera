@@ -18,7 +18,6 @@
     <string name="pro_terms">الشروط</string>
     <string name="pro_privacy">الخصوصية</string>
     <string name="pro_title_highlight">أفضل وضعية</string>
-    <string name="pro_benefit_poses">كل الوضعيات المميزة</string>
     <string name="pro_benefit_no_ads" formatted="false">خالٍ من الإعلانات 100%</string>
     <string name="pro_benefit_updates">إرشادات الكاميرا المباشرة</string>
     <string name="pro_plan_lifetime">مدى الحياة</string>
@@ -59,12 +58,8 @@
         <item quantity="many">%1$d يومًا مجانًا، ثم %2$s</item>
         <item quantity="other">%1$d يوم مجانًا، ثم %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">جارٍ تحميل الإعلان…</string>
     <string name="premium_feature_go_premium_title">اشترك في Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">وضعية مقفلة</string>
-    <string name="premium_pose_message">شاهد إعلانًا قصيرًا لفتح هذه الوضعية، أو اشترك في Premium لفتحها جميعًا.</string>
-    <string name="premium_pose_watch_ad">شاهد إعلانًا للفتح</string>
     <string name="nav_gallery">المجموعات</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="see_all">عرض الكل</string>
@@ -288,7 +283,7 @@
     <string name="onboard_ad_previous_cd">الصفحة السابقة</string>
     <string name="onboard_ad_next_cd">الصفحة التالية</string>
     <string name="settings_pro_card_title">إزالة الإعلانات</string>
-    <string name="settings_pro_card_subtitle">كل الوضعيات المميزة، إرشادات مباشرة وبدون إعلانات</string>
+    <string name="settings_pro_card_subtitle">إرشادات مباشرة وبدون إعلانات</string>
     <string name="pro_plan_weekly">أسبوعي</string>
     <string name="pro_plan_weekly_note">تُدفع أسبوعيًا · يمكنك الإلغاء في أي وقت</string>
     <string name="pro_price_per_week">%1$s/أسبوع</string>

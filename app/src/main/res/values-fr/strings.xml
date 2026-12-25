@@ -18,7 +18,6 @@
     <string name="pro_terms">Conditions</string>
     <string name="pro_privacy">Confidentialité</string>
     <string name="pro_title_highlight">meilleure pose</string>
-    <string name="pro_benefit_poses">Toutes les poses premium</string>
     <string name="pro_benefit_no_ads" formatted="false">100 % sans pub</string>
     <string name="pro_benefit_updates">Guides caméra en direct</string>
     <string name="pro_plan_lifetime">À vie</string>
@@ -53,12 +52,8 @@
         <item quantity="many">%1$d jours gratuits, puis %2$s</item>
         <item quantity="other">%1$d jours gratuits, puis %2$s</item>
     </plurals>
-    <string name="premium_feature_free_access_loading">Chargement de la pub…</string>
     <string name="premium_feature_go_premium_title">Passer à Premium</string>
     <string name="pose_pro_badge">PRO</string>
-    <string name="pose_locked">Pose verrouillée</string>
-    <string name="premium_pose_message">Regardez une courte pub pour débloquer cette pose, ou passez à Premium pour toutes les débloquer.</string>
-    <string name="premium_pose_watch_ad">Regarder une pub pour débloquer</string>
     <string name="nav_gallery">Collections</string>
     <string name="nav_settings">Paramètres</string>
     <string name="see_all">Tout voir</string>
@@ -263,7 +258,7 @@
     <string name="notification_action_view">Voir</string>
     <string name="notification_action_not_interested">Pas intéressé</string>
     <string name="settings_pro_card_title">Supprimer les publicités</string>
-    <string name="settings_pro_card_subtitle">Toutes les poses premium, guides en direct et zéro pub</string>
+    <string name="settings_pro_card_subtitle">Guides en direct et zéro pub</string>
     <string name="pro_plan_weekly">Hebdomadaire</string>
     <string name="pro_plan_weekly_note">Facturé chaque semaine · Résiliable à tout moment</string>
     <string name="pro_price_per_week">%1$s/semaine</string>

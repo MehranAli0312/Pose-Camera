@@ -36,9 +36,9 @@ val viewModelModule = module {
             trackEventUseCase = get(),
         )
     }
-    viewModel { HomeViewModel(get(), get(), get(), get(), get(), get()) }
-    viewModel { PoseAlbumViewModel(get(), get(), get(), get(), get()) }
-    viewModel { CollectionsViewModel(androidContext(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get(), get()) }
+    viewModel { PoseAlbumViewModel(get(), get(), get(), get()) }
+    viewModel { CollectionsViewModel(androidContext(), get(), get(), get(), get(), get(), get()) }
     viewModel { CaptureAlbumViewModel(androidContext(), get(), get()) }
     viewModel { PhotoEditViewModel(get(), get(), get(), get()) }
     viewModel { PhotoSuccessViewModel(get(), get(), get()) }
@@ -53,7 +53,6 @@ val viewModelModule = module {
             captureUseCase = get(),
             cameraSettingsUseCase = get(),
             photoEditUseCase = get(),
-            poseLockUseCase = get(),
             poseFrameAnalyzer = get(),
             trackEventUseCase = get(),
             poseAnalyticsUseCase = get(),
